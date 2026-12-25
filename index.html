@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>M2 Sanayi Mahallesi - Çırçır | Metro İstanbul Proje Haritası</title>
+  <title>M2 Sanayi Mahallesi - Çırçır (+ Göztepe Vizyon) | Metro İstanbul Haritası</title>
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600&family=IBM+Plex+Sans:wght@400;500;600;700&display=swap" rel="stylesheet" />
@@ -12,7 +12,7 @@
   <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js" integrity="sha256-20nQCchB9co0qIjJZRGuk2/Z9VM+kNiyxNV1lvTlZBo=" crossorigin="anonymous" defer></script>
   <script type="module" src="./app.js" defer></script>
 </head>
-<body>
+<body class="app-shell">
   <a href="#station-strip" class="skip-link" data-i18n="skipToStrip">Hat şemasına atla</a>
 
   <header class="topbar" role="banner">
@@ -28,13 +28,15 @@
         <div class="title-row">
           <h1 class="site-title" data-i18n="lineTitle">Sanayi Mahallesi - Çırçır</h1>
           <span class="project-tag" data-i18n="projectBadge">Proje</span>
+          <span class="vision-header-tag" data-i18n="visionHeaderTag">+ Göztepe Vizyon</span>
         </div>
-        <p class="site-subtitle" id="route-summary">7 istasyon · 8,12 km toplam · 6,66 km yeni uzatma</p>
+        <p class="site-subtitle" id="route-summary">13 istasyon · 17,27 km (8,12 km İBB + 9,15 km Vizyon)</p>
       </div>
     </div>
 
     <div class="topbar-actions" role="toolbar" aria-label="Harita araçları">
       <button type="button" id="btn-fit-route" class="btn btn--dark" data-i18n="fitRoute">Hattı Ortala</button>
+      <button type="button" id="btn-elev-graph" class="btn btn--elev" aria-expanded="false" aria-controls="elevation-dock" data-i18n="elevGraphBtn">Yükseklik Grafiği</button>
       <button type="button" id="btn-viaduct-focus" class="btn btn--viaduct" data-i18n="viaductFocus">Cendere Viyadüğü</button>
       <div class="export-group" role="group" aria-label="Dışa aktar">
         <button type="button" id="btn-export-png" class="btn btn--dark">
@@ -51,7 +53,7 @@
   </header>
 
   <main class="workspace" id="main-content">
-    <div id="map" class="map-canvas" role="application" aria-label="M2 Sanayi Mahallesi - Çırçır OpenStreetMap haritası"></div>
+    <div id="map" class="map-canvas" role="application" aria-label="M2 Sanayi Mahallesi - Çırçır - Göztepe OpenStreetMap haritası"></div>
 
     <!-- Loading & Error states (R-27) -->
     <div id="map-loading" class="status-banner status-banner--loading" role="status" aria-live="polite">
@@ -88,11 +90,11 @@
         <div class="layer-toggles">
           <label class="toggle-row" for="chk-context">
             <input type="checkbox" id="chk-context" checked />
-            <span data-i18n="toggleContext">Aktarma hatları (M2, M7, T5, F3)</span>
+            <span data-i18n="toggleContext">Aktarma hatları (M2, M7, T4, T5, F3)</span>
           </label>
           <label class="toggle-row" for="chk-viaduct">
             <input type="checkbox" id="chk-viaduct" checked />
-            <span data-i18n="toggleViaduct">Cendere viyadük ve portallar</span>
+            <span data-i18n="toggleViaduct">Cendere viyadük ve kot çözümleri</span>
           </label>
           <label class="toggle-row" for="chk-labels">
             <input type="checkbox" id="chk-labels" checked />
@@ -103,7 +105,11 @@
         <div class="legend-block" aria-label="Harita gösterimi">
           <div class="legend-item">
             <span class="swatch swatch--m2-solid" aria-hidden="true"></span>
-            <span data-i18n="legendM2">M2 Sanayi - Çırçır (Yeraltı)</span>
+            <span data-i18n="legendM2">M2 İBB Projesi (Sanayi - Çırçır)</span>
+          </div>
+          <div class="legend-item">
+            <span class="swatch swatch--m2-dashed" aria-hidden="true"></span>
+            <span data-i18n="legendVision">Vizyon Uzatması (Çırçır - Göztepe, kesikli)</span>
           </div>
           <div class="legend-item">
             <span class="swatch swatch--viaduct" aria-hidden="true"></span>
@@ -116,6 +122,7 @@
           <div class="legend-context-row">
             <span class="mini-pill mini-pill--m2">M2</span>
             <span class="mini-pill mini-pill--m7">M7</span>
+            <span class="mini-pill mini-pill--t4">T4</span>
             <span class="mini-pill mini-pill--t5">T5</span>
             <span class="mini-pill mini-pill--f3">F3</span>
             <span class="legend-note" data-i18n="legendExisting">Mevcut raylı sistem</span>
@@ -124,7 +131,7 @@
       </div>
     </section>
 
-    <!-- Floating Right Drawer: Station Detail & Cendere Viaduct Elevation Profile -->
+    <!-- Floating Right Drawer: Station Detail & Zoomed Corridor Profiles -->
     <aside id="inspector-drawer" class="map-panel inspector-drawer" aria-label="İstasyon ve mühendislik bilgisi">
       <div class="drawer-tabs" role="tablist" aria-label="Bilgi görünümü">
         <button type="button" role="tab" id="tab-station" class="drawer-tab is-active" aria-selected="true" aria-controls="panel-station" data-i18n="tabStation">İstasyon</button>
@@ -134,27 +141,40 @@
         </button>
       </div>
 
-      <div id="panel-station" role="tabpanel" aria-labelledby="tab-station" class="drawer-body">
-        <!-- Populated dynamically: either honest empty state or selected station details -->
-      </div>
-
-      <div id="panel-viaduct" role="tabpanel" aria-labelledby="tab-viaduct" class="drawer-body" hidden>
-        <!-- Populated dynamically with real Copernicus DEM elevation profile SVG -->
-      </div>
+      <div id="panel-station" role="tabpanel" aria-labelledby="tab-station" class="drawer-body"></div>
+      <div id="panel-viaduct" role="tabpanel" aria-labelledby="tab-viaduct" class="drawer-body" hidden></div>
     </aside>
 
-    <!-- Re-open drawer trigger when closed -->
     <button type="button" id="btn-open-drawer" class="map-panel reopen-drawer-btn" hidden data-i18n="openInspector">
       Hat Bilgisi
     </button>
   </main>
 
-  <!-- Bottom Metro İstanbul In-Train Linear Strip Diagram -->
-  <nav id="station-strip" class="strip-bar" aria-label="M2 Sanayi Mahallesi - Çırçır istasyon şeması">
+  <!-- Full-Width Toggleable Interactive 13-Station Elevation Graph Dock -->
+  <section id="elevation-dock" class="elevation-dock" aria-label="Tam hat yükseklik grafiği" hidden>
+    <div class="elev-dock-header">
+      <div class="elev-dock-title-group">
+        <h2 class="elev-dock-title" data-i18n="elevDockTitle">Tam Hat Yükseklik Grafiği (Sanayi Mahallesi - Çırçır - Göztepe · 17,27 km)</h2>
+        <div class="elev-dock-legend">
+          <span class="elev-leg-item"><span class="elev-swatch elev-swatch--solid" aria-hidden="true"></span><span data-i18n="elevDockLegendIbb">İBB Proje Kısmı (0 - 8,12 km · kesintisiz)</span></span>
+          <span class="elev-leg-item"><span class="elev-swatch elev-swatch--dotted" aria-hidden="true"></span><span data-i18n="elevDockLegendVision">Vizyon Uzatması (8,12 - 17,27 km · noktalı)</span></span>
+          <span class="elev-leg-item"><span class="elev-swatch elev-swatch--viaduct" aria-hidden="true"></span><span data-i18n="elevDockLegendViaduct">Cendere Viyadüğü</span></span>
+          <span class="elev-leg-item"><span class="elev-swatch elev-swatch--ground" aria-hidden="true"></span><span data-i18n="elevDockLegendGround">Zemin kotu (DEM)</span></span>
+        </div>
+      </div>
+      <button type="button" id="btn-close-elev" class="elev-close-btn" aria-label="Yükseklik grafiğini kapat">
+        <svg viewBox="0 0 16 16" width="14" height="14" aria-hidden="true"><path d="M4 4l8 8M12 4l-8 8" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg>
+      </button>
+    </div>
+    <div id="elev-dock-body" class="elev-dock-body"></div>
+  </section>
+
+  <!-- Bottom Metro İstanbul In-Train Linear Strip Diagram (13 stations: solid İBB + dashed Vision) -->
+  <nav id="station-strip" class="strip-bar" aria-label="M2 Sanayi Mahallesi - Çırçır - Göztepe istasyon şeması">
     <div class="strip-inner">
       <div class="strip-badge-col">
         <span class="line-pill line-pill--m2">M2</span>
-        <span class="strip-dir-label" data-i18n="stripDirection">Şube Hattı</span>
+        <span class="strip-dir-label" data-i18n="stripDirection">Şube + Vizyon</span>
       </div>
       <ol id="strip-list" class="strip-list" role="list"></ol>
     </div>

@@ -20,6 +20,8 @@
   --m2-tint: #E8F5EE;
   --m7-line: #F490B3;
   --m7-ink: #0E1E36;
+  --t4-line: #F47920;
+  --t4-ink: #0E1E36;
   --t5-line: #7B72B2;
   --t5-badge: #62589C;
   --f3-line: #7A745A;
@@ -55,6 +57,13 @@ html, body {
   background: var(--surface-muted);
   -webkit-font-smoothing: antialiased;
   overflow: hidden;
+}
+
+.app-shell {
+  display: flex;
+  flex-direction: column;
+  height: 100vh;
+  height: 100dvh;
 }
 
 /* R-39: Base layer pointer cursor for every enabled interactive element */
@@ -166,6 +175,11 @@ button:disabled,
   color: var(--m7-ink);
 }
 
+.line-pill--t4 {
+  background: var(--t4-line);
+  color: var(--t4-ink);
+}
+
 .line-pill--t5 {
   background: var(--t5-badge);
   color: #FFFFFF;
@@ -197,7 +211,7 @@ button:disabled,
 }
 
 .project-tag {
-  font-size: 0.75rem;
+  font-size: 0.72rem;
   font-weight: 600;
   padding: 2px 7px;
   border-radius: var(--radius-sm);
@@ -205,6 +219,33 @@ button:disabled,
   color: #FFFFFF;
   border: 1px solid #4A6A99;
   flex-shrink: 0;
+}
+
+.vision-header-tag {
+  font-size: 0.72rem;
+  font-weight: 600;
+  padding: 2px 7px;
+  border-radius: var(--radius-sm);
+  background: #143726;
+  color: #D1FAE5;
+  border: 1px dashed #34D399;
+  flex-shrink: 0;
+}
+
+.btn--elev {
+  background: #E8F5EE;
+  color: #0E1E36;
+  border-color: #059A4D;
+}
+
+.btn--elev:hover {
+  background: #D1FAE5;
+}
+
+.btn--elev[aria-expanded="true"] {
+  background: var(--m2-badge);
+  color: #FFFFFF;
+  border-color: #34D399;
 }
 
 .site-subtitle {
@@ -333,12 +374,12 @@ button:disabled,
   background: #7F1D1D;
 }
 
-/* Main Workspace */
+/* Main Workspace (flex-grows smoothly when Elevation Dock opens/closes) */
 .workspace {
   position: relative;
   width: 100%;
-  height: calc(100vh - var(--topbar-h) - var(--strip-h));
-  height: calc(100dvh - var(--topbar-h) - var(--strip-h));
+  flex: 1 1 auto;
+  min-height: 220px;
 }
 
 .map-canvas {
@@ -417,6 +458,14 @@ button:disabled,
   top: 14px;
   left: 14px;
   width: 264px;
+  max-height: calc(100% - 122px);
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+}
+
+.controls-body {
+  overflow-y: auto;
 }
 
 .panel-header-compact {
@@ -553,6 +602,14 @@ button:disabled,
   background: var(--m2-line);
 }
 
+.swatch--m2-dashed {
+  background: repeating-linear-gradient(
+    90deg,
+    var(--m2-line) 0 6px,
+    transparent 6px 10px
+  );
+}
+
 .swatch--viaduct {
   height: 10px;
   background: linear-gradient(
@@ -595,6 +652,7 @@ button:disabled,
 
 .mini-pill--m2 { background: var(--m2-badge); color: #FFFFFF; }
 .mini-pill--m7 { background: var(--m7-line); color: var(--m7-ink); }
+.mini-pill--t4 { background: var(--t4-line); color: var(--t4-ink); }
 .mini-pill--t5 { background: var(--t5-badge); color: #FFFFFF; }
 .mini-pill--f3 { background: var(--f3-badge); color: #FFFFFF; }
 
@@ -765,6 +823,12 @@ button:disabled,
   background: var(--m2-tint);
   color: var(--ink);
   border: 1px solid #86EFAC;
+}
+
+.struct-tag--vision {
+  background: #F0FDF4;
+  color: #0E1E36;
+  border: 1.5px dashed var(--m2-badge);
 }
 
 .metrics-dl {
@@ -1037,8 +1101,127 @@ button:disabled,
   line-height: 1.4;
 }
 
+/* Full-Width Toggleable Elevation Graph Dock */
+.elevation-dock {
+  flex: 0 0 auto;
+  background: var(--surface);
+  border-top: 2px solid var(--navy);
+  z-index: 880;
+  display: flex;
+  flex-direction: column;
+}
+
+.elevation-dock[hidden] {
+  display: none;
+}
+
+.elev-dock-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 7px 14px;
+  background: var(--surface-muted);
+  border-bottom: 1px solid var(--border);
+}
+
+.elev-dock-title-group {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 8px 16px;
+  min-width: 0;
+}
+
+.elev-dock-title {
+  margin: 0;
+  font-size: 0.84rem;
+  font-weight: 700;
+  color: var(--ink);
+}
+
+.elev-dock-legend {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 12px;
+  font-size: 0.74rem;
+  color: var(--ink-secondary);
+}
+
+.elev-leg-item {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.elev-swatch {
+  width: 22px;
+  height: 4px;
+  display: inline-block;
+  border-radius: 2px;
+}
+
+.elev-swatch--solid {
+  background: var(--m2-line);
+}
+
+.elev-swatch--dotted {
+  height: 4px;
+  background: radial-gradient(circle, var(--m2-line) 1.7px, transparent 1.9px) 0 50% / 6px 4px repeat-x;
+}
+
+.elev-swatch--viaduct {
+  height: 7px;
+  background: linear-gradient(to bottom, #78350F 0 25%, var(--m2-line) 25% 75%, #78350F 75% 100%);
+}
+
+.elev-swatch--ground {
+  background: #64748B;
+  height: 3px;
+}
+
+.elev-close-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 30px;
+  height: 30px;
+  border: 1px solid var(--border);
+  border-radius: var(--radius-sm);
+  background: var(--surface);
+  color: var(--ink);
+  flex-shrink: 0;
+}
+
+.elev-close-btn:hover {
+  background: #E2E8F0;
+}
+
+.elev-dock-body {
+  padding: 6px 14px 8px;
+  overflow-x: auto;
+  background: #FAFCFE;
+}
+
+.elev-dock-body svg {
+  display: block;
+  width: 100%;
+  min-width: 980px;
+  height: 178px;
+}
+
+.elev-station-hit {
+  cursor: pointer;
+}
+
+.elev-station-hit:hover .elev-node-ring {
+  stroke-width: 3.5;
+}
+
 /* Bottom Metro İstanbul In-Train Linear Strip Map */
 .strip-bar {
+  flex: 0 0 var(--strip-h);
   height: var(--strip-h);
   background: var(--surface);
   border-top: 2px solid var(--navy);
@@ -1079,12 +1262,12 @@ button:disabled,
 
 .strip-list {
   margin: 0;
-  padding: 0 8px;
+  padding: 0 4px;
   list-style: none;
   display: flex;
   align-items: stretch;
   flex: 1;
-  min-width: 780px;
+  min-width: 1120px;
   height: 100%;
 }
 
@@ -1140,6 +1323,30 @@ button:disabled,
     #78350F 80%,
     #78350F 100%
   );
+}
+
+/* Dashed Vision Extension Spine on Strip Map (after Çırçır) */
+.strip-node--vision-after::after,
+.strip-node--vision::before,
+.strip-node--vision::after {
+  background: repeating-linear-gradient(
+    90deg,
+    var(--m2-line) 0 8px,
+    transparent 8px 14px
+  );
+}
+
+.strip-vision-chip {
+  background: #F0FDF4;
+  color: var(--m2-badge);
+  border: 1px dashed var(--m2-badge);
+  padding: 1px 5px;
+  border-radius: 3px;
+  white-space: nowrap;
+}
+
+.strip-dot--vision {
+  border-style: dashed;
 }
 
 .strip-dist-label {
@@ -1231,11 +1438,11 @@ button:disabled,
 }
 
 .strip-name {
-  font-size: 0.76rem;
+  font-size: 0.7rem;
   font-weight: 600;
-  line-height: 1.18;
+  line-height: 1.15;
   text-align: center;
-  max-width: 122px;
+  max-width: 92px;
   color: var(--ink);
 }
 
@@ -1265,6 +1472,13 @@ button:disabled,
   border-color: #92400E;
   background: #FFFBEB;
   color: #78350F;
+}
+
+.metro-station-tooltip--vision {
+  border-style: dashed;
+  border-color: #04783B;
+  background: #F7FDF9;
+  color: #0E1E36;
 }
 
 .metro-station-tooltip--context {
@@ -1344,7 +1558,7 @@ button:disabled,
   }
 
   .workspace {
-    height: calc(100dvh - 110px - var(--strip-h));
+    min-height: 200px;
   }
 
   .controls-panel {

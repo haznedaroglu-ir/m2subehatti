@@ -35,6 +35,7 @@ const state = {
   selectedStationId: null,
   activeTab: 'station',
   profileMode: 'sular',
+  elevDockOpen: false,
   showContext: true,
   showViaduct: true,
   showLabels: true,
@@ -95,6 +96,7 @@ function createPortalIcon(angleDeg, labelText) {
 function createStationIcon(station, isSelected) {
   const isInterchange = station.transfers.length > 0;
   const isViaduct = station.structure === 'viaduct';
+  const isVision = station.status === 'vision';
   const size = isSelected ? 26 : (isInterchange ? 22 : 18);
   const ring = isSelected ? '0 0 0 5px rgba(4, 120, 59, 0.32)' : '0 1px 4px rgba(14,30,54,0.35)';
 
@@ -108,12 +110,13 @@ function createStationIcon(station, isSelected) {
   }
 
   const borderColor = isViaduct ? '#78350F' : '#059A4D';
+  const borderStyle = isVision ? 'dashed' : 'solid';
   const fillColor = isSelected ? '#0E1E36' : '#FFFFFF';
   return L.divIcon({
     className: 'station-icon-wrap',
     iconSize: [size, size],
     iconAnchor: [size / 2, size / 2],
-    html: `<button type="button" class="map-station-btn" aria-label="${station.name}" style="width:${size}px;height:${size}px;border-radius:50%;background:${fillColor};border:4px solid ${borderColor};box-shadow:${ring};padding:0;display:block;"></button>`
+    html: `<button type="button" class="map-station-btn" aria-label="${station.name}" style="width:${size}px;height:${size}px;border-radius:50%;background:${fillColor};border:3.5px ${borderStyle} ${borderColor};box-shadow:${ring};padding:0;display:block;"></button>`
   });
 }
 
@@ -124,7 +127,6 @@ function bearingDeg(p1, p2) {
 }
 
 function addViaductPierTicks(coords, targetGroup) {
-  // Draw perpendicular structural deck ticks in geographic meters (~22m wide, every ~42m)
   const cosLat = Math.cos((41.10 * Math.PI) / 180);
   const mPerDegLat = 111320;
   const mPerDegLon = 111320 * cosLat;
@@ -154,12 +156,7 @@ function addViaductPierTicks(coords, targetGroup) {
           [clat - dLat, clon - dLon],
           [clat + dLat, clon + dLon]
         ],
-        {
-          color: '#78350F',
-          weight: 2.2,
-          opacity: 0.9,
-          interactive: false
-        }
+        { color: '#78350F', weight: 2.2, opacity: 0.9, interactive: false }
       ).addTo(targetGroup);
       d += spacingM;
     }
@@ -173,9 +170,7 @@ function setBasemap(key) {
   state.tileErrors = 0;
   document.getElementById('map-error').hidden = true;
 
-  if (tileLayer) {
-    map.removeLayer(tileLayer);
-  }
+  if (tileLayer) map.removeLayer(tileLayer);
 
   const loadingBanner = document.getElementById('map-loading');
   loadingBanner.hidden = false;
@@ -211,25 +206,26 @@ function renderMapLayers() {
   Object.values(layers).forEach((grp) => grp && grp.clearLayers());
   stationMarkerMap.clear();
 
-  // 1. Context existing lines (M2 main trunk, M7, T5, F3)
+  // 1. Existing context lines (M2 trunk, full M7, T4, T5, F3)
   const addContextLine = (coords, color, weight, name) => {
     L.polyline(coords, { color: '#FFFFFF', weight: weight + 3, opacity: 0.85, interactive: false }).addTo(layers.context);
-    L.polyline(coords, { color, weight, opacity: 0.78 })
+    L.polyline(coords, { color, weight, opacity: 0.8 })
       .bindTooltip(name, { sticky: true, className: 'metro-station-tooltip metro-station-tooltip--context' })
       .addTo(layers.context);
   };
 
   addContextLine(geometry.tracks.m2Trunk, c.M2, 4, 'M2 Yenikapı - Hacıosman');
   addContextLine(geometry.tracks.m7, c.M7, 4.5, 'M7 Yıldız - Mahmutbey');
+  addContextLine(geometry.tracks.t4, c.T4, 3.8, 'T4 Topkapı - Mescid-i Selam');
   addContextLine(geometry.tracks.t5, c.T5, 3.8, 'T5 Eminönü - Alibeyköy Cep Otogarı');
   addContextLine(geometry.tracks.f3, c.F3, 3.4, 'F3 Seyrantepe - Vadistanbul');
 
   CONTEXT_STATIONS.forEach((st) => {
     const color = c[st.line] || '#475569';
     const dot = L.circleMarker([st.lat, st.lon], {
-      radius: 4.5,
+      radius: 4.2,
       color,
-      weight: 2.5,
+      weight: 2.4,
       fillColor: '#FFFFFF',
       fillOpacity: 1
     }).addTo(layers.context);
@@ -240,14 +236,33 @@ function renderMapLayers() {
     });
   });
 
-  // 2. Primary M2 Branch (Existing Sanayi - Seyrantepe + Solid M2 Green Extension to Çırçır)
+  // 2. Official İBB M2 Branch (Sanayi - Seyrantepe - Çırçır, SOLID continuous green)
   L.polyline(geometry.tracks.m2BranchExisting, { color: '#FFFFFF', weight: 10.5, opacity: 0.95, interactive: false }).addTo(layers.route);
   L.polyline(geometry.tracks.m2BranchExisting, { color: c.M2, weight: 6.2, opacity: 1 }).addTo(layers.route);
 
   L.polyline(geometry.tracks.m2ExtFull, { color: '#FFFFFF', weight: 10.5, opacity: 0.95, interactive: false }).addTo(layers.route);
   L.polyline(geometry.tracks.m2ExtFull, { color: c.M2, weight: 6.2, opacity: 1 }).addTo(layers.route);
 
-  // 3. Cendere Metro Viaduct Deck, Pier Ticks, Tunnel Portals & Callout
+  // 3. Vision Extension (Çırçır - Göztepe, DASHED M2 green, non-İBB conceptual extension)
+  L.polyline(geometry.tracks.m2VisionExt, {
+    color: '#FFFFFF',
+    weight: 10,
+    opacity: 0.92,
+    dashArray: '11 9',
+    lineCap: 'butt',
+    interactive: false
+  }).addTo(layers.route);
+  L.polyline(geometry.tracks.m2VisionExt, {
+    color: c.M2,
+    weight: 5.8,
+    opacity: 0.96,
+    dashArray: '11 9',
+    lineCap: 'butt'
+  })
+    .bindTooltip(t().legendVision, { sticky: true, className: 'metro-station-tooltip metro-station-tooltip--vision' })
+    .addTo(layers.route);
+
+  // 4. Cendere Metro Viaduct Deck, Pier Ticks, Tunnel Portals & Engineering Badges
   L.polyline(geometry.tracks.m2ExtViaduct, { color: '#78350F', weight: 15, opacity: 0.94, lineCap: 'butt' }).addTo(layers.viaduct);
   L.polyline(geometry.tracks.m2ExtViaduct, { color: '#FEF3C7', weight: 11, opacity: 1, lineCap: 'butt' }).addTo(layers.viaduct);
   addViaductPierTicks(geometry.tracks.m2ExtViaduct, layers.viaduct);
@@ -266,7 +281,7 @@ function renderMapLayers() {
       offset: [0, -10],
       className: 'metro-station-tooltip metro-station-tooltip--viaduct'
     })
-    .on('click', () => openViaductProfile(true))
+    .on('click', () => openProfile('cendere', true))
     .addTo(layers.viaduct);
 
   L.marker([geometry.portals.west.lat, geometry.portals.west.lon], {
@@ -278,10 +293,10 @@ function renderMapLayers() {
       offset: [0, 10],
       className: 'metro-station-tooltip metro-station-tooltip--viaduct'
     })
-    .on('click', () => openViaductProfile(true))
+    .on('click', () => openProfile('cendere', true))
     .addTo(layers.viaduct);
 
-  // Mid-viaduct callout label shown at zoom >= 14 so route-fit view stays uncluttered
+  // Engineering callouts shown at zoom >= 14
   L.marker([41.10018, 28.98085], {
     icon: L.divIcon({
       className: 'viaduct-label-anchor',
@@ -293,7 +308,6 @@ function renderMapLayers() {
     .on('click', () => openProfile('cendere', true))
     .addTo(layers.viaductBadge);
 
-  // Sular Idaresi - Alibeykoy Cep Otogari 71 m elevation drop TBM grade callout at zoom >= 14
   const slopeMid = geometry.meta.sularAlibeykoyEngineering?.midpointCoord || [41.0879, 28.9548];
   L.marker(slopeMid, {
     icon: L.divIcon({
@@ -306,7 +320,19 @@ function renderMapLayers() {
     .on('click', () => openProfile('sular', true))
     .addTo(layers.viaductBadge);
 
-  // 4. Primary M2 Branch Stations + Permanent Labels
+  const vialandMid = geometry.meta.visionEngineering?.vialandValleyCoord || [41.0668, 28.9167];
+  L.marker(vialandMid, {
+    icon: L.divIcon({
+      className: 'viaduct-label-anchor',
+      iconSize: [0, 0],
+      html: `<button type="button" class="slope-callout-marker" style="border-style:dashed;transform:translate(16px, -12px);">${t().vialandValleyBadge}</button>`
+    }),
+    zIndexOffset: 290
+  })
+    .on('click', () => openProfile('vision', true))
+    .addTo(layers.viaductBadge);
+
+  // 5. All 13 Branch & Vision Stations + Permanent Labels
   BRANCH_STATIONS.forEach((st) => {
     const isSelected = state.selectedStationId === st.id;
     const marker = L.marker([st.lat, st.lon], {
@@ -319,6 +345,7 @@ function renderMapLayers() {
     stationMarkerMap.set(st.id, marker);
 
     const isViaduct = st.structure === 'viaduct';
+    const isVision = st.status === 'vision';
     const offsetMap = {
       top: [0, -14],
       bottom: [0, 14],
@@ -333,13 +360,15 @@ function renderMapLayers() {
       interactive: false
     }).addTo(layers.labels);
 
+    const tooltipClass = isViaduct
+      ? 'metro-station-tooltip metro-station-tooltip--viaduct'
+      : (isVision ? 'metro-station-tooltip metro-station-tooltip--vision' : 'metro-station-tooltip');
+
     labelAnchor.bindTooltip(st.name, {
       permanent: true,
       direction: st.labelDir || 'top',
       offset: offsetMap[st.labelDir || 'top'],
-      className: isViaduct
-        ? 'metro-station-tooltip metro-station-tooltip--viaduct'
-        : 'metro-station-tooltip'
+      className: tooltipClass
     });
   });
 
@@ -374,9 +403,12 @@ function renderStripDiagram() {
 
   BRANCH_STATIONS.forEach((st, idx) => {
     const li = document.createElement('li');
-    li.className = 'strip-node' + (st.structure === 'viaduct' ? ' strip-node--viaduct' : '');
+    let cls = 'strip-node';
+    if (st.structure === 'viaduct') cls += ' strip-node--viaduct';
+    if (st.id === 'circir') cls += ' strip-node--vision-after';
+    if (st.status === 'vision') cls += ' strip-node--vision';
+    li.className = cls;
 
-    // Inter-station measured distance label
     if (idx < BRANCH_STATIONS.length - 1) {
       const distSpan = document.createElement('span');
       distSpan.className = 'strip-dist-label';
@@ -398,11 +430,16 @@ function renderStripDiagram() {
       topMeta.innerHTML = `<span class="strip-viaduct-chip">${t().viaductChip}</span>`;
     } else if (st.status === 'existing') {
       topMeta.innerHTML = `<span class="strip-existing-chip">${t().existingChip}</span>`;
+    } else if (st.status === 'vision') {
+      topMeta.innerHTML = `<span class="strip-vision-chip">${t().visionChip}</span>`;
     }
     btn.appendChild(topMeta);
 
     const dot = document.createElement('span');
-    dot.className = 'strip-dot' + (st.transfers.length > 0 ? ' strip-dot--interchange' : '');
+    let dotCls = 'strip-dot';
+    if (st.transfers.length > 0) dotCls += ' strip-dot--interchange';
+    else if (st.status === 'vision') dotCls += ' strip-dot--vision';
+    dot.className = dotCls;
     dot.setAttribute('aria-hidden', 'true');
     btn.appendChild(dot);
 
@@ -447,19 +484,19 @@ function renderStationPanel() {
   const cumDists = getCumulativeDistances();
 
   if (!state.selectedStationId) {
-    // Honest Empty / Corridor Overview State (R-27)
     container.innerHTML = `
       <p class="overview-intro">${txt.overviewIntro}</p>
       <ul class="overview-facts">
-        <li><span>${txt.factTotal}</span><strong>${fmtKm(geometry.meta.totalBranchM)} km</strong></li>
-        <li><span>${txt.factExtension}</span><strong>${fmtKm(geometry.meta.extensionM)} km</strong></li>
+        <li><span>${txt.factTotal}</span><strong>${fmtKm(geometry.meta.totalWithVisionM)} km</strong></li>
+        <li><span>${txt.factIbb}</span><strong>${fmtKm(geometry.meta.totalBranchM)} km</strong></li>
+        <li><span>${txt.factVision}</span><strong>${fmtKm(geometry.meta.visionExtensionM)} km</strong></li>
         <li><span>${txt.factViaduct}</span><strong>${geometry.meta.viaductSpanM} m</strong></li>
         <li><span>${txt.factStations}</span><strong>${txt.factStationsVal}</strong></li>
       </ul>
       <div class="slope-callout-box">
         <h3>${txt.slopeBoxTitle}</h3>
         <p>${txt.slopeBoxDesc}</p>
-        <button type="button" id="btn-overview-slope" class="btn btn--primary btn--small">${txt.slopeBoxBtn}</button>
+        <button type="button" id="btn-overview-wide-graph" class="btn btn--primary btn--small">${txt.slopeBoxBtn}</button>
       </div>
       <div class="viaduct-callout-box">
         <h3>${txt.viaductBoxTitle}</h3>
@@ -467,7 +504,7 @@ function renderStationPanel() {
         <button type="button" id="btn-overview-viaduct" class="btn btn--secondary btn--small">${txt.viaductBoxBtn}</button>
       </div>
     `;
-    document.getElementById('btn-overview-slope')?.addEventListener('click', () => openProfile('sular', true));
+    document.getElementById('btn-overview-wide-graph')?.addEventListener('click', () => setElevDockOpen(true));
     document.getElementById('btn-overview-viaduct')?.addEventListener('click', () => openProfile('cendere', true));
     return;
   }
@@ -478,6 +515,15 @@ function renderStationPanel() {
   const prevDist = idx === 0 ? txt.metricStart : fmtDist(geometry.segmentDistancesM[idx - 1]);
   const cumDist = idx === 0 ? '0 m' : fmtDist(cumDists[idx]);
   const coordStr = `${st.lat.toFixed(6)}, ${st.lon.toFixed(6)}`;
+  const railSign = st.railElevM > 0 ? '+' : '';
+  const depthLabel = st.depthM > 0 ? `+${st.depthM} m` : `${st.depthM} m`;
+
+  const statusLabel = st.status === 'existing'
+    ? txt.statusExisting
+    : (st.status === 'vision' ? txt.statusVision : txt.statusProject);
+  const statusClass = st.status === 'existing'
+    ? 'struct-tag--existing'
+    : (st.status === 'vision' ? 'struct-tag--vision' : 'struct-tag--underground');
 
   const transfersHtml = st.transfers.length
     ? st.transfers
@@ -490,14 +536,14 @@ function renderStationPanel() {
         .join('')
     : `<p class="station-district">${txt.noTransfers}</p>`;
 
-  const railSign = st.railElevM > 0 ? '+' : '';
-  const depthLabel = st.depthM > 0 ? `+${st.depthM} m` : `${st.depthM} m`;
-  const showSlopeLink = st.id === 'sular-idaresi' || st.id === 'alibeykoy-otogar' || st.id === 'circir';
+  const profileActionMode = st.status === 'vision'
+    ? 'vision'
+    : (st.id === 'sular-idaresi' || st.id === 'alibeykoy-otogar' || st.id === 'circir' ? 'sular' : (st.id === 'atlas-vadi' ? 'cendere' : null));
 
   container.innerHTML = `
     <div class="station-header-band">
       <div>
-        <div class="station-seq">M2 · ${st.seq} / 0${BRANCH_STATIONS.length}</div>
+        <div class="station-seq">M2 · ${st.seq} / ${BRANCH_STATIONS.length}</div>
         <h2 class="station-name-heading">${st.name}</h2>
         <p class="station-district">${st.district[state.lang]}</p>
       </div>
@@ -507,9 +553,7 @@ function renderStationPanel() {
       <span class="struct-tag ${isViaduct ? 'struct-tag--viaduct' : 'struct-tag--underground'}">
         ${isViaduct ? txt.stationTypeViaduct : txt.stationTypeUnderground}
       </span>
-      <span class="struct-tag ${st.status === 'existing' ? 'struct-tag--existing' : 'struct-tag--underground'}">
-        ${st.status === 'existing' ? txt.statusExisting : txt.statusProject}
-      </span>
+      <span class="struct-tag ${statusClass}">${statusLabel}</span>
     </div>
 
     <dl class="metrics-dl">
@@ -533,7 +577,7 @@ function renderStationPanel() {
 
     <p class="station-note">${st.note[state.lang]}</p>
 
-    ${showSlopeLink ? `<button type="button" id="btn-station-slope-profile" class="btn btn--secondary btn--small">${txt.slopeBoxBtn}</button>` : ''}
+    ${profileActionMode ? `<button type="button" id="btn-station-profile" class="btn btn--secondary btn--small">${txt.openWideGraphBtn}</button>` : ''}
 
     <div class="transfers-section">
       <h3>${txt.transfersHeading}</h3>
@@ -554,7 +598,13 @@ function renderStationPanel() {
     </div>
   `;
 
-  document.getElementById('btn-station-slope-profile')?.addEventListener('click', () => openProfile('sular', true));
+  document.getElementById('btn-station-profile')?.addEventListener('click', () => {
+    setElevDockOpen(true);
+    if (profileActionMode) {
+      state.profileMode = profileActionMode;
+      renderViaductProfilePanel();
+    }
+  });
 
   document.getElementById('btn-copy-coords')?.addEventListener('click', async (e) => {
     const btn = e.currentTarget;
@@ -576,20 +626,185 @@ function renderStationPanel() {
   });
 }
 
-function buildCendereProfileSvg(txt) {
-  const profile = geometry.cendereProfile;
-  const markers = geometry.meta.corridorMarkers;
+/* ============================================================================
+ * FULL-WIDTH 13-STATION INTERACTIVE ELEVATION GRAPH (17.27 km)
+ * Solid continuous line: Actual İBB Project (Sanayi -> Çırçır, 0 - 8.12 km)
+ * Dotted line: Vision Extension (Çırçır -> Göztepe, 8.12 - 17.27 km)
+ * ============================================================================ */
+function renderFullElevationDock() {
+  const body = document.getElementById('elev-dock-body');
+  if (!body || !geometry) return;
+  const txt = t();
+  const dem = geometry.completeDemProfile;
+  const ctrl = geometry.completeVerticalControl;
+  const maxD = geometry.meta.totalWithVisionM;
+  const dCircir = geometry.meta.circirDistFromSanayiM;
 
-  const W = 310;
-  const H = 186;
-  const padL = 32;
-  const padR = 12;
-  const padT = 18;
+  const W = 1280;
+  const H = 178;
+  const padL = 42;
+  const padR = 24;
+  const padT = 22;
   const padB = 34;
   const plotW = W - padL - padR;
   const plotH = H - padT - padB;
-  const maxD = markers.hamidiyeM;
-  const maxElev = 120;
+  const minE = -28;
+  const maxE = 135;
+
+  const xOf = (d) => +(padL + (d / maxD) * plotW).toFixed(1);
+  const yOf = (e) => +(padT + (1 - (e - minE) / (maxE - minE)) * plotH).toFixed(1);
+
+  const terrainLine = dem.map((p, i) => `${i === 0 ? 'M' : 'L'}${xOf(p.distM)},${yOf(p.groundElevM)}`).join(' ');
+  const terrainArea = `${terrainLine} L${xOf(maxD)},${padT + plotH} L${padL},${padT + plotH} Z`;
+
+  // Split vertical control into Actual İBB solid continuous part (0..dCircir) & Vision dotted part (dCircir..maxD)
+  const ibbNodes = ctrl.filter((c) => c.distM <= dCircir);
+  const visionNodes = ctrl.filter((c) => c.distM >= dCircir);
+  const ibbPath = ibbNodes.map((c, i) => `${i === 0 ? 'M' : 'L'}${xOf(c.distM)},${yOf(c.railElevM)}`).join(' ');
+  const visionPath = visionNodes.map((c, i) => `${i === 0 ? 'M' : 'L'}${xOf(c.distM)},${yOf(c.railElevM)}`).join(' ');
+
+  const epNode = ctrl.find((c) => c.id === 'east-portal');
+  const wpNode = ctrl.find((c) => c.id === 'west-portal');
+  const xEP = xOf(epNode.distM), yEP = yOf(epNode.railElevM);
+  const xWP = xOf(wpNode.distM), yWP = yOf(wpNode.railElevM);
+  const xCir = xOf(dCircir);
+
+  // Interpolate terrain at a distance for Cendere piers
+  const groundAt = (d) => {
+    for (let i = 1; i < dem.length; i++) {
+      if (dem[i].distM >= d) {
+        const a = dem[i - 1], b = dem[i];
+        const f = (d - a.distM) / Math.max(1, b.distM - a.distM);
+        return a.groundElevM + (b.groundElevM - a.groundElevM) * f;
+      }
+    }
+    return 15;
+  };
+
+  const pierP = [epNode.distM + 140, epNode.distM + 290, epNode.distM + 430]
+    .map((d) => `<line x1="${xOf(d)}" y1="${yEP + 2}" x2="${xOf(d)}" y2="${yOf(groundAt(d))}" stroke="#78350F" stroke-width="2"/>`)
+    .join('');
+
+  // Station nodes interactive markup
+  const stationDistById = Object.fromEntries(ctrl.map((c) => [c.id, c]));
+  const stNodesSvg = BRANCH_STATIONS.map((st, idx) => {
+    const node = stationDistById[st.id];
+    if (!node) return '';
+    const sx = xOf(node.distM);
+    const sy = yOf(node.railElevM);
+    const gy = yOf(st.groundElevM);
+    const isSel = state.selectedStationId === st.id;
+    const isViaduct = st.structure === 'viaduct';
+    const isVision = st.status === 'vision';
+    const anchor = idx === 0 ? 'start' : (idx === BRANCH_STATIONS.length - 1 ? 'end' : 'middle');
+    const titleTip = `${st.name} · ${state.lang === 'tr' ? 'Zemin' : 'Ground'} ${st.groundElevM} m · ${state.lang === 'tr' ? 'Ray' : 'Rail'} ${st.railElevM > 0 ? '+' : ''}${st.railElevM} m (${st.depthM > 0 ? '+' : ''}${st.depthM} m)`;
+
+    return `
+      <g class="elev-station-hit" data-elev-station="${st.id}" role="button" tabindex="0" aria-label="${titleTip}">
+        <title>${titleTip}</title>
+        ${!isViaduct ? `<line x1="${sx}" y1="${gy}" x2="${sx}" y2="${sy}" stroke="#94A3B8" stroke-width="1" stroke-dasharray="2 2"/>` : ''}
+        <circle cx="${sx}" cy="${sy}" r="11" fill="transparent"/>
+        <circle class="elev-node-ring" cx="${sx}" cy="${sy}" r="${isSel ? 5.5 : 4.2}" fill="${isSel ? '#0E1E36' : (isViaduct ? '#FEF3C7' : '#FFFFFF')}" stroke="${isViaduct ? '#78350F' : (isVision ? '#04783B' : '#059A4D')}" stroke-width="${isSel ? 2.8 : 2.2}" ${isVision && !isSel ? 'stroke-dasharray="2.5 1.8"' : ''}/>
+        <text x="${sx}" y="${H - 15}" text-anchor="${anchor}" font-size="9.8" font-weight="${isSel ? '700' : '600'}" fill="${isSel ? '#04783B' : (isViaduct ? '#78350F' : '#0E1E36')}">${st.shortName}</text>
+        <text x="${sx}" y="${H - 4}" text-anchor="${anchor}" font-size="8.2" fill="#475569" font-family="IBM Plex Mono, monospace">${(node.distM / 1000).toFixed(1)}k</text>
+      </g>
+    `;
+  }).join('');
+
+  // Key slope engineering annotations on the full-width graph
+  const xSular = xOf(stationDistById['sular-idaresi'].distM);
+  const xAlibey = xOf(stationDistById['alibeykoy-otogar'].distM);
+  const xVval = xOf(stationDistById['vialand-valley'].distM);
+  const xGop = xOf(stationDistById['gaziosmanpasa'].distM);
+  const xAdapark = xOf(stationDistById['adapark'].distM);
+  const xEsenler = xOf(stationDistById['esenler-belediye'].distM);
+
+  const svg = `
+    <svg viewBox="0 0 ${W} ${H}" width="${W}" height="${H}" role="img" aria-label="${txt.elevDockTitle}">
+      <!-- Section background shading: İBB Project vs Vision Extension -->
+      <rect x="${padL}" y="${padT}" width="${xCir - padL}" height="${plotH}" fill="#FFFFFF"/>
+      <rect x="${xCir}" y="${padT}" width="${W - padR - xCir}" height="${plotH}" fill="#F4F9F6"/>
+
+      <!-- Zone Header Labels -->
+      <text x="${padL + 8}" y="14" font-size="10" font-weight="700" fill="#04783B">${state.lang === 'tr' ? 'İBB PROJE KISMI · SANAYİ - ÇIRÇIR (8,12 km · KESİNTİSİZ)' : 'İBB PROJECT SECTION · SANAYİ - ÇIRÇIR (8.12 km · SOLID)'}</text>
+      <text x="${xCir + 10}" y="14" font-size="10" font-weight="700" fill="#0E1E36">${state.lang === 'tr' ? 'VİZYON UZATMASI · ÇIRÇIR - GÖZTEPE (9,15 km · NOKTALI)' : 'VISION EXTENSION · ÇIRÇIR - GÖZTEPE (9.15 km · DOTTED)'}</text>
+
+      <!-- Horizontal Elevation Grid -->
+      ${[-20, 0, 40, 80, 120]
+        .map(
+          (e) => `<g>
+            <line x1="${padL}" y1="${yOf(e)}" x2="${W - padR}" y2="${yOf(e)}" stroke="${e === 0 ? '#94A3B8' : '#E2E8F0'}" stroke-width="1" ${e === 0 ? 'stroke-dasharray="4 3"' : ''}/>
+            <text x="${padL - 6}" y="${yOf(e) + 3}" text-anchor="end" font-size="9" fill="#475569" font-family="IBM Plex Mono, monospace">${e}m</text>
+          </g>`
+        )
+        .join('')}
+
+      <!-- Copernicus DEM Terrain -->
+      <path d="${terrainArea}" fill="#DCE5EE" opacity="0.82"/>
+      <path d="${terrainLine}" fill="none" stroke="#64748B" stroke-width="1.5"/>
+
+      <!-- Boundary vertical divider at Çırçır -->
+      <line x1="${xCir}" y1="${padT - 12}" x2="${xCir}" y2="${padT + plotH}" stroke="#0E1E36" stroke-width="1.3" stroke-dasharray="4 3"/>
+
+      <!-- Cendere Viaduct piers & deck -->
+      ${pierP}
+      <path d="M${xEP},${yEP} L${xWP},${yWP}" fill="none" stroke="#78350F" stroke-width="7.5" stroke-linecap="butt"/>
+
+      <!-- Actual İBB Project Rail Line: SOLID CONTINUOUS -->
+      <path d="${ibbPath}" fill="none" stroke="#059A4D" stroke-width="3.4" stroke-linejoin="round" stroke-linecap="round"/>
+
+      <!-- Vision Extension Rail Line: DOTTED -->
+      <path d="${visionPath}" fill="none" stroke="#059A4D" stroke-width="3.6" stroke-dasharray="2 6" stroke-linejoin="round" stroke-linecap="round"/>
+
+      <!-- Engineering Grade & Valley Callouts -->
+      <g font-size="8.6" font-weight="700">
+        <rect x="${((xEP + xWP) / 2 - 36).toFixed(1)}" y="${(yEP - 20).toFixed(1)}" width="72" height="14" rx="3" fill="#FEF3C7" stroke="#F59E0B" stroke-width="0.9"/>
+        <text x="${((xEP + xWP) / 2).toFixed(1)}" y="${(yEP - 10).toFixed(1)}" text-anchor="middle" fill="#78350F">${state.lang === 'tr' ? 'Viyadük 553m' : 'Viaduct 553m'}</text>
+
+        <rect x="${((xSular + xAlibey) / 2 - 24).toFixed(1)}" y="${(yOf(22)).toFixed(1)}" width="48" height="14" rx="3" fill="#E8F5EE" stroke="#04783B" stroke-width="0.9"/>
+        <text x="${((xSular + xAlibey) / 2).toFixed(1)}" y="${(yOf(22) + 10).toFixed(1)}" text-anchor="middle" fill="#04783B">-3.15%</text>
+
+        <rect x="${((xAlibey + xCir) / 2 - 22).toFixed(1)}" y="${(yOf(-20)).toFixed(1)}" width="46" height="14" rx="3" fill="#E8F5EE" stroke="#04783B" stroke-width="0.9"/>
+        <text x="${((xAlibey + xCir) / 2 + 1).toFixed(1)}" y="${(yOf(-20) + 10).toFixed(1)}" text-anchor="middle" fill="#04783B">+3.69%</text>
+
+        <rect x="${(xVval - 34).toFixed(1)}" y="${(yOf(56)).toFixed(1)}" width="70" height="14" rx="3" fill="#FFFFFF" stroke="#04783B" stroke-dasharray="3 2" stroke-width="0.9"/>
+        <text x="${(xVval + 1).toFixed(1)}" y="${(yOf(56) + 10).toFixed(1)}" text-anchor="middle" fill="#0E1E36">${state.lang === 'tr' ? '33m vadi · 19m' : '33m val · 19m'}</text>
+
+        <rect x="${((xVval + xGop) / 2 - 18).toFixed(1)}" y="${(yOf(20)).toFixed(1)}" width="46" height="14" rx="3" fill="#E8F5EE" stroke="#04783B" stroke-width="0.9"/>
+        <text x="${((xVval + xGop) / 2 + 5).toFixed(1)}" y="${(yOf(20) + 10).toFixed(1)}" text-anchor="middle" fill="#04783B">+3.65%</text>
+
+        <rect x="${((xAdapark + xEsenler) / 2 - 23).toFixed(1)}" y="${(yOf(48)).toFixed(1)}" width="46" height="14" rx="3" fill="#E8F5EE" stroke="#04783B" stroke-width="0.9"/>
+        <text x="${((xAdapark + xEsenler) / 2).toFixed(1)}" y="${(yOf(48) + 10).toFixed(1)}" text-anchor="middle" fill="#04783B">-1.88%</text>
+      </g>
+
+      <!-- Interactive 13 Station Markers -->
+      ${stNodesSvg}
+    </svg>
+  `;
+
+  body.innerHTML = svg;
+
+  body.querySelectorAll('[data-elev-station]').forEach((el) => {
+    const id = el.dataset.elevStation;
+    el.addEventListener('click', () => selectStation(id, true));
+    el.addEventListener('keydown', (e) => {
+      if (e.key === 'Enter' || e.key === ' ') {
+        e.preventDefault();
+        selectStation(id, true);
+      }
+    });
+  });
+}
+
+/* ============================================================================
+ * RIGHT DRAWER ZOOMED CORRIDOR PROFILES (Sular-Alibeyköy, Vialand-Göztepe, Cendere)
+ * ============================================================================ */
+function buildCendereProfileSvg(txt) {
+  const profile = geometry.cendereProfile;
+  const markers = geometry.meta.corridorMarkers;
+  const W = 310, H = 186, padL = 32, padR = 12, padT = 18, padB = 34;
+  const plotW = W - padL - padR, plotH = H - padT - padB;
+  const maxD = markers.hamidiyeM, maxElev = 120;
 
   const xOf = (d) => +(padL + (d / maxD) * plotW).toFixed(1);
   const yOf = (e) => +(padT + (1 - e / maxElev) * plotH).toFixed(1);
@@ -597,16 +812,11 @@ function buildCendereProfileSvg(txt) {
   const terrainLine = profile.map((p, i) => `${i === 0 ? 'M' : 'L'}${xOf(p.distM)},${yOf(p.groundElevM)}`).join(' ');
   const terrainArea = `${terrainLine} L${xOf(maxD)},${padT + plotH} L${padL},${padT + plotH} Z`;
 
-  const xSey = xOf(0);
-  const ySey = yOf(60);
-  const xEP = xOf(markers.eastPortalM);
-  const yEP = yOf(36);
-  const xAtlas = xOf(markers.atlasM);
-  const yAtlas = yOf(36);
-  const xWP = xOf(markers.westPortalM);
-  const yWP = yOf(38);
-  const xHam = xOf(markers.hamidiyeM);
-  const yHam = yOf(58);
+  const xSey = xOf(0), ySey = yOf(60);
+  const xEP = xOf(markers.eastPortalM), yEP = yOf(36);
+  const xAtlas = xOf(markers.atlasM), yAtlas = yOf(36);
+  const xWP = xOf(markers.westPortalM), yWP = yOf(38);
+  const xHam = xOf(markers.hamidiyeM), yHam = yOf(58);
 
   const pierDists = [markers.eastPortalM + 95, markers.eastPortalM + 205, markers.eastPortalM + 315, markers.atlasM, markers.westPortalM - 55];
   const interpGround = (d) => {
@@ -621,30 +831,19 @@ function buildCendereProfileSvg(txt) {
   };
 
   const piersSvg = pierDists
-    .map((d) => {
-      const gx = xOf(d);
-      const gy = yOf(interpGround(d));
-      return `<line x1="${gx}" y1="${yEP + 2}" x2="${gx}" y2="${gy}" stroke="#78350F" stroke-width="2.2"/>`;
-    })
+    .map((d) => `<line x1="${xOf(d)}" y1="${yEP + 2}" x2="${xOf(d)}" y2="${yOf(interpGround(d))}" stroke="#78350F" stroke-width="2.2"/>`)
     .join('');
 
   return `
     <svg viewBox="0 0 ${W} ${H}" width="${W}" height="${H}" role="img" aria-label="${txt.profileTitle}">
       ${[0, 40, 80, 120]
-        .map(
-          (e) => `<g>
-            <line x1="${padL}" y1="${yOf(e)}" x2="${W - padR}" y2="${yOf(e)}" stroke="#E2E8F0" stroke-width="1"/>
-            <text x="${padL - 5}" y="${yOf(e) + 3}" text-anchor="end" font-size="9" fill="#475569" font-family="IBM Plex Mono, monospace">${e}m</text>
-          </g>`
-        )
+        .map((e) => `<g><line x1="${padL}" y1="${yOf(e)}" x2="${W - padR}" y2="${yOf(e)}" stroke="#E2E8F0" stroke-width="1"/><text x="${padL - 5}" y="${yOf(e) + 3}" text-anchor="end" font-size="9" fill="#475569" font-family="IBM Plex Mono, monospace">${e}m</text></g>`)
         .join('')}
       <path d="${terrainArea}" fill="#DCE5EE" opacity="0.85"/>
       <path d="${terrainLine}" fill="none" stroke="#64748B" stroke-width="1.6"/>
       ${piersSvg}
-      <path d="M${xSey},${ySey} L${xEP},${yEP}" fill="none" stroke="#059A4D" stroke-width="3" stroke-dasharray="5 3"/>
-      <path d="M${xWP},${yWP} L${xHam},${yHam}" fill="none" stroke="#059A4D" stroke-width="3" stroke-dasharray="5 3"/>
-      <path d="M${xEP},${yEP} L${xWP},${yWP}" fill="none" stroke="#78350F" stroke-width="6.5" stroke-linecap="butt"/>
-      <path d="M${xEP},${yEP} L${xWP},${yWP}" fill="none" stroke="#059A4D" stroke-width="3"/>
+      <path d="M${xEP},${yEP} L${xWP},${yWP}" fill="none" stroke="#78350F" stroke-width="7" stroke-linecap="butt"/>
+      <path d="M${xSey},${ySey} L${xEP},${yEP} L${xWP},${yWP} L${xHam},${yHam}" fill="none" stroke="#059A4D" stroke-width="3.2" stroke-linejoin="round"/>
       <circle cx="${xEP}" cy="${yEP}" r="3.5" fill="#FEF3C7" stroke="#0E1E36" stroke-width="1.5"/>
       <circle cx="${xWP}" cy="${yWP}" r="3.5" fill="#FEF3C7" stroke="#0E1E36" stroke-width="1.5"/>
       <circle cx="${xSey}" cy="${ySey}" r="4" fill="#FFFFFF" stroke="#059A4D" stroke-width="2.2"/>
@@ -661,20 +860,11 @@ function buildCendereProfileSvg(txt) {
 
 function buildSularAlibeykoyProfileSvg(txt) {
   const full = geometry.fullProfile;
-  const startD = 3355; // Sular Idaresi-Osmanpasa
-  const endD = 6662;   // Circir M7
+  const startD = 3355, endD = 6662;
   const seg = full.filter((p) => p.distM >= startD - 60 && p.distM <= endD + 60);
-
-  const W = 310;
-  const H = 200;
-  const padL = 34;
-  const padR = 12;
-  const padT = 16;
-  const padB = 34;
-  const plotW = W - padL - padR;
-  const plotH = H - padT - padB;
-  const minElev = -30;
-  const maxElev = 100;
+  const W = 310, H = 196, padL = 34, padR = 12, padT = 16, padB = 34;
+  const plotW = W - padL - padR, plotH = H - padT - padB;
+  const minElev = -30, maxElev = 100;
 
   const xOf = (d) => +(padL + ((d - startD) / (endD - startD)) * plotW).toFixed(1);
   const yOf = (e) => +(padT + (1 - (e - minElev) / (maxElev - minElev)) * plotH).toFixed(1);
@@ -692,108 +882,92 @@ function buildSularAlibeykoyProfileSvg(txt) {
   return `
     <svg viewBox="0 0 ${W} ${H}" width="${W}" height="${H}" role="img" aria-label="${txt.profileSularTitle}">
       ${[-20, 0, 40, 80]
-        .map(
-          (e) => `<g>
-            <line x1="${padL}" y1="${yOf(e)}" x2="${W - padR}" y2="${yOf(e)}" stroke="${e === 0 ? '#94A3B8' : '#E2E8F0'}" stroke-width="1" ${e === 0 ? 'stroke-dasharray="3 3"' : ''}/>
-            <text x="${padL - 5}" y="${yOf(e) + 3}" text-anchor="end" font-size="8.8" fill="#475569" font-family="IBM Plex Mono, monospace">${e}m</text>
-          </g>`
-        )
+        .map((e) => `<g><line x1="${padL}" y1="${yOf(e)}" x2="${W - padR}" y2="${yOf(e)}" stroke="${e === 0 ? '#94A3B8' : '#E2E8F0'}" stroke-width="1" ${e === 0 ? 'stroke-dasharray="3 3"' : ''}/><text x="${padL - 5}" y="${yOf(e) + 3}" text-anchor="end" font-size="8.8" fill="#475569" font-family="IBM Plex Mono, monospace">${e}m</text></g>`)
         .join('')}
-
-      <!-- Natural terrain -->
       <path d="${terrainArea}" fill="#DCE5EE" opacity="0.85"/>
       <path d="${terrainLine}" fill="none" stroke="#64748B" stroke-width="1.6"/>
-
-      <!-- Vertical station shafts showing differential depth balancing -->
-      <line x1="${xSul}" y1="${ySulG}" x2="${xSul}" y2="${ySul}" stroke="#0E1E36" stroke-width="2.4" stroke-dasharray="2 2"/>
-      <line x1="${xAli}" y1="${yAliG}" x2="${xAli}" y2="${yAli}" stroke="#0E1E36" stroke-width="2.4" stroke-dasharray="2 2"/>
+      <line x1="${xSul}" y1="${ySulG}" x2="${xSul}" y2="${ySul}" stroke="#0E1E36" stroke-width="2" stroke-dasharray="2 2"/>
+      <line x1="${xAli}" y1="${yAliG}" x2="${xAli}" y2="${yAli}" stroke="#0E1E36" stroke-width="2" stroke-dasharray="2 2"/>
       <line x1="${xCir}" y1="${yCirG}" x2="${xCir}" y2="${yCir}" stroke="#0E1E36" stroke-width="2" stroke-dasharray="2 2"/>
-
-      <!-- Engineered TBM vertical alignment -->
       <path d="M${xSul},${ySul} L${xGul},${yGul} L${xAli},${yAli} L${xStr},${yStr} L${xCir},${yCir}" fill="none" stroke="#059A4D" stroke-width="3.2" stroke-linejoin="round"/>
-
-      <!-- Station dots -->
-      <circle cx="${xSul}" cy="${ySul}" r="4.2" fill="#FFFFFF" stroke="#059A4D" stroke-width="2.4"/>
-      <circle cx="${xAli}" cy="${yAli}" r="4.5" fill="#FFFFFF" stroke="#0E1E36" stroke-width="2.4"/>
-      <circle cx="${xCir}" cy="${yCir}" r="4.5" fill="#FFFFFF" stroke="#0E1E36" stroke-width="2.4"/>
-
-      <!-- Engineering callout pills -->
-      <rect x="${(xSul + 4).toFixed(1)}" y="${(ySulG + 12).toFixed(1)}" width="46" height="14" rx="3" fill="#FFFFFF" stroke="#94A3B8" stroke-width="0.9"/>
-      <text x="${(xSul + 27).toFixed(1)}" y="${(ySulG + 22).toFixed(1)}" text-anchor="middle" font-size="8.5" font-weight="700" fill="#0E1E36">-54 m</text>
-
+      <circle cx="${xSul}" cy="${ySul}" r="4" fill="#FFFFFF" stroke="#059A4D" stroke-width="2.4"/>
+      <circle cx="${xAli}" cy="${yAli}" r="4.2" fill="#FFFFFF" stroke="#0E1E36" stroke-width="2.4"/>
+      <circle cx="${xCir}" cy="${yCir}" r="4.2" fill="#FFFFFF" stroke="#0E1E36" stroke-width="2.4"/>
+      <rect x="${(xSul + 4).toFixed(1)}" y="${(ySulG + 10).toFixed(1)}" width="44" height="14" rx="3" fill="#FFFFFF" stroke="#94A3B8" stroke-width="0.9"/>
+      <text x="${(xSul + 26).toFixed(1)}" y="${(ySulG + 20).toFixed(1)}" text-anchor="middle" font-size="8.4" font-weight="700" fill="#0E1E36">-54 m</text>
       <rect x="${((xSul + xGul) / 2 - 22).toFixed(1)}" y="${((ySul + yGul) / 2 - 19).toFixed(1)}" width="46" height="14" rx="3" fill="#E8F5EE" stroke="#04783B" stroke-width="0.9"/>
-      <text x="${((xSul + xGul) / 2 + 1).toFixed(1)}" y="${((ySul + yGul) / 2 - 9).toFixed(1)}" text-anchor="middle" font-size="8.5" font-weight="700" fill="#04783B">-3.15%</text>
-
-      <rect x="${(xAli - 24).toFixed(1)}" y="${(yAliG - 20).toFixed(1)}" width="48" height="14" rx="3" fill="#FFFFFF" stroke="#94A3B8" stroke-width="0.9"/>
-      <text x="${xAli}" y="${(yAliG - 10).toFixed(1)}" text-anchor="middle" font-size="8.5" font-weight="700" fill="#0E1E36">-29 m</text>
-
+      <text x="${((xSul + xGul) / 2 + 1).toFixed(1)}" y="${((ySul + yGul) / 2 - 9).toFixed(1)}" text-anchor="middle" font-size="8.4" font-weight="700" fill="#04783B">-3.15%</text>
+      <rect x="${(xAli - 23).toFixed(1)}" y="${(yAliG - 20).toFixed(1)}" width="46" height="14" rx="3" fill="#FFFFFF" stroke="#94A3B8" stroke-width="0.9"/>
+      <text x="${xAli}" y="${(yAliG - 10).toFixed(1)}" text-anchor="middle" font-size="8.4" font-weight="700" fill="#0E1E36">-29 m</text>
       <rect x="${((xStr + xCir) / 2 - 22).toFixed(1)}" y="${((yStr + yCir) / 2 + 5).toFixed(1)}" width="46" height="14" rx="3" fill="#E8F5EE" stroke="#04783B" stroke-width="0.9"/>
-      <text x="${((xStr + xCir) / 2 + 1).toFixed(1)}" y="${((yStr + yCir) / 2 + 15).toFixed(1)}" text-anchor="middle" font-size="8.5" font-weight="700" fill="#04783B">+3.69%</text>
-
-      <!-- Bottom station names -->
-      <text x="${xSul}" y="${H - 14}" text-anchor="start" font-size="9" font-weight="700" fill="#0E1E36">Sular (86m)</text>
-      <text x="${xAli}" y="${H - 14}" text-anchor="middle" font-size="9" font-weight="700" fill="#0E1E36">Alibeyköy (15m)</text>
-      <text x="${xCir}" y="${H - 14}" text-anchor="end" font-size="9" font-weight="700" fill="#0E1E36">Çırçır (84m)</text>
+      <text x="${((xStr + xCir) / 2 + 1).toFixed(1)}" y="${((yStr + yCir) / 2 + 15).toFixed(1)}" text-anchor="middle" font-size="8.4" font-weight="700" fill="#04783B">+3.69%</text>
+      <text x="${xSul}" y="${H - 14}" text-anchor="start" font-size="8.8" font-weight="700" fill="#0E1E36">Sular (86m)</text>
+      <text x="${xAli}" y="${H - 14}" text-anchor="middle" font-size="8.8" font-weight="700" fill="#0E1E36">Alibeyköy (15m)</text>
+      <text x="${xCir}" y="${H - 14}" text-anchor="end" font-size="8.8" font-weight="700" fill="#0E1E36">Çırçır (84m)</text>
     </svg>
   `;
 }
 
-function buildFullProfileSvg(txt) {
-  const full = geometry.fullProfile;
-  const ctrl = geometry.verticalControl;
-  const maxD = 6662;
+function buildVisionProfileSvg(txt) {
+  const dem = geometry.completeDemProfile;
+  const ctrl = geometry.completeVerticalControl;
+  const startD = geometry.meta.circirDistFromSanayiM;
+  const endD = geometry.meta.totalWithVisionM;
+  const seg = dem.filter((p) => p.distM >= startD - 120 && p.distM <= endD + 120);
+  const visNodes = ctrl.filter((c) => c.distM >= startD);
 
-  const W = 310;
-  const H = 196;
-  const padL = 34;
-  const padR = 12;
-  const padT = 16;
-  const padB = 34;
-  const plotW = W - padL - padR;
-  const plotH = H - padT - padB;
-  const minElev = -30;
-  const maxElev = 120;
+  const W = 310, H = 196, padL = 34, padR = 12, padT = 16, padB = 34;
+  const plotW = W - padL - padR, plotH = H - padT - padB;
+  const minElev = 0, maxElev = 135;
 
-  const xOf = (d) => +(padL + (d / maxD) * plotW).toFixed(1);
+  const xOf = (d) => +(padL + ((d - startD) / (endD - startD)) * plotW).toFixed(1);
   const yOf = (e) => +(padT + (1 - (e - minElev) / (maxElev - minElev)) * plotH).toFixed(1);
 
-  const terrainLine = full.map((p, i) => `${i === 0 ? 'M' : 'L'}${xOf(p.distM)},${yOf(p.groundElevM)}`).join(' ');
-  const terrainArea = `${terrainLine} L${xOf(maxD)},${padT + plotH} L${padL},${padT + plotH} Z`;
-  const railLine = ctrl.map((c, i) => `${i === 0 ? 'M' : 'L'}${xOf(c.distM)},${yOf(c.railElevM)}`).join(' ');
+  const terrainLine = seg.map((p, i) => `${i === 0 ? 'M' : 'L'}${xOf(Math.max(startD, Math.min(endD, p.distM)))},${yOf(p.groundElevM)}`).join(' ');
+  const terrainArea = `${terrainLine} L${xOf(endD)},${padT + plotH} L${padL},${padT + plotH} Z`;
+  const railDotted = visNodes.map((c, i) => `${i === 0 ? 'M' : 'L'}${xOf(c.distM)},${yOf(c.railElevM)}`).join(' ');
 
-  const xEP = xOf(1041), yEP = yOf(36);
-  const xWP = xOf(1594), yWP = yOf(38);
-  const xAtlas = xOf(1471), yAtlas = yOf(36);
-  const xSul = xOf(3355), ySul = yOf(32);
-  const xAli = xOf(5318), yAli = yOf(-14);
-  const xCir = xOf(6662), yCir = yOf(22);
+  const byId = Object.fromEntries(visNodes.map((n) => [n.id, n]));
+  const xCir = xOf(byId['circir'].distM), yCir = yOf(byId['circir'].railElevM);
+  const xVia = xOf(byId['vialand'].distM), yVia = yOf(byId['vialand'].railElevM);
+  const xVval = xOf(byId['vialand-valley'].distM);
+  const xGop = xOf(byId['gaziosmanpasa'].distM), yGop = yOf(byId['gaziosmanpasa'].railElevM);
+  const xAda = xOf(byId['adapark'].distM), yAda = yOf(byId['adapark'].railElevM);
+  const xEse = xOf(byId['esenler-belediye'].distM), yEse = yOf(byId['esenler-belediye'].railElevM);
+  const xGoz = xOf(byId['goztepe'].distM), yGoz = yOf(byId['goztepe'].railElevM);
 
   return `
-    <svg viewBox="0 0 ${W} ${H}" width="${W}" height="${H}" role="img" aria-label="${txt.profileFullTitle}">
-      ${[-20, 0, 40, 80, 120]
-        .map(
-          (e) => `<g>
-            <line x1="${padL}" y1="${yOf(e)}" x2="${W - padR}" y2="${yOf(e)}" stroke="${e === 0 ? '#94A3B8' : '#E2E8F0'}" stroke-width="1" ${e === 0 ? 'stroke-dasharray="3 3"' : ''}/>
-            <text x="${padL - 5}" y="${yOf(e) + 3}" text-anchor="end" font-size="8.5" fill="#475569" font-family="IBM Plex Mono, monospace">${e}m</text>
-          </g>`
-        )
+    <svg viewBox="0 0 ${W} ${H}" width="${W}" height="${H}" role="img" aria-label="${txt.profileVisionTitle}">
+      ${[0, 40, 80, 120]
+        .map((e) => `<g><line x1="${padL}" y1="${yOf(e)}" x2="${W - padR}" y2="${yOf(e)}" stroke="#E2E8F0" stroke-width="1"/><text x="${padL - 5}" y="${yOf(e) + 3}" text-anchor="end" font-size="8.8" fill="#475569" font-family="IBM Plex Mono, monospace">${e}m</text></g>`)
         .join('')}
       <path d="${terrainArea}" fill="#DCE5EE" opacity="0.85"/>
-      <path d="${terrainLine}" fill="none" stroke="#64748B" stroke-width="1.5"/>
-      <path d="${railLine}" fill="none" stroke="#059A4D" stroke-width="2.6" stroke-dasharray="4 2.5"/>
-      <path d="M${xEP},${yEP} L${xWP},${yWP}" fill="none" stroke="#78350F" stroke-width="6"/>
-      <path d="M${xEP},${yEP} L${xWP},${yWP}" fill="none" stroke="#059A4D" stroke-width="2.6"/>
-      <circle cx="${xOf(0)}" cy="${yOf(60)}" r="3.2" fill="#FFFFFF" stroke="#059A4D" stroke-width="2"/>
-      <circle cx="${xAtlas}" cy="${yAtlas}" r="3.6" fill="#FEF3C7" stroke="#78350F" stroke-width="2"/>
-      <circle cx="${xOf(2464)}" cy="${yOf(58)}" r="3.2" fill="#FFFFFF" stroke="#059A4D" stroke-width="2"/>
-      <circle cx="${xSul}" cy="${ySul}" r="3.4" fill="#FFFFFF" stroke="#059A4D" stroke-width="2"/>
-      <circle cx="${xAli}" cy="${yAli}" r="3.8" fill="#FFFFFF" stroke="#0E1E36" stroke-width="2.2"/>
-      <circle cx="${xCir}" cy="${yCir}" r="3.8" fill="#FFFFFF" stroke="#0E1E36" stroke-width="2.2"/>
-      <text x="${xOf(0)}" y="${H - 14}" text-anchor="start" font-size="8.5" font-weight="700" fill="#0E1E36">Seyr.</text>
-      <text x="${xAtlas}" y="${H - 14}" text-anchor="middle" font-size="8.5" font-weight="700" fill="#78350F">Viyadük</text>
-      <text x="${xSul}" y="${H - 14}" text-anchor="middle" font-size="8.5" font-weight="700" fill="#0E1E36">Sular</text>
-      <text x="${xAli}" y="${H - 14}" text-anchor="middle" font-size="8.5" font-weight="700" fill="#0E1E36">Alibeyköy</text>
-      <text x="${xCir}" y="${H - 14}" text-anchor="end" font-size="8.5" font-weight="700" fill="#0E1E36">Çırçır</text>
+      <path d="${terrainLine}" fill="none" stroke="#64748B" stroke-width="1.6"/>
+
+      <!-- Dotted Vision Extension Rail Alignment -->
+      <path d="${railDotted}" fill="none" stroke="#059A4D" stroke-width="3.4" stroke-dasharray="2 5.5" stroke-linecap="round" stroke-linejoin="round"/>
+
+      ${[
+        [xCir, yCir], [xVia, yVia], [xGop, yGop],
+        [xOf(byId['bosna-cukurcesme'].distM), yOf(byId['bosna-cukurcesme'].railElevM)],
+        [xAda, yAda], [xEse, yEse], [xGoz, yGoz]
+      ]
+        .map(([cx, cy]) => `<circle cx="${cx}" cy="${cy}" r="3.6" fill="#FFFFFF" stroke="#04783B" stroke-width="2"/>`)
+        .join('')}
+
+      <rect x="${(xVval - 22).toFixed(1)}" y="${(yOf(56)).toFixed(1)}" width="52" height="14" rx="3" fill="#FFFFFF" stroke="#04783B" stroke-dasharray="3 2" stroke-width="0.9"/>
+      <text x="${(xVval + 4).toFixed(1)}" y="${(yOf(56) + 10).toFixed(1)}" text-anchor="middle" font-size="8" font-weight="700" fill="#0E1E36">33m vadi</text>
+
+      <rect x="${((xVval + xGop) / 2 - 14).toFixed(1)}" y="${(yOf(26)).toFixed(1)}" width="44" height="14" rx="3" fill="#E8F5EE" stroke="#04783B" stroke-width="0.9"/>
+      <text x="${((xVval + xGop) / 2 + 8).toFixed(1)}" y="${(yOf(26) + 10).toFixed(1)}" text-anchor="middle" font-size="8.2" font-weight="700" fill="#04783B">+3.65%</text>
+
+      <rect x="${((xAda + xEse) / 2 - 22).toFixed(1)}" y="${(yOf(44)).toFixed(1)}" width="44" height="14" rx="3" fill="#E8F5EE" stroke="#04783B" stroke-width="0.9"/>
+      <text x="${((xAda + xEse) / 2).toFixed(1)}" y="${(yOf(44) + 10).toFixed(1)}" text-anchor="middle" font-size="8.2" font-weight="700" fill="#04783B">-1.88%</text>
+
+      <text x="${xCir}" y="${H - 14}" text-anchor="start" font-size="8.5" font-weight="700" fill="#0E1E36">Çırçır</text>
+      <text x="${xGop}" y="${H - 14}" text-anchor="middle" font-size="8.5" font-weight="700" fill="#0E1E36">GOP</text>
+      <text x="${xAda}" y="${H - 14}" text-anchor="middle" font-size="8.5" font-weight="700" fill="#0E1E36">Adapark</text>
+      <text x="${xGoz}" y="${H - 14}" text-anchor="end" font-size="8.5" font-weight="700" fill="#0E1E36">Göztepe</text>
     </svg>
   `;
 }
@@ -802,27 +976,35 @@ function renderViaductProfilePanel() {
   const container = document.getElementById('panel-viaduct');
   const txt = t();
   const mode = state.profileMode;
-  const eng = geometry.meta.sularAlibeykoyEngineering;
+  const engS = geometry.meta.sularAlibeykoyEngineering;
+  const engV = geometry.meta.visionEngineering;
 
-  const title = mode === 'sular' ? txt.profileSularTitle : (mode === 'full' ? txt.profileFullTitle : txt.profileTitle);
-  const subtitle = mode === 'sular' ? txt.profileSularSubtitle : (mode === 'full' ? txt.profileFullSubtitle : txt.profileSubtitle);
-  const source = mode === 'sular' ? txt.profileSularSource : (mode === 'full' ? txt.profileFullSource : txt.profileSource);
-  const svg = mode === 'sular' ? buildSularAlibeykoyProfileSvg(txt) : (mode === 'full' ? buildFullProfileSvg(txt) : buildCendereProfileSvg(txt));
-  const zoomBtnLabel = mode === 'sular' ? txt.profileZoomSularBtn : (mode === 'full' ? txt.profileZoomFullBtn : txt.profileZoomBtn);
+  const title = mode === 'sular' ? txt.profileSularTitle : (mode === 'vision' ? txt.profileVisionTitle : txt.profileTitle);
+  const subtitle = mode === 'sular' ? txt.profileSularSubtitle : (mode === 'vision' ? txt.profileVisionSubtitle : txt.profileSubtitle);
+  const source = mode === 'sular' ? txt.profileSularSource : (mode === 'vision' ? txt.profileVisionSource : txt.profileSource);
+  const svg = mode === 'sular' ? buildSularAlibeykoyProfileSvg(txt) : (mode === 'vision' ? buildVisionProfileSvg(txt) : buildCendereProfileSvg(txt));
+  const zoomBtnLabel = mode === 'sular' ? txt.profileZoomSularBtn : (mode === 'vision' ? txt.profileZoomVisionBtn : txt.profileZoomBtn);
 
-  const kpiHtml = mode === 'sular' && eng
-    ? `<div class="profile-kpis">
-        <div class="profile-kpi"><span>${state.lang === 'tr' ? 'Zemin / Ray farkı' : 'Ground / Rail drop'}</span><strong>${eng.surfaceDropM} m → ${eng.railDropM} m</strong></div>
-        <div class="profile-kpi"><span>${state.lang === 'tr' ? 'Pik TBM eğimi' : 'Peak TBM grade'}</span><strong>${eng.peakDescentGradePct}% / 4%</strong></div>
-        <div class="profile-kpi"><span>${state.lang === 'tr' ? 'Vadi / Dere örtüsü' : 'Valley cover'}</span><strong>${eng.gullyCoverM} m / ${eng.streamCoverM} m</strong></div>
-      </div>`
-    : '';
+  let kpiHtml = '';
+  if (mode === 'sular' && engS) {
+    kpiHtml = `<div class="profile-kpis">
+      <div class="profile-kpi"><span>${state.lang === 'tr' ? 'Zemin / Ray farkı' : 'Ground / Rail'}</span><strong>${engS.surfaceDropM} m → ${engS.railDropM} m</strong></div>
+      <div class="profile-kpi"><span>${state.lang === 'tr' ? 'Pik TBM eğimi' : 'Peak grade'}</span><strong>${engS.peakDescentGradePct}% / 4%</strong></div>
+      <div class="profile-kpi"><span>${state.lang === 'tr' ? 'Vadi örtüsü' : 'Valley cover'}</span><strong>${engS.gullyCoverM} m / ${engS.streamCoverM} m</strong></div>
+    </div>`;
+  } else if (mode === 'vision' && engV) {
+    kpiHtml = `<div class="profile-kpis">
+      <div class="profile-kpi"><span>${state.lang === 'tr' ? 'Vialand vadisi' : 'Vialand valley'}</span><strong>${engV.vialandValleyFloorM} m (${engV.vialandValleyCoverM} m)</strong></div>
+      <div class="profile-kpi"><span>${state.lang === 'tr' ? 'GOP tırmanışı' : 'GOP climb'}</span><strong>+${engV.vialandGopClimbGradePct}% / 4%</strong></div>
+      <div class="profile-kpi"><span>${state.lang === 'tr' ? 'Adapark inişi' : 'Adapark drop'}</span><strong>${engV.adaparkEsenlerGradePct}%</strong></div>
+    </div>`;
+  }
 
   container.innerHTML = `
     <div class="profile-mode-bar" role="group" aria-label="${txt.tabViaduct}">
       <button type="button" class="profile-mode-btn ${mode === 'sular' ? 'is-active' : ''}" data-profile-mode="sular">${txt.profileModeSular}</button>
+      <button type="button" class="profile-mode-btn ${mode === 'vision' ? 'is-active' : ''}" data-profile-mode="vision">${txt.profileModeVision}</button>
       <button type="button" class="profile-mode-btn ${mode === 'cendere' ? 'is-active' : ''}" data-profile-mode="cendere">${txt.profileModeCendere}</button>
-      <button type="button" class="profile-mode-btn ${mode === 'full' ? 'is-active' : ''}" data-profile-mode="full">${txt.profileModeFull}</button>
     </div>
     <div>
       <h2 class="profile-title">${title}</h2>
@@ -832,20 +1014,21 @@ function renderViaductProfilePanel() {
     ${kpiHtml}
     <div class="legend-block" style="border-top:0;padding-top:0;">
       <div class="legend-item">
+        <span class="elev-swatch elev-swatch--solid" aria-hidden="true"></span>
+        <span>${txt.profileIbbSolid}</span>
+      </div>
+      <div class="legend-item">
+        <span class="elev-swatch elev-swatch--dotted" aria-hidden="true"></span>
+        <span>${txt.profileVisionDotted}</span>
+      </div>
+      <div class="legend-item">
         <span class="swatch swatch--viaduct" aria-hidden="true"></span>
         <span>${txt.profileViaduct} (${geometry.meta.viaductSpanM} m)</span>
       </div>
-      <div class="legend-item">
-        <span class="swatch" style="background:repeating-linear-gradient(90deg,#059A4D 0 6px,transparent 6px 9px);height:4px;" aria-hidden="true"></span>
-        <span>${txt.profileTunnel}</span>
-      </div>
-      <div class="legend-item">
-        <span class="swatch" style="background:#94A3B8;height:4px;" aria-hidden="true"></span>
-        <span>${txt.profileGround}</span>
-      </div>
     </div>
     <p class="profile-source">${source}</p>
-    <button type="button" id="btn-profile-zoom" class="btn btn--primary">${zoomBtnLabel}</button>
+    <button type="button" id="btn-open-wide-elev" class="btn btn--primary">${txt.openWideGraphBtn}</button>
+    <button type="button" id="btn-profile-zoom" class="btn btn--secondary">${zoomBtnLabel}</button>
   `;
 
   container.querySelectorAll('[data-profile-mode]').forEach((btn) => {
@@ -855,11 +1038,22 @@ function renderViaductProfilePanel() {
     });
   });
 
+  document.getElementById('btn-open-wide-elev')?.addEventListener('click', () => setElevDockOpen(true));
   document.getElementById('btn-profile-zoom')?.addEventListener('click', () => {
     if (state.profileMode === 'sular') focusSularAlibeykoyOnMap();
-    else if (state.profileMode === 'full') fitEntireRoute();
+    else if (state.profileMode === 'vision') focusVisionOnMap();
     else focusViaductOnMap();
   });
+}
+
+function setElevDockOpen(isOpen) {
+  state.elevDockOpen = isOpen;
+  const dock = document.getElementById('elevation-dock');
+  const btn = document.getElementById('btn-elev-graph');
+  dock.hidden = !isOpen;
+  btn.setAttribute('aria-expanded', String(isOpen));
+  if (isOpen) renderFullElevationDock();
+  setTimeout(() => map && map.invalidateSize(), 40);
 }
 
 function setDrawerOpen(isOpen) {
@@ -892,8 +1086,8 @@ function selectStation(stationId, flyTo = true) {
   switchTab('station');
   renderStationPanel();
   renderStripDiagram();
+  if (state.elevDockOpen) renderFullElevationDock();
 
-  // Refresh selected marker ring
   BRANCH_STATIONS.forEach((st) => {
     const marker = stationMarkerMap.get(st.id);
     if (marker) {
@@ -938,6 +1132,18 @@ function focusSularAlibeykoyOnMap() {
   });
 }
 
+function focusVisionOnMap() {
+  const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  const bounds = L.latLngBounds(geometry.tracks.m2VisionExt);
+  const isDesktop = window.innerWidth > 960;
+  map.fitBounds(bounds, {
+    paddingTopLeft: isDesktop ? [290, 50] : [24, 50],
+    paddingBottomRight: isDesktop ? [370, 50] : [24, 50],
+    animate: !reduceMotion,
+    maxZoom: 14
+  });
+}
+
 function openProfile(mode = 'cendere', zoomMap = true) {
   state.profileMode = mode;
   setDrawerOpen(true);
@@ -945,20 +1151,17 @@ function openProfile(mode = 'cendere', zoomMap = true) {
   renderViaductProfilePanel();
   if (zoomMap) {
     if (mode === 'sular') focusSularAlibeykoyOnMap();
-    else if (mode === 'full') fitEntireRoute();
+    else if (mode === 'vision') focusVisionOnMap();
     else focusViaductOnMap();
   }
-}
-
-function openViaductProfile(zoomMap = true) {
-  openProfile('cendere', zoomMap);
 }
 
 function fitEntireRoute() {
   const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
   const bounds = L.latLngBounds([
     ...geometry.tracks.m2BranchExisting,
-    ...geometry.tracks.m2ExtFull
+    ...geometry.tracks.m2ExtFull,
+    ...geometry.tracks.m2VisionExt
   ]);
   const isDesktop = window.innerWidth > 960;
   map.fitBounds(bounds, {
@@ -982,14 +1185,16 @@ function applyTranslations() {
 
   document.getElementById('btn-lang').textContent = txt.langSwitch;
   document.getElementById('btn-close-drawer').setAttribute('aria-label', txt.closePanel);
+  document.getElementById('btn-close-elev').setAttribute('aria-label', txt.elevDockClose);
   document.getElementById('btn-toggle-controls').setAttribute('aria-label', txt.expandControls);
 
   const summary = document.getElementById('route-summary');
   if (geometry && summary) {
     summary.textContent = txt.routeSummary(
       BRANCH_STATIONS.length,
+      fmtKm(geometry.meta.totalWithVisionM),
       fmtKm(geometry.meta.totalBranchM),
-      fmtKm(geometry.meta.extensionM)
+      fmtKm(geometry.meta.visionExtensionM)
     );
   }
 
@@ -998,12 +1203,15 @@ function applyTranslations() {
     renderStripDiagram();
     renderStationPanel();
     renderViaductProfilePanel();
+    if (state.elevDockOpen) renderFullElevationDock();
   }
 }
 
 function wireEvents() {
   document.getElementById('btn-fit-route').addEventListener('click', fitEntireRoute);
-  document.getElementById('btn-viaduct-focus').addEventListener('click', () => openViaductProfile(true));
+  document.getElementById('btn-elev-graph').addEventListener('click', () => setElevDockOpen(!state.elevDockOpen));
+  document.getElementById('btn-close-elev').addEventListener('click', () => setElevDockOpen(false));
+  document.getElementById('btn-viaduct-focus').addEventListener('click', () => openProfile('cendere', true));
 
   document.getElementById('btn-lang').addEventListener('click', () => {
     state.lang = state.lang === 'tr' ? 'en' : 'tr';
@@ -1014,12 +1222,10 @@ function wireEvents() {
     setBasemap(state.basemap === 'light' ? 'osm' : 'light');
   });
 
-  // Basemap segmented buttons
   document.querySelectorAll('.seg-btn[data-basemap]').forEach((btn) => {
     btn.addEventListener('click', () => setBasemap(btn.dataset.basemap));
   });
 
-  // Layer toggles
   document.getElementById('chk-context').addEventListener('change', (e) => {
     state.showContext = e.target.checked;
     syncLayerVisibility();
@@ -1035,7 +1241,6 @@ function wireEvents() {
     syncLayerVisibility();
   });
 
-  // Collapsible controls panel
   document.getElementById('btn-toggle-controls').addEventListener('click', (e) => {
     const btn = e.currentTarget;
     const panel = btn.closest('.controls-panel');
@@ -1046,24 +1251,26 @@ function wireEvents() {
     panel.classList.toggle('is-collapsed', expanded);
   });
 
-  // Drawer tabs & close/open
   document.getElementById('tab-station').addEventListener('click', () => switchTab('station'));
   document.getElementById('tab-viaduct').addEventListener('click', () => switchTab('viaduct'));
   document.getElementById('btn-close-drawer').addEventListener('click', () => setDrawerOpen(false));
   document.getElementById('btn-open-drawer').addEventListener('click', () => setDrawerOpen(true));
 
-  // Keyboard Escape closes drawer (R-26 / R-32)
   document.addEventListener('keydown', (e) => {
     if (e.key === 'Escape') {
-      const drawer = document.getElementById('inspector-drawer');
-      if (!drawer.hidden) {
-        setDrawerOpen(false);
-        document.getElementById('btn-open-drawer').focus();
+      if (state.elevDockOpen) {
+        setElevDockOpen(false);
+        document.getElementById('btn-elev-graph').focus();
+      } else {
+        const drawer = document.getElementById('inspector-drawer');
+        if (!drawer.hidden) {
+          setDrawerOpen(false);
+          document.getElementById('btn-open-drawer').focus();
+        }
       }
     }
   });
 
-  // Real PNG & SVG Exports (R-26)
   document.getElementById('btn-export-png').addEventListener('click', async () => {
     showInfoBanner(t().exportingPng, 5000);
     const result = await exportMapPNG({
@@ -1105,8 +1312,8 @@ async function init() {
   map = L.map('map', {
     zoomControl: false,
     preferCanvas: false,
-    center: [41.092, 28.972],
-    zoom: 13
+    center: [41.078, 28.925],
+    zoom: 12
   });
 
   L.control.zoom({ position: 'bottomleft' }).addTo(map);
@@ -1126,7 +1333,6 @@ async function init() {
   wireEvents();
   fitEntireRoute();
 
-  // Start collapsed on small mobile screens so map is unobstructed
   if (window.innerWidth <= 600) {
     const ctrlBtn = document.getElementById('btn-toggle-controls');
     ctrlBtn.setAttribute('aria-expanded', 'false');
