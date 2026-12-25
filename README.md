@@ -1,0 +1,77 @@
+# M2 Sanayi Mahallesi - Çırçır (+ Göztepe Vizyon, M15) Haritası
+
+İstanbul M2 şube hattının (Sanayi Mahallesi - Seyrantepe) Çırçır'a uzatılmasına yönelik İBB projesini ve Çırçır'dan Göztepe'ye uzanan kişisel vizyon etabını OpenStreetMap üzerinde gösteren etkileşimli web haritası.
+
+Harita, Metro İstanbul'un hat renklerini ve araç içi hat şeması düzenini temel alır. Gerçek istasyon koordinatları, OpenStreetMap raylı sistem geometrileri ve Copernicus DEM zemin yükseklikleriyle hazırlanmıştır.
+
+## Hat yapısı
+
+Koridor toplam 17,27 km uzunluğunda ve 13 istasyonludur. İki bölüm haritada ve yükseklik grafiğinde birbirinden açıkça ayrılır:
+
+- Sanayi Mahallesi - Çırçır (8,12 km, kesintisiz yeşil): Mevcut 1,46 km Sanayi Mahallesi - Seyrantepe şubesinin devamında yer alan 6,66 km uzunluğundaki İBB proje uzatması.
+- Çırçır - Göztepe (9,15 km, kesikli yeşil): İBB'nin mevcut planlarında yer almayan, kişisel öneri niteliğindeki Vizyon Uzatması. Haritada kesikli, yükseklik grafiğinde noktalı çizgiyle gösterilir.
+
+Mevcut ağ bağlamı için M2 ana hattı, M7 (Mecidiyeköy - Mahmutbey), T4, T5 ve F3 hatları OpenStreetMap verisinden aktarılarak alt katmana eklenmiştir.
+
+## İstasyonlar ve düşey kotlar
+
+| Sıra | İstasyon | Etap | Yapı | Zemin kotu (DEM) | Ray kotu | Derinlik / Yükseklik | Aktarma |
+|---|---|---|---|---:|---:|---:|---|
+| 01 | Sanayi Mahallesi | Mevcut | Yeraltı | 124 m | +96 m | -28 m | M2 |
+| 02 | Seyrantepe | Mevcut | Yeraltı | 87 m | +60 m | -27 m | F3 |
+| 03 | Atlas Üniversitesi-Vadi | İBB Proje | Viyadük | 19 m | +36 m | +17 m | - |
+| 04 | Hamidiye | İBB Proje | Yeraltı | 109 m | +58 m | -51 m | - |
+| 05 | Sular İdaresi-Osmanpaşa | İBB Proje | Yeraltı | 86 m | +32 m | -54 m | - |
+| 06 | Alibeyköy Cep Otogarı | İBB Proje | Yeraltı | 15 m | -14 m | -29 m | T5 |
+| 07 | Çırçır | İBB Proje | Yeraltı | 84 m | +22 m | -62 m | M7 |
+| 08 | Vialand | Vizyon | Yeraltı | 85 m | +14 m | -71 m | - |
+| 09 | Gaziosmanpaşa | Vizyon | Yeraltı | 119 m | +50 m | -69 m | - |
+| 10 | Bosna Çukurçeşme | Vizyon | Yeraltı | 115 m | +72 m | -43 m | T4 |
+| 11 | 15 Temmuz Mahallesi - Adapark | Vizyon | Yeraltı | 115 m | +73 m | -42 m | - |
+| 12 | Esenler Belediye | Vizyon | Yeraltı | 70 m | +40 m | -30 m | - |
+| 13 | Göztepe | Vizyon | Yeraltı | 62 m | +32 m | -30 m | M7 |
+
+## Kot ve vadi geçiş çözümleri
+
+Güzergah boyunca ağır raylı sistemler için %4,0 maksimum eğim sınırı korunur. Kritik üç bölgede uygulanan çözümler şunlardır:
+
+Cendere Vadisi geçişinde hat, Seyrantepe batı kuyruk tünelinden çıktıktan sonra Hasdal O-2 otoyol viyadüğünden bağımsız, 553 m uzunluğunda ayrı bir metro viyadüğüne geçer. Cendere tabanı 9 m kotundadır; Atlas Üniversitesi-Vadi istasyonu bu viyadük tabliyesi üzerinde +36 m ray kotunda yer alır.
+
+Sular İdaresi-Osmanpaşa (86 m) ile Alibeyköy Cep Otogarı (15 m) arasındaki 71 m zemin farkı, iki istasyonun derinliği dengelenerek çözülür. Sular İdaresi-Osmanpaşa -54 m derin şaft istasyonu (+32 m ray), Alibeyköy Cep Otogarı ise -29 m diyafram duvarlı aç-kapa istasyon (-14 m ray) olarak konumlanır. Böylece ray düşüşü 46 m ile sınırlanır. TBM tüneli -3,15% pik eğimle ara vadiyi (11 m) 20 m örtü altında, Alibeyköy Deresi tabanını (4 m) 19 m örtü altında geçer ve Çırçır M7 istasyonuna +3,69% eğimle tırmanır.
+
+Vizyon Uzatmasında Vialand güneyindeki vadi tabanı 33 m kotuna iner ve hemen ardından Gaziosmanpaşa sırtı 119 m kotuna çıkar. Vialand istasyonu -71 m derin şaft (+14 m ray) olarak yerleştirilince 33 m vadi tabanı 19 m örtüyle geçilir; Gaziosmanpaşa'nın -69 m derinlikte (+50 m ray) tutulmasıyla tırmanış eğimi +3,65% seviyesinde kalır. 15 Temmuz Mahallesi - Adapark (+73 m ray) platosundan Esenler Belediye (+40 m) ve Göztepe (+32 m) yönüne iniş ise -1,88% ve -0,52% eğimlerle tamamlanır.
+
+## Uygulamada neler var
+
+- OSM, Sade (CartoDB Positron) ve Uydu (Esri World Imagery) altlık geçişi ile aktarma hatları, viyadük/kot etiketleri ve istasyon isimleri için ayrı katman anahtarları.
+- Alt şeritte 13 istasyonlu Metro İstanbul hat şeması (İBB bölümü kesintisiz, Vizyon bölümü kesikli) ve haritayla eşzamanlı odaklanma.
+- Üst çubuktan açılıp kapanabilen 17,27 km tam hat yükseklik grafiği (İBB proje kısmı kesintisiz, Vizyon Uzatması noktalı; grafikteki istasyonlara tıklandığında harita o istasyona gider).
+- Sağ panelde istasyon detay kartları (mesafeler, DEM ve ray kotu, aktarmalar, kopyalanabilir WGS84 koordinatları) ve üç ayrı yakınlaştırılmış boykesit görünümü (Sular - Alibeyköy, Vialand - Göztepe, Cendere).
+- Türkçe / İngilizce dil değişimi ve çakışmasız etiket yerleşimli 2x PNG ile vektörel SVG dışa aktarımı.
+
+## Yerel çalıştırma
+
+Uygulama saf HTML, CSS ve ES Modülleri ile yazılmıştır; derleme veya paket kurulumu gerektirmez. Proje klasöründe herhangi bir statik sunucu başlatmak yeterlidir:
+
+```bash
+python3 -m http.server 4173
+```
+
+Ardından tarayıcıda `http://localhost:4173` adresini açın.
+
+## Dosya yapısı
+
+| Dosya | Görevi |
+|---|---|
+| `index.html` | Sayfa iskeleti, üst araç çubuğu, katman/detay panelleri, yükseklik grafiği ve alt hat şeması |
+| `styles.css` | Metro İstanbul renk paleti, WCAG AA kontrast ayarları ve mobil uyumlu yerleşim |
+| `app.js` | Leaflet harita denetimi, viyadük ayakları ve portallar, etkileşimli yükseklik grafiği ve boykesitler |
+| `export.js` | Çakışma önleyici etiket yerleşimiyle 2x PNG ve vektörel SVG dışa aktarımı |
+| `data/stations.js` | 13 şube/vizyon istasyonu, aktarma istasyonları ve TR/EN arayüz metinleri |
+| `data/geometry.json` | OpenStreetMap raylı sistem geometrileri, eğri koordinatları ve 90 noktalı Copernicus DEM profili |
+
+## Veri kaynakları
+
+- Mevcut raylı sistem hatları ve istasyon konumları: OpenStreetMap katkıda bulunanları (Overpass API)
+- Zemin yükseklik profili: Open-Meteo Copernicus DEM
+- Harita altlıkları: OpenStreetMap, CARTO, Esri World Imagery
