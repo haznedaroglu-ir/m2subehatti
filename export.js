@@ -71,6 +71,106 @@ function fmtKmLang(meters, lang) {
   return lang === 'tr' ? v.replace('.', ',') : v;
 }
 
+function rectsOverlap(a, b, pad = 0) {
+  return !(
+    a.x + a.w + pad <= b.x ||
+    b.x + b.w + pad <= a.x ||
+    a.y + a.h + pad <= b.y ||
+    b.y + b.h + pad <= a.y
+  );
+}
+
+function rectOverlapArea(a, b, pad = 0) {
+  const ox = Math.max(0, Math.min(a.x + a.w + pad, b.x + b.w + pad) - Math.max(a.x - pad, b.x - pad));
+  const oy = Math.max(0, Math.min(a.y + a.h + pad, b.y + b.h + pad) - Math.max(a.y - pad, b.y - pad));
+  return ox * oy;
+}
+
+/**
+ * Deterministic collision-free label placement for PNG and SVG exports.
+ * Evaluates preferred and alternate placements around each station, penalizing
+ * overlaps with previously placed labels, station markers, and map edges.
+ */
+export function layoutExportLabels(items, bounds) {
+  const placed = [];
+  const dotBoxes = items.map((it) => ({
+    id: it.id,
+    x: it.x - it.r - 4,
+    y: it.y - it.r - 4,
+    w: (it.r + 4) * 2,
+    h: (it.r + 4) * 2
+  }));
+
+  const dirOrderMap = {
+    top: ['top', 'top-left', 'top-right', 'bottom', 'left', 'right', 'top-far', 'bottom-far'],
+    bottom: ['bottom', 'bottom-left', 'bottom-right', 'top', 'left', 'right', 'bottom-far', 'top-far'],
+    left: ['left', 'top-left', 'bottom-left', 'top', 'bottom', 'right', 'left-far', 'top-far'],
+    right: ['right', 'top-right', 'bottom-right', 'top', 'bottom', 'left', 'right-far', 'bottom-far']
+  };
+
+  const candidateRect = (it, slot) => {
+    const gap = it.r + 7;
+    const farGap = it.r + 28;
+    const { x, y, w, h } = it;
+    switch (slot) {
+      case 'top': return { x: x - w / 2, y: y - gap - h, w, h, leader: false };
+      case 'bottom': return { x: x - w / 2, y: y + gap, w, h, leader: false };
+      case 'left': return { x: x - gap - w, y: y - h / 2, w, h, leader: false };
+      case 'right': return { x: x + gap, y: y - h / 2, w, h, leader: false };
+      case 'top-left': return { x: x - w + 10, y: y - gap - h - 4, w, h, leader: false };
+      case 'top-right': return { x: x - 10, y: y - gap - h - 4, w, h, leader: false };
+      case 'bottom-left': return { x: x - w + 10, y: y + gap + 4, w, h, leader: false };
+      case 'bottom-right': return { x: x - 10, y: y + gap + 4, w, h, leader: false };
+      case 'top-far': return { x: x - w / 2, y: y - farGap - h, w, h, leader: true };
+      case 'bottom-far': return { x: x - w / 2, y: y + farGap, w, h, leader: true };
+      case 'left-far': return { x: x - farGap - w, y: y - h / 2, w, h, leader: true };
+      case 'right-far': return { x: x + farGap, y: y - h / 2, w, h, leader: true };
+      default: return { x: x - w / 2, y: y - gap - h, w, h, leader: false };
+    }
+  };
+
+  // Place longest / trickiest labels first (or station order with collision scoring)
+  items.forEach((it) => {
+    const slots = dirOrderMap[it.preferredDir || 'top'] || dirOrderMap.top;
+    let best = null;
+    let bestScore = Infinity;
+
+    slots.forEach((slot, slotIdx) => {
+      const cand = candidateRect(it, slot);
+      let score = slotIdx * 12 + (cand.leader ? 22 : 0);
+
+      // Penalize clipping outside map frame
+      if (cand.x < bounds.left + 6) score += 2000 + (bounds.left + 6 - cand.x) * 40;
+      if (cand.x + cand.w > bounds.right - 6) score += 2000 + (cand.x + cand.w - (bounds.right - 6)) * 40;
+      if (cand.y < bounds.top + 6) score += 2000 + (bounds.top + 6 - cand.y) * 40;
+      if (cand.y + cand.h > bounds.bottom - 6) score += 2000 + (cand.y + cand.h - (bounds.bottom - 6)) * 40;
+
+      // Strongly penalize overlapping any placed label
+      placed.forEach((p) => {
+        if (rectsOverlap(cand, p.rect, 5)) {
+          score += 5000 + rectOverlapArea(cand, p.rect, 5) * 20;
+        }
+      });
+
+      // Strongly penalize overlapping any station dot
+      dotBoxes.forEach((db) => {
+        if (rectsOverlap(cand, db, 2)) {
+          score += 3500 + rectOverlapArea(cand, db, 2) * 15;
+        }
+      });
+
+      if (score < bestScore) {
+        bestScore = score;
+        best = { item: it, rect: cand, slot };
+      }
+    });
+
+    placed.push(best);
+  });
+
+  return placed;
+}
+
 export async function exportMapPNG({ map, geometry, stations, contextStations, state, t }) {
   const size = map.getSize();
   const scale = 2;
@@ -165,9 +265,9 @@ export async function exportMapPNG({ map, geometry, stations, contextStations, s
   drawPolyline(geometry.tracks.m2ExtFull, '#FFFFFF', 10.5, 0.95);
   drawPolyline(geometry.tracks.m2ExtFull, c.M2, 6.2, 1);
 
-  // Vision Extension Çırçır - Göztepe (dashed)
-  drawPolyline(geometry.tracks.m2VisionExt, '#FFFFFF', 10, 0.92, [11, 9], 'butt');
-  drawPolyline(geometry.tracks.m2VisionExt, c.M2, 5.8, 0.96, [11, 9], 'butt');
+  // Vision Extension Çırçır - Göztepe (dashed M2 green over clean continuous halo)
+  drawPolyline(geometry.tracks.m2VisionExt, '#FFFFFF', 9.2, 0.84, [], 'round');
+  drawPolyline(geometry.tracks.m2VisionExt, c.M2, 5.8, 0.98, [12, 9], 'butt');
 
   // Cendere Viaduct deck & pier ticks
   if (state.showViaduct) {
@@ -217,6 +317,10 @@ export async function exportMapPNG({ map, geometry, stations, contextStations, s
     });
   }
 
+  // 1. Draw all station markers first
+  ctx.font = '700 11.5px "IBM Plex Sans", sans-serif';
+  const labelInputs = [];
+
   stations.forEach((st) => {
     const [x, y] = project([st.lat, st.lon]);
     const isInterchange = st.transfers.length > 0;
@@ -242,21 +346,50 @@ export async function exportMapPNG({ map, geometry, stations, contextStations, s
       ctx.arc(x, y, r - 3, 0, Math.PI * 2);
       ctx.stroke();
     }
+    ctx.restore();
 
     if (state.showLabels) {
-      ctx.font = '700 11.5px "IBM Plex Sans", sans-serif';
-      const label = st.name;
-      const tw = ctx.measureText(label).width;
-      const padX = 6;
-      const boxW = tw + padX * 2;
-      const boxH = 21;
-      let lx = x - boxW / 2;
-      let ly = y - 31;
-      if (st.labelDir === 'right') { lx = x + 13; ly = y - 10.5; }
-      else if (st.labelDir === 'left') { lx = x - boxW - 13; ly = y - 10.5; }
-      else if (st.labelDir === 'bottom') { lx = x - boxW / 2; ly = y + 13; }
+      const tw = ctx.measureText(st.name).width;
+      labelInputs.push({
+        id: st.id,
+        station: st,
+        x,
+        y,
+        r,
+        w: tw + 12,
+        h: 21,
+        preferredDir: st.labelDir || 'top'
+      });
+    }
+  });
 
-      drawRoundedRect(ctx, lx, ly, boxW, boxH, 4);
+  // 2. Draw collision-free station labels above all tracks & dots
+  if (state.showLabels && labelInputs.length) {
+    const placedLabels = layoutExportLabels(labelInputs, {
+      left: 8,
+      right: width - 8,
+      top: headerH + 8,
+      bottom: headerH + height - 8
+    });
+
+    placedLabels.forEach(({ item, rect }) => {
+      const st = item.station;
+      const isViaduct = st.structure === 'viaduct';
+      const isVision = st.status === 'vision';
+
+      ctx.save();
+      if (rect.leader) {
+        const cx = Math.max(rect.x, Math.min(item.x, rect.x + rect.w));
+        const cy = Math.max(rect.y, Math.min(item.y, rect.y + rect.h));
+        ctx.strokeStyle = isViaduct ? '#92400E' : '#475569';
+        ctx.lineWidth = 1.2;
+        ctx.beginPath();
+        ctx.moveTo(item.x, item.y);
+        ctx.lineTo(cx, cy);
+        ctx.stroke();
+      }
+
+      drawRoundedRect(ctx, rect.x, rect.y, rect.w, rect.h, 4);
       ctx.fillStyle = isViaduct ? '#FFFBEB' : (isVision ? '#F7FDF9' : '#FFFFFF');
       ctx.fill();
       ctx.strokeStyle = isViaduct ? '#92400E' : (isVision ? '#04783B' : '#0E1E36');
@@ -265,12 +398,14 @@ export async function exportMapPNG({ map, geometry, stations, contextStations, s
       ctx.stroke();
       ctx.setLineDash([]);
 
+      ctx.font = '700 11.5px "IBM Plex Sans", sans-serif';
       ctx.fillStyle = isViaduct ? '#78350F' : '#0E1E36';
+      ctx.textAlign = 'center';
       ctx.textBaseline = 'middle';
-      ctx.fillText(label, lx + padX, ly + boxH / 2 + 0.5);
-    }
-    ctx.restore();
-  });
+      ctx.fillText(st.name, rect.x + rect.w / 2, rect.y + rect.h / 2 + 0.5);
+      ctx.restore();
+    });
+  }
 
   ctx.restore();
 
@@ -489,6 +624,8 @@ export function exportMapSVG({ geometry, stations, contextStations, state, t }) 
     });
   }
 
+  // 1. Draw all station circles first
+  const svgLabelInputs = [];
   stations.forEach((st) => {
     const [x, y] = proj([st.lat, st.lon]);
     const isInterchange = st.transfers.length > 0;
@@ -502,17 +639,44 @@ export function exportMapSVG({ geometry, stations, contextStations, state, t }) 
     }
 
     if (state.showLabels) {
-      const approxW = st.name.length * 7.2 + 18;
-      let lx = x - approxW / 2;
-      let ly = y - 34;
-      if (st.labelDir === 'right') { lx = x + 14; ly = y - 12; }
-      else if (st.labelDir === 'left') { lx = x - approxW - 14; ly = y - 12; }
-      else if (st.labelDir === 'bottom') { lx = x - approxW / 2; ly = y + 14; }
-
-      parts.push(`<rect x="${lx.toFixed(1)}" y="${ly.toFixed(1)}" width="${approxW.toFixed(1)}" height="24" rx="4" fill="${isViaduct ? '#FFFBEB' : (isVision ? '#F7FDF9' : '#FFFFFF')}" stroke="${isViaduct ? '#92400E' : (isVision ? '#04783B' : '#0E1E36')}" stroke-width="1.5" ${isVision ? 'stroke-dasharray="4 2.5"' : ''}/>`);
-      parts.push(`<text x="${(lx + approxW / 2).toFixed(1)}" y="${(ly + 16).toFixed(1)}" text-anchor="middle" font-size="12" font-weight="700" fill="${isViaduct ? '#78350F' : '#0E1E36'}">${escapeXml(st.name)}</text>`);
+      const approxW = Math.round(st.name.length * 7.2 + 20);
+      svgLabelInputs.push({
+        id: st.id,
+        station: st,
+        x,
+        y,
+        r,
+        w: approxW,
+        h: 24,
+        preferredDir: st.labelDir || 'top'
+      });
     }
   });
+
+  // 2. Draw collision-free station labels above all tracks & circles
+  if (state.showLabels && svgLabelInputs.length) {
+    const placedSvgLabels = layoutExportLabels(svgLabelInputs, {
+      left: 12,
+      right: W - 12,
+      top: mapTop + 12,
+      bottom: mapTop + mapH - 12
+    });
+
+    placedSvgLabels.forEach(({ item, rect }) => {
+      const st = item.station;
+      const isViaduct = st.structure === 'viaduct';
+      const isVision = st.status === 'vision';
+
+      if (rect.leader) {
+        const cx = Math.max(rect.x, Math.min(item.x, rect.x + rect.w));
+        const cy = Math.max(rect.y, Math.min(item.y, rect.y + rect.h));
+        parts.push(`<line x1="${item.x}" y1="${item.y}" x2="${cx.toFixed(1)}" y2="${cy.toFixed(1)}" stroke="${isViaduct ? '#92400E' : '#475569'}" stroke-width="1.3"/>`);
+      }
+
+      parts.push(`<rect x="${rect.x.toFixed(1)}" y="${rect.y.toFixed(1)}" width="${rect.w.toFixed(1)}" height="${rect.h}" rx="4" fill="${isViaduct ? '#FFFBEB' : (isVision ? '#F7FDF9' : '#FFFFFF')}" stroke="${isViaduct ? '#92400E' : (isVision ? '#04783B' : '#0E1E36')}" stroke-width="1.5" ${isVision ? 'stroke-dasharray="4 2.5"' : ''}/>`);
+      parts.push(`<text x="${(rect.x + rect.w / 2).toFixed(1)}" y="${(rect.y + 16).toFixed(1)}" text-anchor="middle" font-size="12" font-weight="700" fill="${isViaduct ? '#78350F' : '#0E1E36'}">${escapeXml(st.name)}</text>`);
+    });
+  }
 
   parts.push(`</g>`);
 
