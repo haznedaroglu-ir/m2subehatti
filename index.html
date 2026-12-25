@@ -63,7 +63,7 @@
 
     <div id="map-error" class="status-banner status-banner--error" role="alert" hidden>
       <span id="map-error-text" data-i18n="tileError">Harita altlık karoları yüklenemedi. Farklı bir altlık deneyebilirsiniz.</span>
-      <button type="button" id="btn-retry-tiles" class="btn btn--small btn--error-action" data-i18n="switchLightBasemap">Sade Altlığa Geç</button>
+      <button type="button" id="btn-retry-tiles" class="btn btn--small btn--error-action" data-i18n="switchAltBasemap">Uydu Altlığına Geç</button>
     </div>
 
     <div id="export-status" class="status-banner status-banner--info" role="status" aria-live="polite" hidden></div>
@@ -82,7 +82,6 @@
           <legend class="sr-only" data-i18n="basemapLegend">Harita Altlığı</legend>
           <div class="segmented-control" role="radiogroup" aria-label="Harita altlığı">
             <button type="button" class="seg-btn is-active" data-basemap="osm" aria-pressed="true" data-i18n="basemapOsm">OSM</button>
-            <button type="button" class="seg-btn" data-basemap="light" aria-pressed="false" data-i18n="basemapLight">Sade</button>
             <button type="button" class="seg-btn" data-basemap="satellite" aria-pressed="false" data-i18n="basemapSat">Uydu</button>
           </div>
         </fieldset>

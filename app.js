@@ -10,15 +10,6 @@ const BASEMAPS = {
       attribution: '&copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a> contributors'
     }
   },
-  light: {
-    url: 'https://{s}.basemaps.cartocdn.com/light_all/{z}/{x}/{y}{r}.png',
-    options: {
-      maxZoom: 19,
-      subdomains: 'abcd',
-      crossOrigin: 'anonymous',
-      attribution: '&copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a> &copy; CARTO'
-    }
-  },
   satellite: {
     url: 'https://server.arcgisonline.com/ArcGIS/rest/services/World_Imagery/MapServer/tile/{z}/{y}/{x}',
     options: {
@@ -1219,7 +1210,7 @@ function wireEvents() {
   });
 
   document.getElementById('btn-retry-tiles').addEventListener('click', () => {
-    setBasemap(state.basemap === 'light' ? 'osm' : 'light');
+    setBasemap(state.basemap === 'satellite' ? 'osm' : 'satellite');
   });
 
   document.querySelectorAll('.seg-btn[data-basemap]').forEach((btn) => {
