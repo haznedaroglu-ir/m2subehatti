@@ -35,11 +35,11 @@ Mevcut ağ bağlamı için M2 ana hattı, M7 (Mecidiyeköy - Mahmutbey), T4, T5 
 
 Güzergah boyunca ağır raylı sistemler için %4,0 maksimum eğim sınırı korunur. Kritik üç bölgede uygulanan çözümler şunlardır:
 
-Cendere Vadisi geçişinde hat, Seyrantepe batı kuyruk tünelinden çıktıktan sonra Hasdal O-2 otoyol viyadüğünden bağımsız, 553 m uzunluğunda ayrı bir metro viyadüğüne geçer. Cendere tabanı 9 m kotundadır; Atlas Üniversitesi-Vadi istasyonu bu viyadük tabliyesi üzerinde +36 m ray kotunda yer alır.
+Cendere Vadisi geçişinde hat, Seyrantepe batı kuyruk tünelinden çıktıktan sonra Hasdal O-2 otoyol viyadüğünden bağımsız, 553 m uzunluğunda ayrı bir metro viyadüğüne geçer. Cendere tabanı 9 m kotundadır; Atlas Üniversitesi-Vadi istasyonu bu viyadük tabliyesi üzerinde +36 m ray kotunda yer alır. (Bu istasyon için dereden perona çıkan asansör sayısı biraz fazla olacaktır.)
 
 Sular İdaresi-Osmanpaşa (86 m) ile Alibeyköy Cep Otogarı (15 m) arasındaki 71 m zemin farkı, iki istasyonun derinliği dengelenerek çözülür. Sular İdaresi-Osmanpaşa -54 m derin şaft istasyonu (+32 m ray), Alibeyköy Cep Otogarı ise -29 m diyafram duvarlı aç-kapa istasyon (-14 m ray) olarak konumlanır. Böylece ray düşüşü 46 m ile sınırlanır. TBM tüneli -3,15% pik eğimle ara vadiyi (11 m) 20 m örtü altında, Alibeyköy Deresi tabanını (4 m) 19 m örtü altında geçer ve Çırçır M7 istasyonuna +3,69% eğimle tırmanır.
 
-Vizyon Uzatmasında Vialand güneyindeki vadi tabanı 33 m kotuna iner ve hemen ardından Gaziosmanpaşa sırtı 119 m kotuna çıkar. Vialand istasyonu -71 m derin şaft (+14 m ray) olarak yerleştirilince 33 m vadi tabanı 19 m örtüyle geçilir; Gaziosmanpaşa'nın -69 m derinlikte (+50 m ray) tutulmasıyla tırmanış eğimi +3,65% seviyesinde kalır. 15 Temmuz Mahallesi - Adapark (+73 m ray) platosundan Esenler Belediye (+40 m) ve Göztepe (+32 m) yönüne iniş ise -1,88% ve -0,52% eğimlerle tamamlanır.
+Vizyon Uzatmasında Vialand güneyindeki vadi tabanı 33 m kotuna iner ve hemen ardından Gaziosmanpaşa sırtı 119 m kotuna çıkar. Vialand istasyonu -71 m derin şaft (+14 m ray) olarak yerleştirilince 33 m vadi tabanı 19 m örtüyle geçilir; Gaziosmanpaşa'nın -69 m derinlikte (+50 m ray) tutulmasıyla tırmanış eğimi +3,65% seviyesinde kalır. 15 Temmuz Mahallesi - Adapark (+73 m ray) platosundan Esenler Belediye (+40 m) ve Göztepe (+32 m) yönüne iniş ise -1,88% ve -0,52% eğimlerle tamamlanır. (Vialand istasyonuna o Vialand Vadisi'nin en dibinden giriş eklenecektir.)
 
 ## Uygulamada neler var
 
