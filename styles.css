@@ -1,0 +1,1303 @@
+/* Metro İstanbul Wayfinding Design System
+ * Core chrome: Deep Navy #0E1E36 + Crisp Paper White #FFFFFF / #F4F6F8
+ * Deliberate brand accent: Official M2 Green #059A4D (AA text/badge #04783B)
+ * Engineering highlight: Viaduct Ochre #92400E / #FEF3C7
+ */
+
+:root {
+  --navy: #0E1E36;
+  --navy-hover: #182F52;
+  --navy-border: #253F66;
+  --surface: #FFFFFF;
+  --surface-muted: #F4F6F8;
+  --border: #D5DCE4;
+  --border-strong: #94A3B8;
+  --ink: #0E1E36;
+  --ink-secondary: #475569;
+
+  --m2-line: #059A4D;
+  --m2-badge: #04783B;
+  --m2-tint: #E8F5EE;
+  --m7-line: #F490B3;
+  --m7-ink: #0E1E36;
+  --t5-line: #7B72B2;
+  --t5-badge: #62589C;
+  --f3-line: #7A745A;
+  --f3-badge: #5F5A45;
+  --metro-red: #C8102E;
+  --viaduct-ink: #78350F;
+  --viaduct-bg: #FEF3C7;
+  --viaduct-accent: #92400E;
+  --error-ink: #991B1B;
+  --error-bg: #FEF2F2;
+
+  --radius-sm: 4px;
+  --radius-md: 8px;
+  --shadow-panel: 0 4px 14px rgba(14, 30, 54, 0.14);
+  --font-sans: "IBM Plex Sans", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+  --font-mono: "IBM Plex Mono", ui-monospace, SFMono-Regular, Menlo, monospace;
+
+  --topbar-h: 58px;
+  --strip-h: 112px;
+}
+
+*, *::before, *::after {
+  box-sizing: border-box;
+}
+
+html, body {
+  margin: 0;
+  padding: 0;
+  height: 100%;
+  width: 100%;
+  font-family: var(--font-sans);
+  color: var(--ink);
+  background: var(--surface-muted);
+  -webkit-font-smoothing: antialiased;
+  overflow: hidden;
+}
+
+/* R-39: Base layer pointer cursor for every enabled interactive element */
+a[href],
+button:not(:disabled),
+summary,
+select:not(:disabled),
+label[for],
+input[type="checkbox"]:not(:disabled),
+input[type="radio"]:not(:disabled),
+[role="button"]:not([aria-disabled="true"]),
+[role="tab"]:not([aria-disabled="true"]) {
+  cursor: pointer;
+}
+
+button:disabled,
+[aria-disabled="true"] {
+  cursor: not-allowed;
+  opacity: 0.55;
+}
+
+/* R-32: High-contrast visible focus indicator */
+:focus-visible {
+  outline: 3px solid #04783B;
+  outline-offset: 2px;
+}
+
+.topbar :focus-visible {
+  outline-color: #FFFFFF;
+}
+
+.sr-only {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  margin: -1px;
+  overflow: hidden;
+  clip: rect(0, 0, 0, 0);
+  white-space: nowrap;
+  border: 0;
+}
+
+.skip-link {
+  position: absolute;
+  top: -100px;
+  left: 12px;
+  z-index: 2000;
+  background: var(--navy);
+  color: #FFFFFF;
+  padding: 10px 14px;
+  border-radius: var(--radius-sm);
+  font-weight: 600;
+  text-decoration: none;
+}
+
+.skip-link:focus {
+  top: 10px;
+}
+
+/* Top Metro İstanbul Wayfinding Header */
+.topbar {
+  height: var(--topbar-h);
+  background: var(--navy);
+  color: #FFFFFF;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 0 16px;
+  border-bottom: 3px solid var(--m2-line);
+  position: relative;
+  z-index: 1000;
+}
+
+.topbar-brand {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  min-width: 0;
+}
+
+.metro-roundel {
+  display: flex;
+  align-items: center;
+  flex-shrink: 0;
+}
+
+.line-pill {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  font-weight: 700;
+  font-size: 0.875rem;
+  letter-spacing: 0.02em;
+  padding: 3px 9px;
+  border-radius: var(--radius-sm);
+  flex-shrink: 0;
+  line-height: 1.25;
+}
+
+.line-pill--m2 {
+  background: var(--m2-badge);
+  color: #FFFFFF;
+}
+
+.line-pill--m7 {
+  background: var(--m7-line);
+  color: var(--m7-ink);
+}
+
+.line-pill--t5 {
+  background: var(--t5-badge);
+  color: #FFFFFF;
+}
+
+.line-pill--f3 {
+  background: var(--f3-badge);
+  color: #FFFFFF;
+}
+
+.brand-titles {
+  min-width: 0;
+}
+
+.title-row {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.site-title {
+  margin: 0;
+  font-size: 1.05rem;
+  font-weight: 700;
+  line-height: 1.2;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.project-tag {
+  font-size: 0.75rem;
+  font-weight: 600;
+  padding: 2px 7px;
+  border-radius: var(--radius-sm);
+  background: #223B61;
+  color: #FFFFFF;
+  border: 1px solid #4A6A99;
+  flex-shrink: 0;
+}
+
+.site-subtitle {
+  margin: 2px 0 0;
+  font-size: 0.78rem;
+  color: #CBD5E1;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.topbar-actions {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  flex-shrink: 0;
+}
+
+.export-group {
+  display: inline-flex;
+  flex-shrink: 0;
+  border-radius: var(--radius-sm);
+  overflow: hidden;
+  border: 1px solid var(--navy-border);
+}
+
+.export-group .btn {
+  border: 0;
+  border-radius: 0;
+}
+
+.export-group .btn + .btn {
+  border-left: 1px solid var(--navy-border);
+}
+
+.btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  font-family: inherit;
+  font-size: 0.82rem;
+  font-weight: 600;
+  min-height: 36px;
+  padding: 6px 12px;
+  border-radius: var(--radius-sm);
+  border: 1px solid transparent;
+  transition: background-color 0.14s ease, border-color 0.14s ease, color 0.14s ease;
+  white-space: nowrap;
+}
+
+.btn--dark {
+  background: #172B4B;
+  color: #FFFFFF;
+  border-color: var(--navy-border);
+}
+
+.btn--dark:hover {
+  background: #223D68;
+  border-color: #4A6A99;
+}
+
+.btn--dark:active {
+  background: #0F1F3A;
+}
+
+.btn--viaduct {
+  background: var(--viaduct-bg);
+  color: var(--viaduct-ink);
+  border-color: #D97706;
+}
+
+.btn--viaduct:hover {
+  background: #FDE68A;
+}
+
+.btn--viaduct:active {
+  background: #FCD34D;
+}
+
+.btn--lang {
+  background: transparent;
+  color: #FFFFFF;
+  border-color: #4A6A99;
+  min-width: 40px;
+  padding: 6px 10px;
+}
+
+.btn--lang:hover {
+  background: #1B3357;
+}
+
+.btn--primary {
+  background: var(--m2-badge);
+  color: #FFFFFF;
+  border-color: var(--m2-badge);
+}
+
+.btn--primary:hover {
+  background: #03602F;
+}
+
+.btn--secondary {
+  background: var(--surface);
+  color: var(--ink);
+  border-color: var(--border-strong);
+}
+
+.btn--secondary:hover {
+  background: var(--surface-muted);
+  border-color: var(--ink);
+}
+
+.btn--small {
+  min-height: 32px;
+  padding: 4px 10px;
+  font-size: 0.78rem;
+}
+
+.btn--error-action {
+  background: var(--error-ink);
+  color: #FFFFFF;
+}
+
+.btn--error-action:hover {
+  background: #7F1D1D;
+}
+
+/* Main Workspace */
+.workspace {
+  position: relative;
+  width: 100%;
+  height: calc(100vh - var(--topbar-h) - var(--strip-h));
+  height: calc(100dvh - var(--topbar-h) - var(--strip-h));
+}
+
+.map-canvas {
+  width: 100%;
+  height: 100%;
+  background: #E5E9EE;
+  z-index: 1;
+}
+
+/* Status Banners */
+.status-banner {
+  position: absolute;
+  top: 12px;
+  left: 50%;
+  transform: translateX(-50%);
+  z-index: 700;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 8px 14px;
+  border-radius: var(--radius-md);
+  font-size: 0.84rem;
+  font-weight: 500;
+  box-shadow: var(--shadow-panel);
+  max-width: calc(100% - 32px);
+}
+
+.status-banner[hidden] {
+  display: none;
+}
+
+.status-banner--loading {
+  background: var(--surface);
+  color: var(--ink);
+  border: 1px solid var(--border);
+}
+
+.status-banner--error {
+  background: var(--error-bg);
+  color: var(--error-ink);
+  border: 1px solid #FCA5A5;
+}
+
+.status-banner--info {
+  background: var(--navy);
+  color: #FFFFFF;
+  border: 1px solid var(--navy-border);
+}
+
+.loading-bar {
+  width: 16px;
+  height: 16px;
+  border: 2px solid var(--border);
+  border-top-color: var(--m2-badge);
+  border-radius: 50%;
+  animation: spin 0.8s linear infinite;
+  flex-shrink: 0;
+}
+
+@keyframes spin {
+  to { transform: rotate(360deg); }
+}
+
+/* Floating Solid Transit Panels (R-10: no glassmorphism, crisp borders) */
+.map-panel {
+  position: absolute;
+  z-index: 600;
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-md);
+  box-shadow: var(--shadow-panel);
+}
+
+/* Left Controls Panel */
+.controls-panel {
+  top: 14px;
+  left: 14px;
+  width: 264px;
+}
+
+.panel-header-compact {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 10px 12px;
+  border-bottom: 1px solid var(--border);
+}
+
+.panel-heading {
+  margin: 0;
+  font-size: 0.84rem;
+  font-weight: 700;
+  color: var(--ink);
+}
+
+.icon-toggle-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 28px;
+  height: 28px;
+  border: 1px solid var(--border);
+  border-radius: var(--radius-sm);
+  background: var(--surface);
+  color: var(--ink);
+}
+
+.icon-toggle-btn:hover {
+  background: var(--surface-muted);
+}
+
+.icon-toggle-btn[aria-expanded="false"] svg {
+  transform: rotate(-90deg);
+}
+
+.controls-body {
+  padding: 12px;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.controls-body[hidden] {
+  display: none;
+}
+
+.basemap-fieldset {
+  margin: 0;
+  padding: 0;
+  border: 0;
+}
+
+.segmented-control {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  border: 1px solid var(--border-strong);
+  border-radius: var(--radius-sm);
+  overflow: hidden;
+  background: var(--surface-muted);
+}
+
+.seg-btn {
+  border: 0;
+  background: transparent;
+  color: var(--ink);
+  font-family: inherit;
+  font-size: 0.8rem;
+  font-weight: 600;
+  min-height: 34px;
+  padding: 5px 6px;
+}
+
+.seg-btn + .seg-btn {
+  border-left: 1px solid var(--border);
+}
+
+.seg-btn:hover {
+  background: #E2E8F0;
+}
+
+.seg-btn.is-active {
+  background: var(--navy);
+  color: #FFFFFF;
+}
+
+.layer-toggles {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.toggle-row {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 0.82rem;
+  color: var(--ink);
+  min-height: 26px;
+}
+
+.toggle-row input[type="checkbox"] {
+  width: 16px;
+  height: 16px;
+  accent-color: var(--m2-badge);
+  flex-shrink: 0;
+}
+
+.legend-block {
+  border-top: 1px solid var(--border);
+  padding-top: 10px;
+  display: flex;
+  flex-direction: column;
+  gap: 7px;
+  font-size: 0.78rem;
+  color: var(--ink-secondary);
+}
+
+.legend-item {
+  display: flex;
+  align-items: center;
+  gap: 9px;
+}
+
+.swatch {
+  width: 24px;
+  height: 6px;
+  flex-shrink: 0;
+  border-radius: 2px;
+}
+
+.swatch--m2-solid {
+  background: var(--m2-line);
+}
+
+.swatch--viaduct {
+  height: 10px;
+  background: linear-gradient(
+    to bottom,
+    #78350F 0%,
+    #78350F 20%,
+    var(--m2-line) 20%,
+    var(--m2-line) 80%,
+    #78350F 80%,
+    #78350F 100%
+  );
+  border-radius: 1px;
+}
+
+.swatch--portal {
+  width: 14px;
+  height: 14px;
+  margin: 0 5px;
+  border: 2px solid var(--navy);
+  border-top-left-radius: 7px;
+  border-top-right-radius: 7px;
+  background: #FDE68A;
+}
+
+.legend-context-row {
+  display: flex;
+  align-items: center;
+  gap: 5px;
+  flex-wrap: wrap;
+  margin-top: 2px;
+}
+
+.mini-pill {
+  font-size: 0.68rem;
+  font-weight: 700;
+  padding: 2px 5px;
+  border-radius: 3px;
+  line-height: 1.1;
+}
+
+.mini-pill--m2 { background: var(--m2-badge); color: #FFFFFF; }
+.mini-pill--m7 { background: var(--m7-line); color: var(--m7-ink); }
+.mini-pill--t5 { background: var(--t5-badge); color: #FFFFFF; }
+.mini-pill--f3 { background: var(--f3-badge); color: #FFFFFF; }
+
+.legend-note {
+  font-size: 0.74rem;
+  color: var(--ink-secondary);
+}
+
+/* Right Inspector Drawer */
+.inspector-drawer {
+  top: 14px;
+  right: 14px;
+  width: 344px;
+  max-height: calc(100% - 28px);
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+}
+
+.inspector-drawer[hidden] {
+  display: none;
+}
+
+.reopen-drawer-btn {
+  top: 14px;
+  right: 14px;
+  padding: 9px 14px;
+  font-family: inherit;
+  font-size: 0.84rem;
+  font-weight: 600;
+  color: var(--ink);
+  min-height: 40px;
+}
+
+.reopen-drawer-btn:hover {
+  background: var(--surface-muted);
+}
+
+.reopen-drawer-btn[hidden] {
+  display: none;
+}
+
+.drawer-tabs {
+  display: flex;
+  align-items: center;
+  border-bottom: 1px solid var(--border);
+  background: var(--surface-muted);
+}
+
+.drawer-tab {
+  flex: 1;
+  border: 0;
+  background: transparent;
+  color: var(--ink-secondary);
+  font-family: inherit;
+  font-size: 0.82rem;
+  font-weight: 600;
+  padding: 11px 12px;
+  border-bottom: 3px solid transparent;
+  min-height: 42px;
+}
+
+.drawer-tab:hover {
+  color: var(--ink);
+  background: #EAF0F6;
+}
+
+.drawer-tab.is-active {
+  color: var(--ink);
+  background: var(--surface);
+  border-bottom-color: var(--m2-badge);
+}
+
+.drawer-close-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 42px;
+  height: 42px;
+  border: 0;
+  border-left: 1px solid var(--border);
+  background: transparent;
+  color: var(--ink);
+  flex-shrink: 0;
+}
+
+.drawer-close-btn:hover {
+  background: #E2E8F0;
+}
+
+.drawer-body {
+  padding: 16px 16px 22px;
+  overflow-y: auto;
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+}
+
+.drawer-body[hidden] {
+  display: none;
+}
+
+/* Station Detail Content */
+.station-header-band {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 10px;
+  padding-bottom: 12px;
+  border-bottom: 2px solid var(--m2-line);
+}
+
+.station-seq {
+  font-family: var(--font-mono);
+  font-size: 0.78rem;
+  font-weight: 600;
+  color: var(--m2-badge);
+  margin-bottom: 2px;
+}
+
+.station-name-heading {
+  margin: 0;
+  font-size: 1.15rem;
+  font-weight: 700;
+  line-height: 1.25;
+  color: var(--ink);
+}
+
+.station-district {
+  margin: 3px 0 0;
+  font-size: 0.82rem;
+  color: var(--ink-secondary);
+}
+
+.tag-row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+}
+
+.struct-tag {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  font-size: 0.76rem;
+  font-weight: 600;
+  padding: 4px 8px;
+  border-radius: var(--radius-sm);
+}
+
+.struct-tag--viaduct {
+  background: var(--viaduct-bg);
+  color: var(--viaduct-ink);
+  border: 1px solid #F59E0B;
+}
+
+.struct-tag--underground {
+  background: var(--surface-muted);
+  color: var(--ink);
+  border: 1px solid var(--border);
+}
+
+.struct-tag--existing {
+  background: var(--m2-tint);
+  color: var(--ink);
+  border: 1px solid #86EFAC;
+}
+
+.metrics-dl {
+  margin: 0;
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 10px 12px;
+  padding: 10px 0;
+  border-top: 1px solid var(--border);
+  border-bottom: 1px solid var(--border);
+}
+
+.metrics-dl dt {
+  font-size: 0.74rem;
+  color: var(--ink-secondary);
+  margin-bottom: 2px;
+}
+
+.metrics-dl dd {
+  margin: 0;
+  font-family: var(--font-mono);
+  font-size: 0.86rem;
+  font-weight: 600;
+  color: var(--ink);
+}
+
+.station-note {
+  margin: 0;
+  font-size: 0.85rem;
+  line-height: 1.5;
+  color: var(--ink);
+}
+
+.transfers-section h3,
+.coords-section h3 {
+  margin: 0 0 6px;
+  font-size: 0.78rem;
+  font-weight: 700;
+  color: var(--ink-secondary);
+}
+
+.transfer-list {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.transfer-item {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 0.83rem;
+  color: var(--ink);
+}
+
+.coords-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  background: var(--surface-muted);
+  padding: 7px 10px;
+  border-radius: var(--radius-sm);
+  border: 1px solid var(--border);
+}
+
+.coords-text {
+  font-family: var(--font-mono);
+  font-size: 0.78rem;
+  color: var(--ink);
+}
+
+.station-nav-footer {
+  display: flex;
+  gap: 8px;
+  padding-top: 6px;
+}
+
+.station-nav-footer .btn {
+  flex: 1;
+}
+
+/* Empty Overview State */
+.overview-intro {
+  margin: 0;
+  font-size: 0.86rem;
+  line-height: 1.5;
+  color: var(--ink);
+}
+
+.overview-facts {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  border-top: 1px solid var(--border);
+  border-bottom: 1px solid var(--border);
+  padding-top: 10px;
+  padding-bottom: 10px;
+}
+
+.overview-facts li {
+  display: flex;
+  justify-content: space-between;
+  gap: 8px;
+  font-size: 0.83rem;
+}
+
+.overview-facts strong {
+  font-family: var(--font-mono);
+  font-weight: 600;
+}
+
+.viaduct-callout-box {
+  background: var(--viaduct-bg);
+  border: 1px solid #F59E0B;
+  border-radius: var(--radius-sm);
+  padding: 10px 12px;
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.viaduct-callout-box h3 {
+  margin: 0;
+  font-size: 0.86rem;
+  color: var(--viaduct-ink);
+}
+
+.viaduct-callout-box p {
+  margin: 0;
+  font-size: 0.8rem;
+  line-height: 1.45;
+  color: var(--viaduct-ink);
+}
+
+/* Elevation Profile SVG Panel */
+.profile-title {
+  margin: 0;
+  font-size: 0.94rem;
+  font-weight: 700;
+  color: var(--ink);
+}
+
+.profile-subtitle {
+  margin: 2px 0 0;
+  font-size: 0.78rem;
+  color: var(--ink-secondary);
+}
+
+.profile-svg-wrap {
+  border: 1px solid var(--border);
+  border-radius: var(--radius-sm);
+  background: #FAFCFE;
+  padding: 8px 6px 4px;
+}
+
+.profile-svg-wrap svg {
+  display: block;
+  width: 100%;
+  height: auto;
+}
+
+.profile-source {
+  margin: 0;
+  font-size: 0.74rem;
+  color: var(--ink-secondary);
+  line-height: 1.4;
+}
+
+/* Bottom Metro İstanbul In-Train Linear Strip Map */
+.strip-bar {
+  height: var(--strip-h);
+  background: var(--surface);
+  border-top: 2px solid var(--navy);
+  position: relative;
+  z-index: 900;
+  display: flex;
+  align-items: center;
+}
+
+.strip-inner {
+  width: 100%;
+  height: 100%;
+  display: flex;
+  align-items: center;
+  padding: 0 16px;
+  gap: 14px;
+  overflow-x: auto;
+  overflow-y: hidden;
+  scrollbar-width: thin;
+}
+
+.strip-badge-col {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 4px;
+  flex-shrink: 0;
+  padding-right: 12px;
+  border-right: 1px solid var(--border);
+}
+
+.strip-dir-label {
+  font-size: 0.7rem;
+  font-weight: 600;
+  color: var(--ink-secondary);
+  white-space: nowrap;
+}
+
+.strip-list {
+  margin: 0;
+  padding: 0 8px;
+  list-style: none;
+  display: flex;
+  align-items: stretch;
+  flex: 1;
+  min-width: 780px;
+  height: 100%;
+}
+
+.strip-node {
+  flex: 1;
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+}
+
+/* Connecting M2 Spine Track behind nodes */
+.strip-node::before,
+.strip-node::after {
+  content: "";
+  position: absolute;
+  top: 44px;
+  height: 6px;
+  background: var(--m2-line);
+  z-index: 1;
+}
+
+.strip-node::before {
+  left: 0;
+  right: 50%;
+}
+
+.strip-node::after {
+  left: 50%;
+  right: 0;
+}
+
+.strip-node:first-child::before {
+  display: none;
+}
+
+.strip-node:last-child::after {
+  display: none;
+}
+
+/* Cendere Viaduct Deck Accent on Strip Map around Atlas Üniversitesi-Vadi */
+.strip-node--viaduct::before,
+.strip-node--viaduct::after {
+  height: 10px;
+  top: 42px;
+  background: linear-gradient(
+    to bottom,
+    #78350F 0%,
+    #78350F 20%,
+    var(--m2-line) 20%,
+    var(--m2-line) 80%,
+    #78350F 80%,
+    #78350F 100%
+  );
+}
+
+.strip-dist-label {
+  position: absolute;
+  top: 23px;
+  right: -24px;
+  font-family: var(--font-mono);
+  font-size: 0.68rem;
+  font-weight: 500;
+  color: var(--ink-secondary);
+  background: var(--surface);
+  padding: 0 3px;
+  z-index: 2;
+  pointer-events: none;
+}
+
+.strip-station-btn {
+  position: relative;
+  z-index: 3;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 5px;
+  background: transparent;
+  border: 0;
+  padding: 4px 6px;
+  min-width: 44px;
+  min-height: 44px;
+  font-family: inherit;
+  color: var(--ink);
+  border-radius: var(--radius-sm);
+}
+
+.strip-station-btn:hover .strip-dot {
+  transform: scale(1.22);
+}
+
+.strip-station-btn[aria-current="location"] .strip-dot {
+  background: var(--navy);
+  border-color: var(--m2-line);
+  box-shadow: 0 0 0 4px rgba(4, 120, 59, 0.28);
+  transform: scale(1.25);
+}
+
+.strip-station-btn[aria-current="location"] .strip-name {
+  color: var(--m2-badge);
+  font-weight: 700;
+}
+
+.strip-meta-top {
+  height: 18px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 0.66rem;
+  font-weight: 700;
+}
+
+.strip-viaduct-chip {
+  background: var(--viaduct-bg);
+  color: var(--viaduct-ink);
+  border: 1px solid #F59E0B;
+  padding: 1px 5px;
+  border-radius: 3px;
+  white-space: nowrap;
+}
+
+.strip-existing-chip {
+  color: var(--ink-secondary);
+  font-weight: 600;
+}
+
+.strip-dot {
+  width: 16px;
+  height: 16px;
+  border-radius: 50%;
+  background: #FFFFFF;
+  border: 4px solid var(--m2-line);
+  transition: transform 0.14s ease, background-color 0.14s ease;
+  flex-shrink: 0;
+}
+
+.strip-dot--interchange {
+  width: 20px;
+  height: 20px;
+  border-width: 4px;
+  border-color: var(--navy);
+  box-shadow: inset 0 0 0 2px var(--m2-line);
+}
+
+.strip-name {
+  font-size: 0.76rem;
+  font-weight: 600;
+  line-height: 1.18;
+  text-align: center;
+  max-width: 122px;
+  color: var(--ink);
+}
+
+.strip-transfers {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 3px;
+  min-height: 16px;
+}
+
+/* Custom Leaflet Map Markers & Station Labels */
+.metro-station-tooltip {
+  background: #FFFFFF;
+  color: var(--ink);
+  border: 1.5px solid var(--navy);
+  border-radius: 4px;
+  padding: 3px 7px;
+  font-family: var(--font-sans);
+  font-size: 12px;
+  font-weight: 700;
+  box-shadow: 0 2px 6px rgba(14, 30, 54, 0.18);
+  white-space: nowrap;
+}
+
+.metro-station-tooltip--viaduct {
+  border-color: #92400E;
+  background: #FFFBEB;
+  color: #78350F;
+}
+
+.metro-station-tooltip--context {
+  background: rgba(255, 255, 255, 0.94);
+  color: #334155;
+  border: 1px solid #94A3B8;
+  font-size: 10.5px;
+  font-weight: 600;
+  padding: 1px 5px;
+  box-shadow: none;
+}
+
+.metro-station-tooltip::before {
+  display: none;
+}
+
+.viaduct-callout-marker {
+  background: var(--viaduct-bg);
+  color: var(--viaduct-ink);
+  border: 1.5px solid #B45309;
+  border-radius: 4px;
+  padding: 3px 8px;
+  font-family: var(--font-sans);
+  font-size: 11px;
+  font-weight: 700;
+  white-space: nowrap;
+  box-shadow: 0 2px 6px rgba(14, 30, 54, 0.18);
+}
+
+.leaflet-control-zoom {
+  border: 1px solid var(--border) !important;
+  box-shadow: var(--shadow-panel) !important;
+}
+
+.leaflet-control-zoom a {
+  color: var(--ink) !important;
+  font-weight: 700 !important;
+}
+
+.leaflet-control-attribution {
+  font-size: 11px !important;
+  background: rgba(255, 255, 255, 0.9) !important;
+  color: var(--ink) !important;
+}
+
+/* Reduced Motion (R-39) */
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}
+
+/* Responsive Mobile & Tablet Layout (R-03) */
+@media (max-width: 960px) {
+  :root {
+    --topbar-h: auto;
+    --strip-h: 116px;
+  }
+
+  .topbar {
+    flex-wrap: wrap;
+    padding: 10px 12px;
+    gap: 8px;
+  }
+
+  .topbar-actions {
+    width: 100%;
+    overflow-x: auto;
+    padding-bottom: 2px;
+  }
+
+  .btn {
+    min-height: 44px;
+    padding: 8px 12px;
+  }
+
+  .workspace {
+    height: calc(100dvh - 110px - var(--strip-h));
+  }
+
+  .controls-panel {
+    width: 236px;
+    top: 10px;
+    left: 10px;
+  }
+
+  .inspector-drawer {
+    width: min(340px, calc(100vw - 20px));
+    top: auto;
+    bottom: 10px;
+    right: 10px;
+    max-height: 56%;
+  }
+
+  .reopen-drawer-btn {
+    top: 10px;
+    right: 10px;
+    min-height: 44px;
+  }
+}
+
+@media (max-width: 600px) {
+  .site-subtitle {
+    display: none;
+  }
+
+  .topbar-actions {
+    gap: 6px;
+  }
+
+  .topbar-actions .btn {
+    padding: 6px 9px;
+    font-size: 0.76rem;
+  }
+
+  .controls-panel {
+    width: calc(100vw - 20px);
+    max-width: 280px;
+    z-index: 650;
+  }
+
+  .controls-panel.is-collapsed {
+    width: auto;
+    max-width: calc(100vw - 134px);
+  }
+
+  .metro-station-tooltip {
+    font-size: 10.5px;
+    padding: 2px 5px;
+  }
+
+  .inspector-drawer {
+    left: 10px;
+    right: 10px;
+    width: auto;
+    max-height: 60%;
+  }
+}

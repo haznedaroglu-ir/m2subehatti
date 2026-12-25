@@ -1,0 +1,163 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>M2 Sanayi Mahallesi - Çırçır | Metro İstanbul Proje Haritası</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600&family=IBM+Plex+Sans:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" integrity="sha256-p4NxAoJBhIIN+hmNHrzRCf9tD/miZyoHS5obTRR9BMY=" crossorigin="anonymous" />
+  <link rel="stylesheet" href="./styles.css" />
+  <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js" integrity="sha256-20nQCchB9co0qIjJZRGuk2/Z9VM+kNiyxNV1lvTlZBo=" crossorigin="anonymous" defer></script>
+  <script type="module" src="./app.js" defer></script>
+</head>
+<body>
+  <a href="#station-strip" class="skip-link" data-i18n="skipToStrip">Hat şemasına atla</a>
+
+  <header class="topbar" role="banner">
+    <div class="topbar-brand">
+      <div class="metro-roundel" aria-hidden="true">
+        <svg viewBox="0 0 36 36" width="32" height="32" focusable="false">
+          <circle cx="18" cy="18" r="17" fill="#C8102E" />
+          <path d="M9.5 25V11h3.6l4.9 8.4L22.9 11h3.6v14h-3.3v-8.4l-4 6.7h-2.4l-4-6.7V25H9.5z" fill="#FFFFFF" />
+        </svg>
+      </div>
+      <span class="line-pill line-pill--m2" aria-label="M2 Hattı">M2</span>
+      <div class="brand-titles">
+        <div class="title-row">
+          <h1 class="site-title" data-i18n="lineTitle">Sanayi Mahallesi - Çırçır</h1>
+          <span class="project-tag" data-i18n="projectBadge">Proje</span>
+        </div>
+        <p class="site-subtitle" id="route-summary">7 istasyon · 8,12 km toplam · 6,66 km yeni uzatma</p>
+      </div>
+    </div>
+
+    <div class="topbar-actions" role="toolbar" aria-label="Harita araçları">
+      <button type="button" id="btn-fit-route" class="btn btn--dark" data-i18n="fitRoute">Hattı Ortala</button>
+      <button type="button" id="btn-viaduct-focus" class="btn btn--viaduct" data-i18n="viaductFocus">Cendere Viyadüğü</button>
+      <div class="export-group" role="group" aria-label="Dışa aktar">
+        <button type="button" id="btn-export-png" class="btn btn--dark">
+          <svg viewBox="0 0 16 16" width="14" height="14" aria-hidden="true"><path d="M8 2v7.5m0 0L5 6.5m3 3l3-3M2.5 11.5v2h11v-2" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg>
+          <span>PNG</span>
+        </button>
+        <button type="button" id="btn-export-svg" class="btn btn--dark">
+          <svg viewBox="0 0 16 16" width="14" height="14" aria-hidden="true"><path d="M8 2v7.5m0 0L5 6.5m3 3l3-3M2.5 11.5v2h11v-2" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg>
+          <span>SVG</span>
+        </button>
+      </div>
+      <button type="button" id="btn-lang" class="btn btn--lang" aria-label="Dili değiştir">EN</button>
+    </div>
+  </header>
+
+  <main class="workspace" id="main-content">
+    <div id="map" class="map-canvas" role="application" aria-label="M2 Sanayi Mahallesi - Çırçır OpenStreetMap haritası"></div>
+
+    <!-- Loading & Error states (R-27) -->
+    <div id="map-loading" class="status-banner status-banner--loading" role="status" aria-live="polite">
+      <span class="loading-bar" aria-hidden="true"></span>
+      <span data-i18n="loadingMap">Harita katmanları ve istasyon geometrisi yükleniyor...</span>
+    </div>
+
+    <div id="map-error" class="status-banner status-banner--error" role="alert" hidden>
+      <span id="map-error-text" data-i18n="tileError">Harita altlık karoları yüklenemedi. Farklı bir altlık deneyebilirsiniz.</span>
+      <button type="button" id="btn-retry-tiles" class="btn btn--small btn--error-action" data-i18n="switchLightBasemap">Sade Altlığa Geç</button>
+    </div>
+
+    <div id="export-status" class="status-banner status-banner--info" role="status" aria-live="polite" hidden></div>
+
+    <!-- Floating Left Controls: Basemap & Layer Toggles -->
+    <section class="map-panel controls-panel" aria-label="Harita katmanları">
+      <div class="panel-header-compact">
+        <h2 class="panel-heading" data-i18n="layersTitle">Altlık ve Katmanlar</h2>
+        <button type="button" id="btn-toggle-controls" class="icon-toggle-btn" aria-expanded="true" aria-controls="controls-body" aria-label="Katman panelini daralt">
+          <svg viewBox="0 0 16 16" width="14" height="14" aria-hidden="true"><path d="M4 6l4 4 4-4" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>
+        </button>
+      </div>
+
+      <div id="controls-body" class="controls-body">
+        <fieldset class="basemap-fieldset">
+          <legend class="sr-only" data-i18n="basemapLegend">Harita Altlığı</legend>
+          <div class="segmented-control" role="radiogroup" aria-label="Harita altlığı">
+            <button type="button" class="seg-btn is-active" data-basemap="osm" aria-pressed="true" data-i18n="basemapOsm">OSM</button>
+            <button type="button" class="seg-btn" data-basemap="light" aria-pressed="false" data-i18n="basemapLight">Sade</button>
+            <button type="button" class="seg-btn" data-basemap="satellite" aria-pressed="false" data-i18n="basemapSat">Uydu</button>
+          </div>
+        </fieldset>
+
+        <div class="layer-toggles">
+          <label class="toggle-row" for="chk-context">
+            <input type="checkbox" id="chk-context" checked />
+            <span data-i18n="toggleContext">Aktarma hatları (M2, M7, T5, F3)</span>
+          </label>
+          <label class="toggle-row" for="chk-viaduct">
+            <input type="checkbox" id="chk-viaduct" checked />
+            <span data-i18n="toggleViaduct">Cendere viyadük ve portallar</span>
+          </label>
+          <label class="toggle-row" for="chk-labels">
+            <input type="checkbox" id="chk-labels" checked />
+            <span data-i18n="toggleLabels">İstasyon etiketleri</span>
+          </label>
+        </div>
+
+        <div class="legend-block" aria-label="Harita gösterimi">
+          <div class="legend-item">
+            <span class="swatch swatch--m2-solid" aria-hidden="true"></span>
+            <span data-i18n="legendM2">M2 Sanayi - Çırçır (Yeraltı)</span>
+          </div>
+          <div class="legend-item">
+            <span class="swatch swatch--viaduct" aria-hidden="true"></span>
+            <span data-i18n="legendViaduct">Cendere Metro Viyadüğü (553 m)</span>
+          </div>
+          <div class="legend-item">
+            <span class="swatch swatch--portal" aria-hidden="true"></span>
+            <span data-i18n="legendPortal">Tünel portalı</span>
+          </div>
+          <div class="legend-context-row">
+            <span class="mini-pill mini-pill--m2">M2</span>
+            <span class="mini-pill mini-pill--m7">M7</span>
+            <span class="mini-pill mini-pill--t5">T5</span>
+            <span class="mini-pill mini-pill--f3">F3</span>
+            <span class="legend-note" data-i18n="legendExisting">Mevcut raylı sistem</span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Floating Right Drawer: Station Detail & Cendere Viaduct Elevation Profile -->
+    <aside id="inspector-drawer" class="map-panel inspector-drawer" aria-label="İstasyon ve mühendislik bilgisi">
+      <div class="drawer-tabs" role="tablist" aria-label="Bilgi görünümü">
+        <button type="button" role="tab" id="tab-station" class="drawer-tab is-active" aria-selected="true" aria-controls="panel-station" data-i18n="tabStation">İstasyon</button>
+        <button type="button" role="tab" id="tab-viaduct" class="drawer-tab" aria-selected="false" aria-controls="panel-viaduct" data-i18n="tabViaduct">Cendere Profili</button>
+        <button type="button" id="btn-close-drawer" class="drawer-close-btn" aria-label="Paneli kapat">
+          <svg viewBox="0 0 16 16" width="14" height="14" aria-hidden="true"><path d="M4 4l8 8M12 4l-8 8" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg>
+        </button>
+      </div>
+
+      <div id="panel-station" role="tabpanel" aria-labelledby="tab-station" class="drawer-body">
+        <!-- Populated dynamically: either honest empty state or selected station details -->
+      </div>
+
+      <div id="panel-viaduct" role="tabpanel" aria-labelledby="tab-viaduct" class="drawer-body" hidden>
+        <!-- Populated dynamically with real Copernicus DEM elevation profile SVG -->
+      </div>
+    </aside>
+
+    <!-- Re-open drawer trigger when closed -->
+    <button type="button" id="btn-open-drawer" class="map-panel reopen-drawer-btn" hidden data-i18n="openInspector">
+      Hat Bilgisi
+    </button>
+  </main>
+
+  <!-- Bottom Metro İstanbul In-Train Linear Strip Diagram -->
+  <nav id="station-strip" class="strip-bar" aria-label="M2 Sanayi Mahallesi - Çırçır istasyon şeması">
+    <div class="strip-inner">
+      <div class="strip-badge-col">
+        <span class="line-pill line-pill--m2">M2</span>
+        <span class="strip-dir-label" data-i18n="stripDirection">Şube Hattı</span>
+      </div>
+      <ol id="strip-list" class="strip-list" role="list"></ol>
+    </div>
+  </nav>
+</body>
+</html>
