@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>M2 Sanayi Mahallesi - Çırçır (+ Göztepe Vizyon) | Metro İstanbul Haritası</title>
+  <title>M2 Sanayi Mahallesi - Çırçır (+ Kirazlı Vizyon) | Metro İstanbul Haritası</title>
   <link rel="icon" type="image/svg+xml" href="./assets/metro-istanbul-logo.svg" />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
@@ -26,9 +26,9 @@
         <div class="title-row">
           <h1 class="site-title" data-i18n="lineTitle">Sanayi Mahallesi - Çırçır</h1>
           <span class="project-tag" data-i18n="projectBadge">Proje</span>
-          <span class="vision-header-tag" data-i18n="visionHeaderTag">+ Göztepe Vizyon</span>
+          <span class="vision-header-tag" data-i18n="visionHeaderTag">+ Kirazlı Vizyon</span>
         </div>
-        <p class="site-subtitle" id="route-summary">13 istasyon · 17,27 km (8,12 km İBB + 9,15 km Vizyon)</p>
+        <p class="site-subtitle" id="route-summary">14 istasyon · 18,84 km (8,12 km İBB + 10,72 km Vizyon)</p>
       </div>
     </div>
 
@@ -36,22 +36,16 @@
       <button type="button" id="btn-fit-route" class="btn btn--dark" data-i18n="fitRoute">Hattı Ortala</button>
       <button type="button" id="btn-elev-graph" class="btn btn--elev" aria-expanded="false" aria-controls="elevation-dock" data-i18n="elevGraphBtn">Yükseklik Grafiği</button>
       <button type="button" id="btn-viaduct-focus" class="btn btn--viaduct" data-i18n="viaductFocus">Cendere Viyadüğü</button>
-      <div class="export-group" role="group" aria-label="Dışa aktar">
-        <button type="button" id="btn-export-png" class="btn btn--dark">
-          <svg viewBox="0 0 16 16" width="14" height="14" aria-hidden="true"><path d="M8 2v7.5m0 0L5 6.5m3 3l3-3M2.5 11.5v2h11v-2" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg>
-          <span>PNG</span>
-        </button>
-        <button type="button" id="btn-export-svg" class="btn btn--dark">
-          <svg viewBox="0 0 16 16" width="14" height="14" aria-hidden="true"><path d="M8 2v7.5m0 0L5 6.5m3 3l3-3M2.5 11.5v2h11v-2" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg>
-          <span>SVG</span>
-        </button>
-      </div>
+      <button type="button" id="btn-export-svg" class="btn btn--dark">
+        <svg viewBox="0 0 16 16" width="14" height="14" aria-hidden="true"><path d="M8 2v7.5m0 0L5 6.5m3 3l3-3M2.5 11.5v2h11v-2" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg>
+        <span>SVG</span>
+      </button>
       <button type="button" id="btn-lang" class="btn btn--lang" aria-label="Dili değiştir">EN</button>
     </div>
   </header>
 
   <main class="workspace" id="main-content">
-    <div id="map" class="map-canvas" role="application" aria-label="M2 Sanayi Mahallesi - Çırçır - Göztepe OpenStreetMap haritası"></div>
+    <div id="map" class="map-canvas" role="application" aria-label="M2 Sanayi Mahallesi - Çırçır - Kirazlı OpenStreetMap haritası"></div>
 
     <!-- Loading & Error states (R-27) -->
     <div id="map-loading" class="status-banner status-banner--loading" role="status" aria-live="polite">
@@ -87,7 +81,7 @@
         <div class="layer-toggles">
           <label class="toggle-row" for="chk-context">
             <input type="checkbox" id="chk-context" checked />
-            <span data-i18n="toggleContext">Aktarma hatları (M2, M7, T4, T5, F3)</span>
+            <span data-i18n="toggleContext">Aktarma hatları (M1B, M2, M3, M7, T4, T5, F3)</span>
           </label>
           <label class="toggle-row" for="chk-viaduct">
             <input type="checkbox" id="chk-viaduct" checked />
@@ -106,7 +100,7 @@
           </div>
           <div class="legend-item">
             <span class="swatch swatch--m2-dashed" aria-hidden="true"></span>
-            <span data-i18n="legendVision">Vizyon Uzatması (Çırçır - Göztepe, kesikli)</span>
+            <span data-i18n="legendVision">Vizyon Uzatması (Çırçır - Kirazlı, kesikli)</span>
           </div>
           <div class="legend-item">
             <span class="swatch swatch--viaduct" aria-hidden="true"></span>
@@ -117,7 +111,9 @@
             <span data-i18n="legendPortal">Tünel portalı</span>
           </div>
           <div class="legend-context-row">
+            <span class="mini-pill mini-pill--m1b">M1B</span>
             <span class="mini-pill mini-pill--m2">M2</span>
+            <span class="mini-pill mini-pill--m3">M3</span>
             <span class="mini-pill mini-pill--m7">M7</span>
             <span class="mini-pill mini-pill--t4">T4</span>
             <span class="mini-pill mini-pill--t5">T5</span>
@@ -147,14 +143,14 @@
     </button>
   </main>
 
-  <!-- Full-Width Toggleable Interactive 13-Station Elevation Graph Dock -->
+  <!-- Full-Width Toggleable Interactive 14-Station Elevation Graph Dock -->
   <section id="elevation-dock" class="elevation-dock" aria-label="Tam hat yükseklik grafiği" hidden>
     <div class="elev-dock-header">
       <div class="elev-dock-title-group">
-        <h2 class="elev-dock-title" data-i18n="elevDockTitle">Tam Hat Yükseklik Grafiği (Sanayi Mahallesi - Çırçır - Göztepe · 17,27 km)</h2>
+        <h2 class="elev-dock-title" data-i18n="elevDockTitle">Tam Hat Yükseklik Grafiği (Sanayi Mahallesi - Çırçır - Kirazlı · 18,84 km)</h2>
         <div class="elev-dock-legend">
           <span class="elev-leg-item"><span class="elev-swatch elev-swatch--solid" aria-hidden="true"></span><span data-i18n="elevDockLegendIbb">İBB Proje Kısmı (0 - 8,12 km · kesintisiz)</span></span>
-          <span class="elev-leg-item"><span class="elev-swatch elev-swatch--dotted" aria-hidden="true"></span><span data-i18n="elevDockLegendVision">Vizyon Uzatması (8,12 - 17,27 km · noktalı)</span></span>
+          <span class="elev-leg-item"><span class="elev-swatch elev-swatch--dotted" aria-hidden="true"></span><span data-i18n="elevDockLegendVision">Vizyon Uzatması (8,12 - 18,84 km · noktalı)</span></span>
           <span class="elev-leg-item"><span class="elev-swatch elev-swatch--viaduct" aria-hidden="true"></span><span data-i18n="elevDockLegendViaduct">Cendere Viyadüğü</span></span>
           <span class="elev-leg-item"><span class="elev-swatch elev-swatch--ground" aria-hidden="true"></span><span data-i18n="elevDockLegendGround">Zemin kotu (DEM)</span></span>
         </div>
@@ -166,8 +162,8 @@
     <div id="elev-dock-body" class="elev-dock-body"></div>
   </section>
 
-  <!-- Bottom Metro İstanbul In-Train Linear Strip Diagram (13 stations: solid İBB + dashed Vision) -->
-  <nav id="station-strip" class="strip-bar" aria-label="M2 Sanayi Mahallesi - Çırçır - Göztepe istasyon şeması">
+  <!-- Bottom Metro İstanbul In-Train Linear Strip Diagram (14 stations: solid İBB + dashed Vision) -->
+  <nav id="station-strip" class="strip-bar" aria-label="M2 Sanayi Mahallesi - Çırçır - Kirazlı istasyon şeması">
     <div class="strip-inner">
       <div class="strip-badge-col">
         <span class="line-pill line-pill--m2">M2</span>

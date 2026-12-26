@@ -1,5 +1,5 @@
 import { UI_TEXT, BRANCH_STATIONS, CONTEXT_STATIONS } from './data/stations.js';
-import { exportMapPNG, exportMapSVG, layoutExportLabels } from './export.js';
+import { exportMapSVG, layoutExportLabels } from './export.js';
 
 const BASEMAPS = {
   osm: {
@@ -197,15 +197,18 @@ function renderMapLayers() {
   Object.values(layers).forEach((grp) => grp && grp.clearLayers());
   stationMarkerMap.clear();
 
-  // 1. Existing context lines (M2 trunk, full M7, T4, T5, F3)
+  // 1. Existing context lines (M1B, M2 trunk, M3, full M7, T4, T5, F3)
   const addContextLine = (coords, color, weight, name) => {
+    if (!coords || coords.length < 2) return;
     L.polyline(coords, { color: '#FFFFFF', weight: weight + 3, opacity: 0.85, interactive: false }).addTo(layers.context);
     L.polyline(coords, { color, weight, opacity: 0.8 })
       .bindTooltip(name, { sticky: true, className: 'metro-station-tooltip metro-station-tooltip--context' })
       .addTo(layers.context);
   };
 
+  addContextLine(geometry.tracks.m1b, c.M1B, 4, 'M1B Yenikapı - Kirazlı');
   addContextLine(geometry.tracks.m2Trunk, c.M2, 4, 'M2 Yenikapı - Hacıosman');
+  addContextLine(geometry.tracks.m3, c.M3, 4, 'M3 Bakırköy Sahil - Kayaşehir Merkez');
   addContextLine(geometry.tracks.m7, c.M7, 4.5, 'M7 Yıldız - Mahmutbey');
   addContextLine(geometry.tracks.t4, c.T4, 3.8, 'T4 Topkapı - Mescid-i Selam');
   addContextLine(geometry.tracks.t5, c.T5, 3.8, 'T5 Eminönü - Alibeyköy Cep Otogarı');
@@ -234,7 +237,7 @@ function renderMapLayers() {
   L.polyline(geometry.tracks.m2ExtFull, { color: '#FFFFFF', weight: 10.5, opacity: 0.95, interactive: false }).addTo(layers.route);
   L.polyline(geometry.tracks.m2ExtFull, { color: c.M2, weight: 6.2, opacity: 1 }).addTo(layers.route);
 
-  // 3. Vision Extension (Çırçır - Göztepe, DASHED M2 green, non-İBB conceptual extension)
+  // 3. Vision Extension (Çırçır - Kirazlı, DASHED M2 green, non-İBB conceptual extension)
   L.polyline(geometry.tracks.m2VisionExt, {
     color: '#FFFFFF',
     weight: 10,
@@ -693,9 +696,9 @@ function renderStationPanel() {
 }
 
 /* ============================================================================
- * FULL-WIDTH 13-STATION INTERACTIVE ELEVATION GRAPH (17.27 km)
+ * FULL-WIDTH 14-STATION INTERACTIVE ELEVATION GRAPH (18.84 km)
  * Solid continuous line: Actual İBB Project (Sanayi -> Çırçır, 0 - 8.12 km)
- * Dotted line: Vision Extension (Çırçır -> Göztepe, 8.12 - 17.27 km)
+ * Dotted line: Vision Extension (Çırçır -> Kirazlı, 8.12 - 18.84 km)
  * ============================================================================ */
 function renderFullElevationDock() {
   const body = document.getElementById('elev-dock-body');
@@ -784,6 +787,7 @@ function renderFullElevationDock() {
   const xGop = xOf(stationDistById['gaziosmanpasa'].distM);
   const xAdapark = xOf(stationDistById['adapark'].distM);
   const xEsenler = xOf(stationDistById['esenler-belediye'].distM);
+  const xCiftlik = xOf(stationDistById['bagcilar-ciftlik'].distM);
 
   const svg = `
     <svg viewBox="0 0 ${W} ${H}" width="${W}" height="${H}" role="img" aria-label="${txt.elevDockTitle}">
@@ -793,7 +797,7 @@ function renderFullElevationDock() {
 
       <!-- Zone Header Labels -->
       <text x="${padL + 8}" y="14" font-size="10" font-weight="700" fill="#04783B">${state.lang === 'tr' ? 'İBB PROJE KISMI · SANAYİ - ÇIRÇIR (8,12 km · KESİNTİSİZ)' : 'İBB PROJECT SECTION · SANAYİ - ÇIRÇIR (8.12 km · SOLID)'}</text>
-      <text x="${xCir + 10}" y="14" font-size="10" font-weight="700" fill="#0E1E36">${state.lang === 'tr' ? 'VİZYON UZATMASI · ÇIRÇIR - GÖZTEPE (9,15 km · NOKTALI)' : 'VISION EXTENSION · ÇIRÇIR - GÖZTEPE (9.15 km · DOTTED)'}</text>
+      <text x="${xCir + 10}" y="14" font-size="10" font-weight="700" fill="#0E1E36">${state.lang === 'tr' ? 'VİZYON UZATMASI · ÇIRÇIR - KİRAZLI (10,72 km · NOKTALI)' : 'VISION EXTENSION · ÇIRÇIR - KİRAZLI (10.72 km · DOTTED)'}</text>
 
       <!-- Horizontal Elevation Grid -->
       ${[-20, 0, 40, 80, 120]
@@ -805,7 +809,7 @@ function renderFullElevationDock() {
         )
         .join('')}
 
-      <!-- Copernicus DEM Terrain -->
+      <!-- Copernicus / EU-DEM Terrain -->
       <path d="${terrainArea}" fill="#DCE5EE" opacity="0.82"/>
       <path d="${terrainLine}" fill="none" stroke="#64748B" stroke-width="1.5"/>
 
@@ -841,9 +845,12 @@ function renderFullElevationDock() {
 
         <rect x="${((xAdapark + xEsenler) / 2 - 23).toFixed(1)}" y="${(yOf(48)).toFixed(1)}" width="46" height="14" rx="3" fill="#E8F5EE" stroke="#04783B" stroke-width="0.9"/>
         <text x="${((xAdapark + xEsenler) / 2).toFixed(1)}" y="${(yOf(48) + 10).toFixed(1)}" text-anchor="middle" fill="#04783B">-1.88%</text>
+
+        <rect x="${((xEsenler + xCiftlik) / 2 - 23).toFixed(1)}" y="${(yOf(16)).toFixed(1)}" width="46" height="14" rx="3" fill="#E8F5EE" stroke="#04783B" stroke-width="0.9"/>
+        <text x="${((xEsenler + xCiftlik) / 2).toFixed(1)}" y="${(yOf(16) + 10).toFixed(1)}" text-anchor="middle" fill="#04783B">-1.36%</text>
       </g>
 
-      <!-- Interactive 13 Station Markers -->
+      <!-- Interactive 14 Station Markers -->
       ${stNodesSvg}
     </svg>
   `;
@@ -863,7 +870,7 @@ function renderFullElevationDock() {
 }
 
 /* ============================================================================
- * RIGHT DRAWER ZOOMED CORRIDOR PROFILES (Sular-Alibeyköy, Vialand-Göztepe, Cendere)
+ * RIGHT DRAWER ZOOMED CORRIDOR PROFILES (Sular-Alibeyköy, Vialand-Kirazlı, Cendere)
  * ============================================================================ */
 function buildCendereProfileSvg(txt) {
   const profile = geometry.cendereProfile;
@@ -1000,7 +1007,8 @@ function buildVisionProfileSvg(txt) {
   const xGop = xOf(byId['gaziosmanpasa'].distM), yGop = yOf(byId['gaziosmanpasa'].railElevM);
   const xAda = xOf(byId['adapark'].distM), yAda = yOf(byId['adapark'].railElevM);
   const xEse = xOf(byId['esenler-belediye'].distM), yEse = yOf(byId['esenler-belediye'].railElevM);
-  const xGoz = xOf(byId['goztepe'].distM), yGoz = yOf(byId['goztepe'].railElevM);
+  const xCif = xOf(byId['bagcilar-ciftlik'].distM), yCif = yOf(byId['bagcilar-ciftlik'].railElevM);
+  const xKir = xOf(byId['kirazli'].distM), yKir = yOf(byId['kirazli'].railElevM);
 
   return `
     <svg viewBox="0 0 ${W} ${H}" width="${W}" height="${H}" role="img" aria-label="${txt.profileVisionTitle}">
@@ -1016,7 +1024,7 @@ function buildVisionProfileSvg(txt) {
       ${[
         [xCir, yCir], [xVia, yVia], [xGop, yGop],
         [xOf(byId['bosna-cukurcesme'].distM), yOf(byId['bosna-cukurcesme'].railElevM)],
-        [xAda, yAda], [xEse, yEse], [xGoz, yGoz]
+        [xAda, yAda], [xEse, yEse], [xCif, yCif], [xKir, yKir]
       ]
         .map(([cx, cy]) => `<circle cx="${cx}" cy="${cy}" r="3.6" fill="#FFFFFF" stroke="#04783B" stroke-width="2"/>`)
         .join('')}
@@ -1033,7 +1041,7 @@ function buildVisionProfileSvg(txt) {
       <text x="${xCir}" y="${H - 14}" text-anchor="start" font-size="8.5" font-weight="700" fill="#0E1E36">Çırçır</text>
       <text x="${xGop}" y="${H - 14}" text-anchor="middle" font-size="8.5" font-weight="700" fill="#0E1E36">GOP</text>
       <text x="${xAda}" y="${H - 14}" text-anchor="middle" font-size="8.5" font-weight="700" fill="#0E1E36">Adapark</text>
-      <text x="${xGoz}" y="${H - 14}" text-anchor="end" font-size="8.5" font-weight="700" fill="#0E1E36">Göztepe</text>
+      <text x="${xKir}" y="${H - 14}" text-anchor="end" font-size="8.5" font-weight="700" fill="#0E1E36">Kirazlı</text>
     </svg>
   `;
 }
@@ -1233,7 +1241,7 @@ function fitEntireRoute() {
   ]);
   const isDesktop = window.innerWidth > 960;
   map.fitBounds(bounds, {
-    paddingTopLeft: isDesktop ? [290, 36] : [24, 36],
+    paddingTopLeft: isDesktop ? [345, 36] : [24, 36],
     paddingBottomRight: isDesktop ? [370, 36] : [24, 36],
     animate: !reduceMotion
   });
@@ -1339,28 +1347,23 @@ function wireEvents() {
     }
   });
 
-  document.getElementById('btn-export-png').addEventListener('click', async () => {
-    showInfoBanner(t().exportingPng, 5000);
-    const result = await exportMapPNG({
-      map,
-      geometry,
-      stations: BRANCH_STATIONS,
-      contextStations: CONTEXT_STATIONS,
-      state,
-      t: t()
-    });
-    showInfoBanner(result.corsFallback ? t().exportPngFallback : t().exportedPng);
-  });
-
-  document.getElementById('btn-export-svg').addEventListener('click', () => {
-    exportMapSVG({
-      geometry,
-      stations: BRANCH_STATIONS,
-      contextStations: CONTEXT_STATIONS,
-      state,
-      t: t()
-    });
-    showInfoBanner(t().exportedSvg);
+  const svgBtn = document.getElementById('btn-export-svg');
+  svgBtn.addEventListener('click', async () => {
+    svgBtn.disabled = true;
+    showInfoBanner(t().exportingSvg, 8000);
+    try {
+      const result = await exportMapSVG({
+        map,
+        geometry,
+        stations: BRANCH_STATIONS,
+        contextStations: CONTEXT_STATIONS,
+        state,
+        t: t()
+      });
+      showInfoBanner(result.tilesFallback ? t().exportSvgFallback : t().exportedSvg);
+    } finally {
+      svgBtn.disabled = false;
+    }
   });
 }
 

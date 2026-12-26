@@ -1,10 +1,10 @@
 export const UI_TEXT = {
   tr: {
-    pageTitle: 'M2 Sanayi Mahallesi - Çırçır (+ Göztepe Vizyon) | Metro İstanbul Haritası',
+    pageTitle: 'M2 Sanayi Mahallesi - Çırçır (+ Kirazlı Vizyon) | Metro İstanbul Haritası',
     skipToStrip: 'Hat şemasına atla',
     lineTitle: 'Sanayi Mahallesi - Çırçır',
     projectBadge: 'Proje',
-    visionHeaderTag: '+ Göztepe Vizyon',
+    visionHeaderTag: '+ Kirazlı Vizyon',
     routeSummary: (count, totalKm, ibbKm, visionKm) =>
       `${count} istasyon · ${totalKm} km (${ibbKm} km İBB + ${visionKm} km Vizyon)`,
     fitRoute: 'Hattı Ortala',
@@ -17,11 +17,11 @@ export const UI_TEXT = {
     basemapLegend: 'Harita Altlığı',
     basemapOsm: 'OSM',
     basemapSat: 'Uydu',
-    toggleContext: 'Aktarma hatları (M2, M7, T4, T5, F3)',
+    toggleContext: 'Aktarma hatları (M1B, M2, M3, M7, T4, T5, F3)',
     toggleViaduct: 'Cendere viyadük ve kot çözümleri',
     toggleLabels: 'İstasyon etiketleri',
     legendM2: 'M2 İBB Projesi (Sanayi - Çırçır)',
-    legendVision: 'Vizyon Uzatması (Çırçır - Göztepe, kesikli)',
+    legendVision: 'Vizyon Uzatması (Çırçır - Kirazlı, kesikli)',
     legendViaduct: 'Cendere Metro Viyadüğü (553 m)',
     legendPortal: 'Tünel portalı',
     legendExisting: 'Mevcut raylı sistem',
@@ -32,12 +32,12 @@ export const UI_TEXT = {
     langSwitch: 'EN',
     overviewIntro:
       'Haritadan, yükseklik grafiğinden veya hat şemasından bir istasyon seçerek mühendislik yapısı, kot çözümleri ve aktarma bilgilerini inceleyin.',
-    factTotal: 'Toplam koridor (Sanayi - Göztepe)',
+    factTotal: 'Toplam koridor (Sanayi - Kirazlı)',
     factIbb: 'İBB Proje kısmı (Sanayi - Çırçır)',
-    factVision: 'Vizyon Uzatması (Çırçır - Göztepe)',
+    factVision: 'Vizyon Uzatması (Çırçır - Kirazlı)',
     factViaduct: 'Cendere metro viyadüğü',
     factStations: 'İstasyon sayısı',
-    factStationsVal: '13 (2 mevcut, 5 İBB, 6 vizyon)',
+    factStationsVal: '14 (2 mevcut, 5 İBB, 7 vizyon)',
     viaductBoxTitle: 'Cendere Metro Viyadüğü',
     viaductBoxDesc:
       'Seyrantepe çıkışı sonrası Cendere Vadisi ve Kağıthane Deresi üzerinden geçen bağımsız metro viyadüğü (Hasdal O-2 viyadüğünden ayrıdır). Atlas Üniversitesi-Vadi istasyonu viyadük üzerinde yer alır.',
@@ -45,7 +45,7 @@ export const UI_TEXT = {
     slopeBoxTitle: 'Kot Farkı Çözümleri (Alibeyköy ve Vialand)',
     slopeBoxDesc:
       'İBB kısmındaki 71 m Sular İdaresi - Alibeyköy düşüşü (-3,15%) ve Vizyon kısmındaki 33 m Vialand vadisi -> 119 m Gaziosmanpaşa çıkışı (+3,65%) derin TBM istasyonlarıyla %4 sınırının altında çözülür.',
-    slopeBoxBtn: 'Geniş 13 İstasyon Grafiğini Aç',
+    slopeBoxBtn: 'Geniş 14 İstasyon Grafiğini Aç',
     stationTypeViaduct: 'Viyadük İstasyonu',
     stationTypeUnderground: 'Yeraltı İstasyonu',
     statusExisting: 'Mevcut',
@@ -68,20 +68,20 @@ export const UI_TEXT = {
     existingChip: 'Mevcut',
     visionChip: 'Vizyon',
     profileModeSular: 'Sular - Alibeyköy',
-    profileModeVision: 'Vialand - Göztepe',
+    profileModeVision: 'Vialand - Kirazlı',
     profileModeCendere: 'Cendere',
     profileTitle: 'Cendere Vadisi Boykesit Profili',
     profileSubtitle: 'Seyrantepe - Atlas Üniversitesi-Vadi - Hamidiye (2,46 km)',
     profileSource:
-      'Zemin yükseklikleri Open-Meteo Copernicus DEM verisinden alınmıştır. Ray kotu Cendere tabanından (~9 m) yaklaşık 27 m yüksekte viyadük ile geçişi gösterir.',
+      'Zemin yükseklikleri Copernicus / EU-DEM verisinden alınmıştır. Ray kotu Cendere tabanından (~9 m) yaklaşık 27 m yüksekte viyadük ile geçişi gösterir.',
     profileSularTitle: 'Sular İdaresi - Alibeyköy - Çırçır Boykesiti',
     profileSularSubtitle: '71 m kot farkı için derinlik dengelemesi ve TBM geçişi (3,31 km)',
     profileSularSource:
       '86 m zemin kotundaki Sular İdaresi-Osmanpaşa istasyonu -54 m derin şaft (+32 m ray), 15 m kotundaki Alibeyköy Cep Otogarı -29 m aç-kapa (-14 m ray) olarak tasarlanır. Ray düşüşü 46 m ile sınırlanır (pik -3,15%). Ara vadi 20 m, Alibeyköy Deresi 19 m örtüyle geçilir; Çırçır M7 istasyonuna +3,69% ile çıkılır.',
-    profileVisionTitle: 'Vizyon Uzatması: Çırçır - Göztepe Boykesiti',
-    profileVisionSubtitle: '33 m Vialand vadisi ve 115 -> 62 m Esenler inişi çözümü (9,15 km)',
+    profileVisionTitle: 'Vizyon Uzatması: Çırçır - Kirazlı Boykesiti',
+    profileVisionSubtitle: '33 m Vialand vadisi ve Bağcılar Çiftlik - Kirazlı inişi (10,72 km)',
     profileVisionSource:
-      'Vialand güneyindeki 33 m vadi tabanı +14 m ray kotunda (19 m örtü) derin TBM ile geçilir; Gaziosmanpaşa (119 m tepe) -69 m derin şaft istasyon (+50 m ray) olarak konumlandırılarak çıkış eğimi +3,65% sınırında tutulur. 15 Temmuz - Adapark (+73 m ray) üzerinden Esenler Belediye (+40 m) ve Göztepe M7 (+32 m) istasyonlarına -1,88% / -0,52% ile inilir.',
+      'Vialand güneyindeki 33 m vadi tabanı +14 m ray kotunda (19 m örtü) derin TBM ile geçilir; Gaziosmanpaşa (119 m tepe) -69 m derin şaft istasyon (+50 m ray) olarak konumlandırılarak çıkış eğimi +3,65% sınırında tutulur. 15 Temmuz - Adapark (+73 m ray) üzerinden Esenler Belediye (+40 m, -1,88%), Bağcılar Çiftlik (+16 m, -1,36%) ve Kirazlı M1B/M3 (+13 m, -0,22%) istasyonlarına standart yeraltı kesitiyle inilir.',
     profileGround: 'Doğal zemin kotu (DEM)',
     profileIbbSolid: 'İBB Proje Kısmı (kesintisiz)',
     profileVisionDotted: 'Vizyon Uzatması (noktalı)',
@@ -89,10 +89,10 @@ export const UI_TEXT = {
     profileZoomBtn: 'Haritada Viyadüğü Göster',
     profileZoomSularBtn: 'Sular - Alibeyköy Koridoruna Yakınlaş',
     profileZoomVisionBtn: 'Vizyon Uzatmasına Yakınlaş',
-    openWideGraphBtn: 'Tam Hat Yükseklik Grafiğini Aç (17,27 km)',
-    elevDockTitle: 'Tam Hat Yükseklik Grafiği (Sanayi Mahallesi - Çırçır - Göztepe · 17,27 km)',
+    openWideGraphBtn: 'Tam Hat Yükseklik Grafiğini Aç (18,84 km)',
+    elevDockTitle: 'Tam Hat Yükseklik Grafiği (Sanayi Mahallesi - Çırçır - Kirazlı · 18,84 km)',
     elevDockLegendIbb: 'İBB Proje Kısmı (0 - 8,12 km · kesintisiz)',
-    elevDockLegendVision: 'Vizyon Uzatması (8,12 - 17,27 km · noktalı)',
+    elevDockLegendVision: 'Vizyon Uzatması (8,12 - 18,84 km · noktalı)',
     elevDockLegendViaduct: 'Cendere Viyadüğü',
     elevDockLegendGround: 'Zemin kotu (DEM)',
     elevDockClose: 'Yükseklik grafiğini kapat',
@@ -101,19 +101,18 @@ export const UI_TEXT = {
     viaductMapBadge: 'Cendere Metro Viyadüğü · 553 m',
     slopeMapBadge: 'TBM -3,15% · 71 m kot farkı',
     vialandValleyBadge: 'Vialand Vadisi · +14 m ray / +3,65%',
-    exportingPng: 'PNG harita dışa aktarılıyor...',
-    exportedPng: 'PNG indirildi.',
-    exportedSvg: 'Vektörel SVG harita indirildi.',
-    exportPngFallback: 'PNG indirildi (altlık CORS sınırı nedeniyle vektör taban kullanıldı).',
+    exportingSvg: 'OSM altlıklı SVG harita hazırlanıyor...',
+    exportedSvg: 'OSM altlıklı vektörel SVG harita indirildi.',
+    exportSvgFallback: 'SVG indirildi (OSM karoları alınamadığı için vektör taban kullanıldı).',
     closePanel: 'Paneli kapat',
     expandControls: 'Katman panelini aç/kapat'
   },
   en: {
-    pageTitle: 'M2 Sanayi Mahallesi - Çırçır (+ Göztepe Vision) | Metro İstanbul Map',
+    pageTitle: 'M2 Sanayi Mahallesi - Çırçır (+ Kirazlı Vision) | Metro İstanbul Map',
     skipToStrip: 'Skip to line strip diagram',
     lineTitle: 'Sanayi Mahallesi - Çırçır',
     projectBadge: 'Project',
-    visionHeaderTag: '+ Göztepe Vision',
+    visionHeaderTag: '+ Kirazlı Vision',
     routeSummary: (count, totalKm, ibbKm, visionKm) =>
       `${count} stations · ${totalKm} km (${ibbKm} km İBB + ${visionKm} km Vision)`,
     fitRoute: 'Fit Route',
@@ -126,11 +125,11 @@ export const UI_TEXT = {
     basemapLegend: 'Map Basemap',
     basemapOsm: 'OSM',
     basemapSat: 'Satellite',
-    toggleContext: 'Transfer lines (M2, M7, T4, T5, F3)',
+    toggleContext: 'Transfer lines (M1B, M2, M3, M7, T4, T5, F3)',
     toggleViaduct: 'Cendere viaduct & grade solutions',
     toggleLabels: 'Station labels',
     legendM2: 'M2 İBB Project (Sanayi - Çırçır)',
-    legendVision: 'Vision Extension (Çırçır - Göztepe, dashed)',
+    legendVision: 'Vision Extension (Çırçır - Kirazlı, dashed)',
     legendViaduct: 'Cendere Metro Viaduct (553 m)',
     legendPortal: 'Tunnel portal',
     legendExisting: 'Existing rail network',
@@ -141,12 +140,12 @@ export const UI_TEXT = {
     langSwitch: 'TR',
     overviewIntro:
       'Select any station on the map, elevation graph, or strip diagram to inspect structure type, grade engineering, coordinates, and rail transfers.',
-    factTotal: 'Full corridor (Sanayi - Göztepe)',
+    factTotal: 'Full corridor (Sanayi - Kirazlı)',
     factIbb: 'İBB Project section (Sanayi - Çırçır)',
-    factVision: 'Vision Extension (Çırçır - Göztepe)',
+    factVision: 'Vision Extension (Çırçır - Kirazlı)',
     factViaduct: 'Cendere metro viaduct',
     factStations: 'Station count',
-    factStationsVal: '13 (2 existing, 5 İBB, 6 vision)',
+    factStationsVal: '14 (2 existing, 5 İBB, 7 vision)',
     viaductBoxTitle: 'Cendere Metro Viaduct',
     viaductBoxDesc:
       'Dedicated metro viaduct crossing Cendere Valley and Kağıthane Stream west of Seyrantepe (separate from the Hasdal O-2 highway viaduct). Atlas Üniversitesi-Vadi sits directly on the viaduct deck.',
@@ -154,7 +153,7 @@ export const UI_TEXT = {
     slopeBoxTitle: 'Elevation Solutions (Alibeyköy & Vialand)',
     slopeBoxDesc:
       'Both the 71 m Sular İdaresi - Alibeyköy drop (-3.15%) in the İBB section and the 33 m Vialand valley -> 119 m Gaziosmanpaşa climb (+3.65%) in the Vision Extension stay below the 4.0% heavy-rail limit via deep TBM shafts.',
-    slopeBoxBtn: 'Open Full 13-Station Elevation Graph',
+    slopeBoxBtn: 'Open Full 14-Station Elevation Graph',
     stationTypeViaduct: 'Viaduct Station',
     stationTypeUnderground: 'Underground Station',
     statusExisting: 'Existing',
@@ -177,20 +176,20 @@ export const UI_TEXT = {
     existingChip: 'Existing',
     visionChip: 'Vision',
     profileModeSular: 'Sular - Alibeyköy',
-    profileModeVision: 'Vialand - Göztepe',
+    profileModeVision: 'Vialand - Kirazlı',
     profileModeCendere: 'Cendere',
     profileTitle: 'Cendere Valley Longitudinal Profile',
     profileSubtitle: 'Seyrantepe - Atlas Üniversitesi-Vadi - Hamidiye (2.46 km)',
     profileSource:
-      'Ground elevation sampled from Open-Meteo Copernicus DEM. Track deck crosses the 9 m valley floor at ~27 m clearance on a dedicated metro viaduct.',
+      'Ground elevation sampled from Copernicus / EU-DEM. Track deck crosses the 9 m valley floor at ~27 m clearance on a dedicated metro viaduct.',
     profileSularTitle: 'Sular İdaresi - Alibeyköy - Çırçır Profile',
     profileSularSubtitle: 'Differential depth balancing & TBM underpass for 71 m drop (3.31 km)',
     profileSularSource:
       'Sular İdaresi-Osmanpaşa (86 m ground) sits at -54 m deep shaft (+32 m rail) while Alibeyköy Cep Otogarı (15 m ground) sits at -29 m cut-and-cover (-14 m rail), capping rail drop to 46 m (peak -3.15%). Overburden stays 20 m under the gully and 19 m under Alibeyköy Stream before climbing +3.69% to Çırçır M7.',
-    profileVisionTitle: 'Vision Extension: Çırçır - Göztepe Profile',
-    profileVisionSubtitle: '33 m Vialand valley & 115 -> 62 m Esenler descent solution (9.15 km)',
+    profileVisionTitle: 'Vision Extension: Çırçır - Kirazlı Profile',
+    profileVisionSubtitle: '33 m Vialand valley & Bağcılar Çiftlik - Kirazlı descent (10.72 km)',
     profileVisionSource:
-      'The 33 m valley south of Vialand is crossed in deep TBM at +14 m rail (19 m overburden), then climbs +3.65% into deep-shaft Gaziosmanpaşa (-69 m, +50 m rail under the 119 m ridge). From the 15 Temmuz - Adapark plateau (+73 m rail), track descends gently at -1.88% to Esenler Belediye (+40 m) and -0.52% to Göztepe M7 (+32 m).',
+      'The 33 m valley south of Vialand is crossed in deep TBM at +14 m rail (19 m overburden), then climbs +3.65% into deep-shaft Gaziosmanpaşa (-69 m, +50 m rail under the 119 m ridge). From the 15 Temmuz - Adapark plateau (+73 m rail), track descends smoothly via Esenler Belediye (+40 m, -1.88%) and Bağcılar Çiftlik (+16 m, -1.36%) to the Kirazlı M1B/M3 hub (+13 m, -0.22%).',
     profileGround: 'Natural terrain (DEM)',
     profileIbbSolid: 'İBB Project (solid continuous)',
     profileVisionDotted: 'Vision Extension (dotted)',
@@ -198,10 +197,10 @@ export const UI_TEXT = {
     profileZoomBtn: 'Focus Viaduct on Map',
     profileZoomSularBtn: 'Focus Sular - Alibeyköy Corridor',
     profileZoomVisionBtn: 'Focus Vision Extension',
-    openWideGraphBtn: 'Open Full 17.27 km Elevation Graph',
-    elevDockTitle: 'Full-Corridor Elevation Graph (Sanayi Mahallesi - Çırçır - Göztepe · 17.27 km)',
+    openWideGraphBtn: 'Open Full 18.84 km Elevation Graph',
+    elevDockTitle: 'Full-Corridor Elevation Graph (Sanayi Mahallesi - Çırçır - Kirazlı · 18.84 km)',
     elevDockLegendIbb: 'İBB Project Section (0 - 8.12 km · solid)',
-    elevDockLegendVision: 'Vision Extension (8.12 - 17.27 km · dotted)',
+    elevDockLegendVision: 'Vision Extension (8.12 - 18.84 km · dotted)',
     elevDockLegendViaduct: 'Cendere Viaduct',
     elevDockLegendGround: 'Terrain (DEM)',
     elevDockClose: 'Close elevation graph',
@@ -210,10 +209,9 @@ export const UI_TEXT = {
     viaductMapBadge: 'Cendere Metro Viaduct · 553 m',
     slopeMapBadge: 'TBM -3.15% · 71 m drop',
     vialandValleyBadge: 'Vialand Valley · +14 m rail / +3.65%',
-    exportingPng: 'Rendering PNG map export...',
-    exportedPng: 'PNG exported.',
-    exportedSvg: 'Vector SVG map exported.',
-    exportPngFallback: 'PNG exported (vector map fallback due to tile CORS).',
+    exportingSvg: 'Building SVG map with OSM background...',
+    exportedSvg: 'Vector SVG map with OSM background downloaded.',
+    exportSvgFallback: 'SVG downloaded (vector base fallback; OSM tiles unavailable).',
     closePanel: 'Close panel',
     expandControls: 'Toggle layer panel'
   }
@@ -466,40 +464,74 @@ export const BRANCH_STATIONS = [
     district: { tr: 'Esenler · Birlik / Kazım Karabekir', en: 'Esenler · Birlik / Kazım Karabekir' },
     transfers: [],
     note: {
-      tr: '70 m zemin kotunda -30 m derinlikli (+40 m ray kotu) aç-kapa/TBM istasyon; batıdaki 61 m zemin çukurunu 24 m örtüyle geçerek Göztepe yönüne ilerler.',
-      en: 'Underground station at -30 m depth (+40 m rail level) beneath the 70 m surface, clearing the 61 m dip immediately west with 24 m cover toward Göztepe.'
+      tr: '70 m zemin kotunda -30 m derinlikli (+40 m ray kotu) yeraltı istasyonu; güneybatıdaki 90 m sırtın altından -1,36% yumuşak eğimle Bağcılar Çiftlik vadisine iner.',
+      en: 'Underground station at -30 m depth (+40 m rail level) beneath the 70 m surface, descending smoothly at -1.36% beneath the 90 m ridge toward the Bağcılar Çiftlik valley.'
     }
   },
   {
-    id: 'goztepe',
+    id: 'bagcilar-ciftlik',
     seq: '13',
-    name: 'Göztepe',
-    shortName: 'Göztepe',
-    lat: 41.05681924635683,
-    lon: 28.848401800877408,
-    groundElevM: 62,
-    railElevM: 32,
-    depthM: -30,
+    name: 'Bağcılar Çiftlik',
+    shortName: 'B. Çiftlik',
+    lat: 41.04422290554275,
+    lon: 28.849365205245856,
+    groundElevM: 41,
+    railElevM: 16,
+    depthM: -25,
     structure: 'underground',
     status: 'vision',
-    labelDir: 'left',
-    district: { tr: 'Bağcılar · Göztepe Mahallesi', en: 'Bağcılar · Göztepe' },
+    labelDir: 'right',
+    district: { tr: 'Bağcılar · Çiftlik / Demirkapı', en: 'Bağcılar · Çiftlik / Demirkapı' },
+    transfers: [],
+    note: {
+      tr: 'Çağlayan Dere (Galata Deresi Cd.) benzeri vadi tabanında, yüksek nüfus yoğunluğuna karşın yalnızca otobüsle erişilen bölgeye hizmet eden -25 m derinlikli (+16 m ray kotu) yeraltı istasyonu. Esenler Belediye yönünden -1,36% eğimle ulaşılır; Kirazlı yönüne -0,22% ile devam eder.',
+      en: 'Underground station (-25 m depth, +16 m rail level) serving a dense valley-floor catchment similar to Çağlayan Dere (Galata Deresi Cd.) that currently relies solely on buses. Reached at -1.36% from Esenler Belediye and continues nearly level (-0.22%) to Kirazlı.'
+    }
+  },
+  {
+    id: 'kirazli',
+    seq: '14',
+    name: 'Kirazlı',
+    shortName: 'Kirazlı',
+    lat: 41.03319895083793,
+    lon: 28.84254396508631,
+    groundElevM: 40,
+    railElevM: 13,
+    depthM: -27,
+    structure: 'underground',
+    status: 'vision',
+    labelDir: 'right',
+    district: { tr: 'Bağcılar · Kirazlı', en: 'Bağcılar · Kirazlı' },
     transfers: [
-      { line: 'M7', label: { tr: 'M7 Yıldız - Mahmutbey Metro Hattı', en: 'M7 Yıldız - Mahmutbey Metro Line' } }
+      { line: 'M1B', label: { tr: 'M1B Yenikapı - Kirazlı Metro Hattı', en: 'M1B Yenikapı - Kirazlı Metro Line' } },
+      { line: 'M3', label: { tr: 'M3 Bakırköy Sahil - Kayaşehir Merkez Metro Hattı', en: 'M3 Bakırköy Sahil - Kayaşehir Merkez Metro Line' } }
     ],
     note: {
-      tr: 'Vizyon Uzatmasının batı son durağı (-30 m derinlik, +32 m ray kotu). M7 Yıldız - Mahmutbey hattıyla ikinci batı aktarmasını oluşturarak kuzey-güney bağlantısını tamamlar.',
-      en: 'Western terminus of the Vision Extension (-30 m depth, +32 m rail level), forming a second western interchange with the M7 Yıldız - Mahmutbey line.'
+      tr: 'Vizyon Uzatmasının batı son durağı (-27 m derinlik, +13 m ray kotu). M1B Yenikapı - Kirazlı ve M3 Bakırköy Sahil - Kayaşehir Merkez hatlarıyla doğrudan yeraltı aktarma merkezi oluşturarak koridoru ana batı düğümüne bağlar.',
+      en: 'Natural western terminus of the Vision Extension (-27 m depth, +13 m rail level), forming a direct underground hub with the M1B Yenikapı - Kirazlı and M3 Bakırköy Sahil - Kayaşehir Merkez metro lines.'
     }
   }
 ];
 
 export const CONTEXT_STATIONS = [
+  // M1B nearby (Otogar - Kirazlı)
+  { name: 'Kocatepe', line: 'M1B', lat: 41.048436, lon: 28.895492 },
+  { name: 'Otogar', line: 'M1B', lat: 41.040220, lon: 28.894603 },
+  { name: 'Esenler', line: 'M1B', lat: 41.037574, lon: 28.888587 },
+  { name: 'Menderes', line: 'M1B', lat: 41.042741, lon: 28.878495 },
+  { name: 'Üçyüzlü', line: 'M1B', lat: 41.036702, lon: 28.870699 },
+  { name: 'Bağcılar Meydan', line: 'M1B', lat: 41.034683, lon: 28.856640 },
   // M2 Main Trunk nearby
   { name: 'Atatürk Oto Sanayi', line: 'M2', lat: 41.118050, lon: 29.024176 },
   { name: 'İTÜ-Ayazağa', line: 'M2', lat: 41.108072, lon: 29.020969 },
   { name: '4. Levent', line: 'M2', lat: 41.086111, lon: 29.007165 },
   { name: 'Levent', line: 'M2', lat: 41.076893, lon: 29.013791 },
+  // M3 nearby (İSTOÇ - İlkyuva)
+  { name: 'İSTOÇ', line: 'M3', lat: 41.064990, lon: 28.826035 },
+  { name: 'Yeni Mahalle', line: 'M3', lat: 41.040404, lon: 28.835988 },
+  { name: 'Molla Gürani', line: 'M3', lat: 41.025944, lon: 28.847960 },
+  { name: 'Yıldıztepe', line: 'M3', lat: 41.019416, lon: 28.857751 },
+  { name: 'İlkyuva', line: 'M3', lat: 41.011636, lon: 28.865558 },
   // F3
   { name: 'Vadistanbul', line: 'F3', lat: 41.107556, lon: 28.988431 },
   // M7 Full corridor (Mecidiyeköy to Mahmutbey)
@@ -514,6 +546,7 @@ export const CONTEXT_STATIONS = [
   { name: 'Karadeniz Mahallesi', line: 'M7', lat: 41.081250, lon: 28.875100 },
   { name: 'Giyimkent-Tekstilkent', line: 'M7', lat: 41.071290, lon: 28.866780 },
   { name: 'Oruç Reis', line: 'M7', lat: 41.062790, lon: 28.855450 },
+  { name: 'Göztepe', line: 'M7', lat: 41.056831, lon: 28.847980 },
   { name: 'Mahmutbey', line: 'M7', lat: 41.055110, lon: 28.830630 },
   // T5 nearby
   { name: 'Alibeyköy Metro', line: 'T5', lat: 41.078428, lon: 28.949436 },

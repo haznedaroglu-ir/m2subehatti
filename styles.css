@@ -15,9 +15,13 @@
   --ink: #0E1E36;
   --ink-secondary: #475569;
 
+  --m1b-line: #E3262A;
+  --m1b-badge: #C8102E;
   --m2-line: #059A4D;
   --m2-badge: #04783B;
   --m2-tint: #E8F5EE;
+  --m3-line: #00A9E0;
+  --m3-ink: #0E1E36;
   --m7-line: #F490B3;
   --m7-ink: #0E1E36;
   --t4-line: #F47920;
@@ -176,9 +180,19 @@ button:disabled,
   line-height: 1.25;
 }
 
+.line-pill--m1b {
+  background: var(--m1b-badge);
+  color: #FFFFFF;
+}
+
 .line-pill--m2 {
   background: var(--m2-badge);
   color: #FFFFFF;
+}
+
+.line-pill--m3 {
+  background: var(--m3-line);
+  color: var(--m3-ink);
 }
 
 .line-pill--m7 {
@@ -273,23 +287,6 @@ button:disabled,
   align-items: center;
   gap: 8px;
   flex-shrink: 0;
-}
-
-.export-group {
-  display: inline-flex;
-  flex-shrink: 0;
-  border-radius: var(--radius-sm);
-  overflow: hidden;
-  border: 1px solid var(--navy-border);
-}
-
-.export-group .btn {
-  border: 0;
-  border-radius: 0;
-}
-
-.export-group .btn + .btn {
-  border-left: 1px solid var(--navy-border);
 }
 
 .btn {
@@ -661,7 +658,9 @@ button:disabled,
   line-height: 1.1;
 }
 
+.mini-pill--m1b { background: var(--m1b-badge); color: #FFFFFF; }
 .mini-pill--m2 { background: var(--m2-badge); color: #FFFFFF; }
+.mini-pill--m3 { background: var(--m3-line); color: var(--m3-ink); }
 .mini-pill--m7 { background: var(--m7-line); color: var(--m7-ink); }
 .mini-pill--t4 { background: var(--t4-line); color: var(--t4-ink); }
 .mini-pill--t5 { background: var(--t5-badge); color: #FFFFFF; }

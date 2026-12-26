@@ -1,6 +1,6 @@
 /**
- * Publication-grade PNG (2x canvas composite of active tiles + Metro İstanbul vector overlay)
- * and standalone vector SVG exporter for M2 Sanayi Mahallesi - Çırçır (+ Göztepe Vision).
+ * Standalone vector SVG exporter with fit-to-scale embedded OSM basemap tiles
+ * and deterministic collision-free label placement for M2 Sanayi - Çırçır (+ Kirazlı Vision).
  */
 
 function downloadBlob(blob, filename) {
@@ -52,20 +52,6 @@ function computeViaductPierTicks(ptsXY, spacingPx = 14, halfWidthPx = 8) {
   return ticks;
 }
 
-function drawRoundedRect(ctx, x, y, w, h, r) {
-  ctx.beginPath();
-  ctx.moveTo(x + r, y);
-  ctx.lineTo(x + w - r, y);
-  ctx.quadraticCurveTo(x + w, y, x + w, y + r);
-  ctx.lineTo(x + w, y + h - r);
-  ctx.quadraticCurveTo(x + w, y + h, x + w - r, y + h);
-  ctx.lineTo(x + r, y + h);
-  ctx.quadraticCurveTo(x, y + h, x, y + h - r);
-  ctx.lineTo(x, y + r);
-  ctx.quadraticCurveTo(x, y, x + r, y);
-  ctx.closePath();
-}
-
 function fmtKmLang(meters, lang) {
   const v = (meters / 1000).toFixed(2);
   return lang === 'tr' ? v.replace('.', ',') : v;
@@ -87,9 +73,9 @@ function rectOverlapArea(a, b, pad = 0) {
 }
 
 /**
- * Deterministic collision-free label placement for PNG and SVG exports.
- * Evaluates preferred and alternate placements around each station, penalizing
- * overlaps with previously placed labels, station markers, and map edges.
+ * Deterministic collision-free label placement for both live map and SVG export.
+ * Evaluates preferred and fallback slots around each station, penalizing
+ * overlaps with previously placed labels, station dots, and frame edges.
  */
 export function layoutExportLabels(items, bounds) {
   const placed = [];
@@ -133,7 +119,6 @@ export function layoutExportLabels(items, bounds) {
     }
   };
 
-  // Place longest / trickiest labels first (or station order with collision scoring)
   items.forEach((it) => {
     const slots = dirOrderMap[it.preferredDir || 'top'] || dirOrderMap.top;
     let best = null;
@@ -143,20 +128,17 @@ export function layoutExportLabels(items, bounds) {
       const cand = candidateRect(it, slot);
       let score = slotIdx * 12 + (cand.leader ? 22 : 0);
 
-      // Penalize clipping outside map frame
       if (cand.x < bounds.left + 6) score += 2000 + (bounds.left + 6 - cand.x) * 40;
       if (cand.x + cand.w > bounds.right - 6) score += 2000 + (cand.x + cand.w - (bounds.right - 6)) * 40;
       if (cand.y < bounds.top + 6) score += 2000 + (bounds.top + 6 - cand.y) * 40;
       if (cand.y + cand.h > bounds.bottom - 6) score += 2000 + (cand.y + cand.h - (bounds.bottom - 6)) * 40;
 
-      // Strongly penalize overlapping any placed label
       placed.forEach((p) => {
         if (rectsOverlap(cand, p.rect, 5)) {
           score += 5000 + rectOverlapArea(cand, p.rect, 5) * 20;
         }
       });
 
-      // Strongly penalize overlapping any station dot
       dotBoxes.forEach((db) => {
         if (rectsOverlap(cand, db, 2)) {
           score += 3500 + rectOverlapArea(cand, db, 2) * 15;
@@ -175,400 +157,158 @@ export function layoutExportLabels(items, bounds) {
   return placed;
 }
 
-export async function exportMapPNG({ map, geometry, stations, contextStations, state, t }) {
-  const size = map.getSize();
-  const scale = 2;
-  const headerH = 68;
-  const footerH = 46;
-  const width = Math.max(960, size.x);
-  const height = Math.max(520, size.y);
+function lonToMercX(lon) {
+  return (lon + 180) / 360;
+}
 
-  const canvas = document.createElement('canvas');
-  canvas.width = width * scale;
-  canvas.height = (height + headerH + footerH) * scale;
-  const ctx = canvas.getContext('2d');
-  ctx.scale(scale, scale);
+function latToMercY(lat) {
+  const rad = (lat * Math.PI) / 180;
+  return (1 - Math.log(Math.tan(rad) + 1 / Math.cos(rad)) / Math.PI) / 2;
+}
 
-  ctx.fillStyle = '#E8EEF3';
-  ctx.fillRect(0, headerH, width, height);
-
-  let tilesDrawn = 0;
-  let corsFallback = false;
-  const mapRect = map.getContainer().getBoundingClientRect();
-  const tileImgs = map.getContainer().querySelectorAll('.leaflet-tile-loaded');
-
-  ctx.save();
-  ctx.beginPath();
-  ctx.rect(0, headerH, width, height);
-  ctx.clip();
-
-  tileImgs.forEach((img) => {
-    if (!img.complete || img.naturalWidth === 0) return;
-    const r = img.getBoundingClientRect();
-    const dx = r.left - mapRect.left;
-    const dy = r.top - mapRect.top + headerH;
-    try {
-      ctx.drawImage(img, dx, dy, r.width, r.height);
-      tilesDrawn += 1;
-    } catch {
-      corsFallback = true;
-    }
-  });
-
-  try {
-    canvas.toDataURL('image/png', 0.1);
-  } catch {
-    corsFallback = true;
-    ctx.clearRect(0, headerH, width, height);
-    ctx.fillStyle = '#F2F5F8';
-    ctx.fillRect(0, headerH, width, height);
-  }
-
-  const project = ([lat, lon]) => {
-    const pt = map.latLngToContainerPoint([lat, lon]);
-    return [pt.x, pt.y + headerH];
-  };
-
-  const drawPolyline = (coords, color, lineWidth, alpha = 1, dash = [], cap = 'round') => {
-    if (!coords || coords.length < 2) return;
-    ctx.save();
-    ctx.globalAlpha = alpha;
-    ctx.strokeStyle = color;
-    ctx.lineWidth = lineWidth;
-    ctx.lineCap = cap;
-    ctx.lineJoin = 'round';
-    ctx.setLineDash(dash);
-    ctx.beginPath();
-    coords.forEach((c, idx) => {
-      const [x, y] = project(c);
-      if (idx === 0) ctx.moveTo(x, y);
-      else ctx.lineTo(x, y);
-    });
-    ctx.stroke();
-    ctx.restore();
-  };
-
-  const c = geometry.colors;
-
-  if (state.showContext) {
-    drawPolyline(geometry.tracks.m2Trunk, '#FFFFFF', 7, 0.85);
-    drawPolyline(geometry.tracks.m2Trunk, c.M2, 4, 0.72);
-    drawPolyline(geometry.tracks.m7, '#FFFFFF', 7, 0.85);
-    drawPolyline(geometry.tracks.m7, c.M7, 4.5, 0.85);
-    drawPolyline(geometry.tracks.t4, '#FFFFFF', 6.2, 0.85);
-    drawPolyline(geometry.tracks.t4, c.T4, 3.8, 0.85);
-    drawPolyline(geometry.tracks.t5, '#FFFFFF', 6, 0.85);
-    drawPolyline(geometry.tracks.t5, c.T5, 3.8, 0.82);
-    drawPolyline(geometry.tracks.f3, '#FFFFFF', 5.5, 0.85);
-    drawPolyline(geometry.tracks.f3, c.F3, 3.4, 0.85);
-  }
-
-  // Primary İBB Project M2 Sanayi - Çırçır route (solid)
-  drawPolyline(geometry.tracks.m2BranchExisting, '#FFFFFF', 10, 0.95);
-  drawPolyline(geometry.tracks.m2BranchExisting, c.M2, 6, 1);
-  drawPolyline(geometry.tracks.m2ExtFull, '#FFFFFF', 10.5, 0.95);
-  drawPolyline(geometry.tracks.m2ExtFull, c.M2, 6.2, 1);
-
-  // Vision Extension Çırçır - Göztepe (dashed M2 green over clean continuous halo)
-  drawPolyline(geometry.tracks.m2VisionExt, '#FFFFFF', 9.2, 0.84, [], 'round');
-  drawPolyline(geometry.tracks.m2VisionExt, c.M2, 5.8, 0.98, [12, 9], 'butt');
-
-  // Cendere Viaduct deck & pier ticks
-  if (state.showViaduct) {
-    const vPts = geometry.tracks.m2ExtViaduct.map(project);
-    drawPolyline(geometry.tracks.m2ExtViaduct, '#78350F', 14, 0.92);
-    drawPolyline(geometry.tracks.m2ExtViaduct, '#FEF3C7', 10.5, 1);
-    drawPolyline(geometry.tracks.m2ExtViaduct, c.M2, 6, 1);
-
-    const ticks = computeViaductPierTicks(vPts, 11, 9);
-    ctx.save();
-    ctx.strokeStyle = '#78350F';
-    ctx.lineWidth = 2;
-    ticks.forEach(([x1, y1, x2, y2]) => {
-      ctx.beginPath();
-      ctx.moveTo(x1, y1);
-      ctx.lineTo(x2, y2);
-      ctx.stroke();
-    });
-    ctx.restore();
-
-    [geometry.portals.east, geometry.portals.west].forEach((p) => {
-      const [px, py] = project([p.lat, p.lon]);
-      ctx.save();
-      ctx.fillStyle = '#FEF3C7';
-      ctx.strokeStyle = '#0E1E36';
-      ctx.lineWidth = 2;
-      ctx.beginPath();
-      ctx.arc(px, py, 6, 0, Math.PI * 2);
-      ctx.fill();
-      ctx.stroke();
-      ctx.restore();
-    });
-  }
-
-  if (state.showContext) {
-    contextStations.forEach((st) => {
-      const [x, y] = project([st.lat, st.lon]);
-      ctx.save();
-      ctx.fillStyle = '#FFFFFF';
-      ctx.strokeStyle = c[st.line] || '#475569';
-      ctx.lineWidth = 2.4;
-      ctx.beginPath();
-      ctx.arc(x, y, 4.2, 0, Math.PI * 2);
-      ctx.fill();
-      ctx.stroke();
-      ctx.restore();
-    });
-  }
-
-  // 1. Draw all station markers first
-  ctx.font = '700 11.5px "IBM Plex Sans", sans-serif';
-  const labelInputs = [];
-
-  stations.forEach((st) => {
-    const [x, y] = project([st.lat, st.lon]);
-    const isInterchange = st.transfers.length > 0;
-    const isViaduct = st.structure === 'viaduct';
-    const isVision = st.status === 'vision';
-    const r = isInterchange ? 8 : 6.5;
-
-    ctx.save();
-    ctx.fillStyle = '#FFFFFF';
-    ctx.strokeStyle = isInterchange ? '#0E1E36' : (isViaduct ? '#78350F' : c.M2);
-    ctx.lineWidth = isInterchange ? 3.5 : 3;
-    if (isVision && !isInterchange) ctx.setLineDash([4, 2.5]);
-    ctx.beginPath();
-    ctx.arc(x, y, r, 0, Math.PI * 2);
-    ctx.fill();
-    ctx.stroke();
-    ctx.setLineDash([]);
-
-    if (isInterchange) {
-      ctx.strokeStyle = c.M2;
-      ctx.lineWidth = 2;
-      ctx.beginPath();
-      ctx.arc(x, y, r - 3, 0, Math.PI * 2);
-      ctx.stroke();
-    }
-    ctx.restore();
-
-    if (state.showLabels) {
-      const tw = ctx.measureText(st.name).width;
-      labelInputs.push({
-        id: st.id,
-        station: st,
-        x,
-        y,
-        r,
-        w: tw + 12,
-        h: 21,
-        preferredDir: st.labelDir || 'top'
-      });
-    }
-  });
-
-  // 2. Draw collision-free station labels above all tracks & dots
-  if (state.showLabels && labelInputs.length) {
-    const placedLabels = layoutExportLabels(labelInputs, {
-      left: 8,
-      right: width - 8,
-      top: headerH + 8,
-      bottom: headerH + height - 8
-    });
-
-    placedLabels.forEach(({ item, rect }) => {
-      const st = item.station;
-      const isViaduct = st.structure === 'viaduct';
-      const isVision = st.status === 'vision';
-
-      ctx.save();
-      if (rect.leader) {
-        const cx = Math.max(rect.x, Math.min(item.x, rect.x + rect.w));
-        const cy = Math.max(rect.y, Math.min(item.y, rect.y + rect.h));
-        ctx.strokeStyle = isViaduct ? '#92400E' : '#475569';
-        ctx.lineWidth = 1.2;
-        ctx.beginPath();
-        ctx.moveTo(item.x, item.y);
-        ctx.lineTo(cx, cy);
-        ctx.stroke();
-      }
-
-      drawRoundedRect(ctx, rect.x, rect.y, rect.w, rect.h, 4);
-      ctx.fillStyle = isViaduct ? '#FFFBEB' : (isVision ? '#F7FDF9' : '#FFFFFF');
-      ctx.fill();
-      ctx.strokeStyle = isViaduct ? '#92400E' : (isVision ? '#04783B' : '#0E1E36');
-      ctx.lineWidth = 1.5;
-      if (isVision) ctx.setLineDash([4, 2.5]);
-      ctx.stroke();
-      ctx.setLineDash([]);
-
-      ctx.font = '700 11.5px "IBM Plex Sans", sans-serif';
-      ctx.fillStyle = isViaduct ? '#78350F' : '#0E1E36';
-      ctx.textAlign = 'center';
-      ctx.textBaseline = 'middle';
-      ctx.fillText(st.name, rect.x + rect.w / 2, rect.y + rect.h / 2 + 0.5);
-      ctx.restore();
-    });
-  }
-
-  ctx.restore();
-
-  // Official Metro İstanbul Navy Header Bar
-  ctx.fillStyle = '#0E1E36';
-  ctx.fillRect(0, 0, width, headerH);
-  ctx.fillStyle = c.M2;
-  ctx.fillRect(0, headerH - 4, width, 4);
-
-  // Official Metro İstanbul M emblem on crisp white badge
-  drawRoundedRect(ctx, 15, 15, 34, 34, 6);
-  ctx.fillStyle = '#FFFFFF';
-  ctx.fill();
-  ctx.save();
-  ctx.translate(21.4, 18.2);
-  ctx.scale(21.2 / 47.74, 27.6 / 59.67);
-  const drawPoly = (pts, fill) => {
-    ctx.fillStyle = fill;
-    ctx.beginPath();
-    for (let i = 0; i < pts.length; i += 2) {
-      if (i === 0) ctx.moveTo(pts[i], pts[i + 1]);
-      else ctx.lineTo(pts[i], pts[i + 1]);
-    }
-    ctx.closePath();
-    ctx.fill();
-  };
-  drawPoly([23.87, 13.49, 0, 0, 0, 26.91, 10.13, 32.6, 10.13, 15.75, 23.86, 23.37, 37.61, 15.75, 37.61, 32.6, 47.74, 26.91, 47.74, 0], '#001E61');
-  drawPoly([23.87, 13.49, 23.87, 23.36, 37.61, 15.75, 37.61, 32.6, 47.74, 26.91, 47.74, 0], '#021D49');
-  drawPoly([47.74, 34.43, 23.87, 47.72, 0, 34.43, 0, 46.05, 23.87, 59.67, 47.74, 46.05], '#B2292E');
-  drawPoly([23.87, 47.72, 0, 34.43, 0, 46.05, 23.87, 59.67], '#D7282F');
-  ctx.restore();
-
-  drawRoundedRect(ctx, 58, 19, 40, 26, 4);
-  ctx.fillStyle = c.M2Badge;
-  ctx.fill();
-  ctx.fillStyle = '#FFFFFF';
-  ctx.font = '700 14px "IBM Plex Sans", sans-serif';
-  ctx.textAlign = 'center';
-  ctx.textBaseline = 'middle';
-  ctx.fillText('M2', 78, 33);
-
-  ctx.textAlign = 'left';
-  ctx.fillStyle = '#FFFFFF';
-  ctx.font = '700 17px "IBM Plex Sans", sans-serif';
-  ctx.fillText(`${t.lineTitle} (${t.projectBadge} · ${t.visionHeaderTag})`, 110, 27);
-
-  ctx.fillStyle = '#CBD5E1';
-  ctx.font = '500 12px "IBM Plex Sans", sans-serif';
-  const totalKm = fmtKmLang(geometry.meta.totalWithVisionM, state.lang);
-  const ibbKm = fmtKmLang(geometry.meta.totalBranchM, state.lang);
-  const visionKm = fmtKmLang(geometry.meta.visionExtensionM, state.lang);
-  ctx.fillText(t.routeSummary(stations.length, totalKm, ibbKm, visionKm), 110, 47);
-
-  // Bottom Legend Footer
-  const fy = headerH + height;
-  ctx.fillStyle = '#FFFFFF';
-  ctx.fillRect(0, fy, width, footerH);
-  ctx.strokeStyle = '#D5DCE4';
-  ctx.lineWidth = 1;
-  ctx.beginPath();
-  ctx.moveTo(0, fy + 0.5);
-  ctx.lineTo(width, fy + 0.5);
-  ctx.stroke();
-
-  let cursorX = 18;
-  const midY = fy + footerH / 2;
-  ctx.textBaseline = 'middle';
-  ctx.font = '600 11px "IBM Plex Sans", sans-serif';
-
-  // Swatch 1: İBB Solid
-  ctx.fillStyle = c.M2;
-  ctx.fillRect(cursorX, midY - 3, 22, 6);
-  ctx.fillStyle = '#0E1E36';
-  ctx.fillText(t.legendM2, cursorX + 28, midY);
-  cursorX += 28 + ctx.measureText(t.legendM2).width + 18;
-
-  // Swatch 2: Vision Dashed
-  ctx.save();
-  ctx.strokeStyle = c.M2;
-  ctx.lineWidth = 5;
-  ctx.setLineDash([6, 4]);
-  ctx.beginPath();
-  ctx.moveTo(cursorX, midY);
-  ctx.lineTo(cursorX + 24, midY);
-  ctx.stroke();
-  ctx.restore();
-  ctx.fillStyle = '#0E1E36';
-  ctx.fillText(t.legendVision, cursorX + 30, midY);
-  cursorX += 30 + ctx.measureText(t.legendVision).width + 18;
-
-  // Swatch 3: Viaduct
-  ctx.fillStyle = '#78350F';
-  ctx.fillRect(cursorX, midY - 5, 22, 10);
-  ctx.fillStyle = c.M2;
-  ctx.fillRect(cursorX, midY - 2.5, 22, 5);
-  ctx.fillStyle = '#0E1E36';
-  ctx.fillText(t.legendViaduct, cursorX + 28, midY);
-
-  ctx.textAlign = 'right';
-  ctx.fillStyle = '#475569';
-  ctx.font = '500 10.5px "IBM Plex Sans", sans-serif';
-  ctx.fillText('© OpenStreetMap contributors', width - 16, midY);
-
-  return new Promise((resolve) => {
-    canvas.toBlob((blob) => {
-      if (blob) {
-        downloadBlob(blob, 'm2-sanayi-circir-goztepe-metro-map.png');
-      }
-      resolve({ corsFallback: corsFallback || tilesDrawn === 0 });
-    }, 'image/png');
+function blobToDataUrl(blob) {
+  return new Promise((resolve, reject) => {
+    const reader = new FileReader();
+    reader.onloadend = () => resolve(reader.result);
+    reader.onerror = reject;
+    reader.readAsDataURL(blob);
   });
 }
 
-export function exportMapSVG({ geometry, stations, contextStations, state, t }) {
+function collectLoadedOsmTiles(map) {
+  const cache = new Map();
+  if (!map || !map.getContainer) return cache;
+  const imgs = map.getContainer().querySelectorAll('.leaflet-tile-loaded');
+  imgs.forEach((img) => {
+    if (!img.complete || img.naturalWidth === 0) return;
+    const m = (img.src || '').match(/tile\.openstreetmap\.org\/(\d+)\/(\d+)\/(\d+)\.png/);
+    if (!m) return;
+    try {
+      const c = document.createElement('canvas');
+      c.width = img.naturalWidth;
+      c.height = img.naturalHeight;
+      c.getContext('2d').drawImage(img, 0, 0);
+      cache.set(`${m[1]}/${m[2]}/${m[3]}`, c.toDataURL('image/png'));
+    } catch {
+      // Ignore tainted canvas; fetch fallback will try cleanly
+    }
+  });
+  return cache;
+}
+
+async function fetchOsmTilesEmbedded(tileJobs, domTileCache, concurrency = 4) {
+  const results = new Array(tileJobs.length).fill(null);
+  let cursor = 0;
+
+  async function worker() {
+    while (cursor < tileJobs.length) {
+      const idx = cursor++;
+      const job = tileJobs[idx];
+      const key = `${job.z}/${job.tx}/${job.ty}`;
+      const cached = domTileCache.get(key);
+      if (cached) {
+        results[idx] = { ...job, dataUrl: cached };
+        continue;
+      }
+      try {
+        const resp = await fetch(`https://tile.openstreetmap.org/${key}.png`, {
+          mode: 'cors',
+          cache: 'force-cache',
+          referrerPolicy: 'strict-origin-when-cross-origin'
+        });
+        if (!resp.ok) continue;
+        const blob = await resp.blob();
+        const dataUrl = await blobToDataUrl(blob);
+        results[idx] = { ...job, dataUrl };
+      } catch {
+        // Skip failed tile; fallback activates if zero tiles succeed
+      }
+    }
+  }
+
+  await Promise.all(Array.from({ length: Math.min(concurrency, tileJobs.length) }, worker));
+  return results.filter(Boolean);
+}
+
+export async function exportMapSVG({ map, geometry, stations, contextStations, state, t }) {
   const W = 1800;
   const H = 1040;
   const headerH = 84;
-  const footerH = 134;
+  const footerH = 136;
   const mapTop = headerH;
   const mapH = H - headerH - footerH;
-  const pad = 74;
+  const pad = 76;
 
+  // Fit entire Sanayi - Kirazlı corridor in exact Web Mercator space
   const allPts = [
     ...geometry.tracks.m2BranchExisting,
     ...geometry.tracks.m2ExtFull,
     ...geometry.tracks.m2VisionExt,
     ...(state.showContext ? geometry.tracks.f3 : [])
   ];
-  let minLat = Infinity, maxLat = -Infinity, minLon = Infinity, maxLon = -Infinity;
+
+  let minMx = Infinity, maxMx = -Infinity, minMy = Infinity, maxMy = -Infinity;
+  let latSum = 0;
   allPts.forEach(([lat, lon]) => {
-    if (lat < minLat) minLat = lat;
-    if (lat > maxLat) maxLat = lat;
-    if (lon < minLon) minLon = lon;
-    if (lon > maxLon) maxLon = lon;
+    const mx = lonToMercX(lon);
+    const my = latToMercY(lat);
+    if (mx < minMx) minMx = mx;
+    if (mx > maxMx) maxMx = mx;
+    if (my < minMy) minMy = my;
+    if (my > maxMy) maxMy = my;
+    latSum += lat;
   });
+  const midLat = latSum / Math.max(1, allPts.length);
 
-  minLat -= 0.008;
-  maxLat += 0.008;
-  minLon -= 0.011;
-  maxLon += 0.011;
-
-  const cosLat = Math.cos((41.08 * Math.PI) / 180);
-  const geoW = (maxLon - minLon) * cosLat;
-  const geoH = maxLat - minLat;
   const availW = W - pad * 2;
   const availH = mapH - pad * 2;
-  const scale = Math.min(availW / geoW, availH / geoH);
-  const drawW = geoW * scale;
-  const drawH = geoH * scale;
-  const offsetX = (W - drawW) / 2;
-  const offsetY = mapTop + (mapH - drawH) / 2;
+  const spanMx = Math.max(1e-6, maxMx - minMx);
+  const spanMy = Math.max(1e-6, maxMy - minMy);
+  const worldPx = Math.min(availW / spanMx, availH / spanMy);
+  const centerMx = (minMx + maxMx) / 2;
+  const centerMy = (minMy + maxMy) / 2;
 
   const proj = ([lat, lon]) => [
-    +(offsetX + (lon - minLon) * cosLat * scale).toFixed(1),
-    +(offsetY + (maxLat - lat) * scale).toFixed(1)
+    +(W / 2 + (lonToMercX(lon) - centerMx) * worldPx).toFixed(1),
+    +(mapTop + mapH / 2 + (latToMercY(lat) - centerMy) * worldPx).toFixed(1)
   ];
 
   const toPath = (coords) =>
     coords.map((pt, i) => `${i === 0 ? 'M' : 'L'}${proj(pt).join(',')}`).join(' ');
+
+  // Determine covering OSM tiles at fit-to-scale integer zoom (cap tile count for fast export)
+  let tileZoom = Math.max(12, Math.min(14, Math.ceil(Math.log2(worldPx / 256))));
+  const buildTileGrid = (z) => {
+    const n = 2 ** z;
+    const viewLeftMx = centerMx - (W / 2) / worldPx;
+    const viewRightMx = centerMx + (W / 2) / worldPx;
+    const viewTopMy = centerMy - (mapH / 2) / worldPx;
+    const viewBottomMy = centerMy + (mapH / 2) / worldPx;
+    const txMin = Math.max(0, Math.floor(viewLeftMx * n));
+    const txMax = Math.min(n - 1, Math.floor(viewRightMx * n));
+    const tyMin = Math.max(0, Math.floor(viewTopMy * n));
+    const tyMax = Math.min(n - 1, Math.floor(viewBottomMy * n));
+    const tilePx = worldPx / n;
+    const jobs = [];
+    for (let tx = txMin; tx <= txMax; tx++) {
+      for (let ty = tyMin; ty <= tyMax; ty++) {
+        const x = W / 2 + (tx / n - centerMx) * worldPx;
+        const y = mapTop + mapH / 2 + (ty / n - centerMy) * worldPx;
+        jobs.push({ z, tx, ty, x, y, size: tilePx });
+      }
+    }
+    return jobs;
+  };
+
+  let tileJobs = buildTileGrid(tileZoom);
+  if (tileJobs.length > 56 && tileZoom > 12) {
+    tileZoom -= 1;
+    tileJobs = buildTileGrid(tileZoom);
+  }
+
+  const domTileCache = collectLoadedOsmTiles(map);
+  const loadedTiles = await fetchOsmTilesEmbedded(tileJobs, domTileCache);
+  const tilesFallback = loadedTiles.length === 0;
 
   const c = geometry.colors;
   const parts = [];
@@ -581,31 +321,46 @@ export function exportMapSVG({ geometry, stations, contextStations, state, t }) 
 
   parts.push(`<rect x="0" y="0" width="${W}" height="${H}" fill="#F6F8FA"/>`);
 
-  // Coordinate graticule
-  parts.push(`<g clip-path="url(#mapClip)" stroke="#E2E8F0" stroke-width="1">`);
-  for (let lon = 28.82; lon <= 29.04; lon += 0.02) {
-    const [x] = proj([minLat, lon]);
-    parts.push(`<line x1="${x}" y1="${mapTop}" x2="${x}" y2="${mapTop + mapH}"/>`);
+  // Softened (80% opacity) embedded OSM basemap tiles, or clean graticule fallback
+  if (!tilesFallback) {
+    parts.push(`<g clip-path="url(#mapClip)" opacity="0.8">`);
+    loadedTiles.forEach((tile) => {
+      // +0.6px bleed prevents subpixel seams between adjacent tiles in SVG viewers
+      const sz = (tile.size + 0.6).toFixed(2);
+      parts.push(`<image x="${tile.x.toFixed(2)}" y="${tile.y.toFixed(2)}" width="${sz}" height="${sz}" href="${tile.dataUrl}" preserveAspectRatio="none"/>`);
+    });
+    parts.push(`</g>`);
+  } else {
+    parts.push(`<g clip-path="url(#mapClip)" stroke="#E2E8F0" stroke-width="1">`);
+    for (let lon = 28.80; lon <= 29.04; lon += 0.02) {
+      const [x] = proj([midLat, lon]);
+      parts.push(`<line x1="${x}" y1="${mapTop}" x2="${x}" y2="${mapTop + mapH}"/>`);
+    }
+    for (let lat = 41.01; lat <= 41.13; lat += 0.01) {
+      const [, y] = proj([lat, 28.92]);
+      parts.push(`<line x1="0" y1="${y}" x2="${W}" y2="${y}"/>`);
+    }
+    parts.push(`</g>`);
   }
-  for (let lat = 41.04; lat <= 41.12; lat += 0.01) {
-    const [, y] = proj([lat, minLon]);
-    parts.push(`<line x1="0" y1="${y}" x2="${W}" y2="${y}"/>`);
-  }
-  parts.push(`</g>`);
 
   parts.push(`<g clip-path="url(#mapClip)" fill="none" stroke-linecap="round" stroke-linejoin="round">`);
 
   if (state.showContext) {
-    parts.push(`<path d="${toPath(geometry.tracks.m2Trunk)}" stroke="#FFFFFF" stroke-width="8.5" opacity="0.9"/>`);
-    parts.push(`<path d="${toPath(geometry.tracks.m2Trunk)}" stroke="${c.M2}" stroke-width="4.2" opacity="0.65"/>`);
-    parts.push(`<path d="${toPath(geometry.tracks.m7)}" stroke="#FFFFFF" stroke-width="8.5" opacity="0.9"/>`);
-    parts.push(`<path d="${toPath(geometry.tracks.m7)}" stroke="${c.M7}" stroke-width="4.8" opacity="0.85"/>`);
-    parts.push(`<path d="${toPath(geometry.tracks.t4)}" stroke="#FFFFFF" stroke-width="7.8" opacity="0.9"/>`);
-    parts.push(`<path d="${toPath(geometry.tracks.t4)}" stroke="${c.T4}" stroke-width="4.2" opacity="0.85"/>`);
-    parts.push(`<path d="${toPath(geometry.tracks.t5)}" stroke="#FFFFFF" stroke-width="7.5" opacity="0.9"/>`);
-    parts.push(`<path d="${toPath(geometry.tracks.t5)}" stroke="${c.T5}" stroke-width="4" opacity="0.82"/>`);
-    parts.push(`<path d="${toPath(geometry.tracks.f3)}" stroke="#FFFFFF" stroke-width="7" opacity="0.9"/>`);
-    parts.push(`<path d="${toPath(geometry.tracks.f3)}" stroke="${c.F3}" stroke-width="3.6" opacity="0.85"/>`);
+    const contextTracks = [
+      [geometry.tracks.m1b, c.M1B, 4.2, 0.8],
+      [geometry.tracks.m2Trunk, c.M2, 4.2, 0.7],
+      [geometry.tracks.m3, c.M3, 4.2, 0.85],
+      [geometry.tracks.m7, c.M7, 4.8, 0.88],
+      [geometry.tracks.t4, c.T4, 4.2, 0.85],
+      [geometry.tracks.t5, c.T5, 4.0, 0.82],
+      [geometry.tracks.f3, c.F3, 3.6, 0.85]
+    ];
+    contextTracks.forEach(([coords, color, w, op]) => {
+      if (!coords || coords.length < 2) return;
+      const d = toPath(coords);
+      parts.push(`<path d="${d}" stroke="#FFFFFF" stroke-width="${(w + 3.8).toFixed(1)}" opacity="0.92"/>`);
+      parts.push(`<path d="${d}" stroke="${color}" stroke-width="${w}" opacity="${op}"/>`);
+    });
   }
 
   // Primary İBB M2 solid
@@ -699,18 +454,24 @@ export function exportMapSVG({ geometry, stations, contextStations, state, t }) 
 
   parts.push(`</g>`);
 
-  // Scale Bar (2 km)
-  const degPerKmLon = 1 / (111.32 * cosLat);
-  const kmPx = +(2 * degPerKmLon * cosLat * scale).toFixed(1);
+  // Scale Bar (2 km in exact Web Mercator ground meters at midLat)
+  const metersPerWorld = 40075016.686 * Math.cos((midLat * Math.PI) / 180);
+  const kmPx = +((2000 / metersPerWorld) * worldPx).toFixed(1);
   parts.push(`<g transform="translate(36, ${mapTop + mapH - 36})">`);
-  parts.push(`<rect x="-8" y="-16" width="${kmPx + 46}" height="32" rx="4" fill="#FFFFFF" stroke="#D5DCE4" stroke-width="1"/>`);
+  parts.push(`<rect x="-8" y="-16" width="${kmPx + 46}" height="32" rx="4" fill="#FFFFFF" fill-opacity="0.94" stroke="#D5DCE4" stroke-width="1"/>`);
   parts.push(`<line x1="0" y1="4" x2="${kmPx}" y2="4" stroke="#0E1E36" stroke-width="3"/>`);
   parts.push(`<line x1="0" y1="-2" x2="0" y2="8" stroke="#0E1E36" stroke-width="2"/>`);
   parts.push(`<line x1="${kmPx}" y1="-2" x2="${kmPx}" y2="8" stroke="#0E1E36" stroke-width="2"/>`);
   parts.push(`<text x="${kmPx + 8}" y="7" font-size="11.5" font-weight="600" fill="#0E1E36" class="mono">2 km</text>`);
   parts.push(`</g>`);
 
-  // Header Bar
+  // OSM attribution pill
+  parts.push(`<g transform="translate(${W - 216}, ${mapTop + mapH - 28})">`);
+  parts.push(`<rect x="0" y="0" width="204" height="22" rx="4" fill="#FFFFFF" fill-opacity="0.92" stroke="#D5DCE4" stroke-width="1"/>`);
+  parts.push(`<text x="102" y="14.5" text-anchor="middle" font-size="10.5" font-weight="600" fill="#334155">© OpenStreetMap contributors</text>`);
+  parts.push(`</g>`);
+
+  // Header Bar with Official Metro İstanbul M emblem
   parts.push(`<rect x="0" y="0" width="${W}" height="${headerH}" fill="#0E1E36"/>`);
   parts.push(`<rect x="0" y="${headerH - 4}" width="${W}" height="4" fill="${c.M2}"/>`);
   parts.push(`<rect x="24" y="20" width="40" height="40" rx="7" fill="#FFFFFF"/>`);
@@ -729,26 +490,39 @@ export function exportMapSVG({ geometry, stations, contextStations, state, t }) 
   const visionKm = fmtKmLang(geometry.meta.visionExtensionM, state.lang);
   parts.push(`<text x="142" y="62" font-size="14" font-weight="500" fill="#CBD5E1">${escapeXml(t.routeSummary(stations.length, totalKm, ibbKm, visionKm))}</text>`);
 
-  // Bottom 13-station Linear Strip Diagram inside SVG export (solid İBB + dashed Vision)
+  // Bottom 14-station Linear Strip Diagram inside SVG export (solid İBB + dashed Vision)
   const fy = mapTop + mapH;
   parts.push(`<rect x="0" y="${fy}" width="${W}" height="${footerH}" fill="#FFFFFF"/>`);
   parts.push(`<line x1="0" y1="${fy}" x2="${W}" y2="${fy}" stroke="#0E1E36" stroke-width="2.5"/>`);
 
-  const stripLeft = 80;
-  const stripRight = W - 80;
+  const stripLeft = 72;
+  const stripRight = W - 72;
   const stripY = fy + 56;
   const stepX = (stripRight - stripLeft) / (stations.length - 1);
   const xCircir = stripLeft + stepX * 6;
 
   // Solid spine (Sanayi -> Çırçır)
   parts.push(`<line x1="${stripLeft}" y1="${stripY}" x2="${xCircir}" y2="${stripY}" stroke="${c.M2}" stroke-width="7.5" stroke-linecap="round"/>`);
-  // Dashed spine (Çırçır -> Göztepe)
+  // Dashed spine (Çırçır -> Kirazlı)
   parts.push(`<line x1="${xCircir}" y1="${stripY}" x2="${stripRight}" y2="${stripY}" stroke="${c.M2}" stroke-width="7.5" stroke-dasharray="10 7"/>`);
   // Viaduct segment around Atlas Üniversitesi-Vadi (index 2)
   const vx1 = stripLeft + stepX * 1.6;
   const vx2 = stripLeft + stepX * 2.4;
   parts.push(`<line x1="${vx1}" y1="${stripY}" x2="${vx2}" y2="${stripY}" stroke="#78350F" stroke-width="13"/>`);
   parts.push(`<line x1="${vx1}" y1="${stripY}" x2="${vx2}" y2="${stripY}" stroke="${c.M2}" stroke-width="6.5"/>`);
+
+  const badgeStyle = (line) => {
+    switch (line) {
+      case 'M1B': return [c.M1BBadge, '#FFFFFF'];
+      case 'M2': return [c.M2Badge, '#FFFFFF'];
+      case 'M3': return [c.M3, '#0E1E36'];
+      case 'M7': return [c.M7, '#0E1E36'];
+      case 'T4': return [c.T4, '#0E1E36'];
+      case 'T5': return [c.T5Badge, '#FFFFFF'];
+      case 'F3': return [c.F3Badge, '#FFFFFF'];
+      default: return ['#475569', '#FFFFFF'];
+    }
+  };
 
   stations.forEach((st, i) => {
     const sx = stripLeft + stepX * i;
@@ -763,18 +537,25 @@ export function exportMapSVG({ geometry, stations, contextStations, state, t }) 
       parts.push(`<text x="${sx}" y="${stripY - 22}" text-anchor="middle" font-size="10" font-weight="700" fill="#04783B">${escapeXml(t.visionChip)}</text>`);
     }
     parts.push(`<circle cx="${sx}" cy="${stripY}" r="${isInterchange ? 9.5 : 7.5}" fill="#FFFFFF" stroke="${isInterchange ? '#0E1E36' : c.M2}" stroke-width="3.6" ${isVision && !isInterchange ? 'stroke-dasharray="4 2"' : ''}/>`);
-    parts.push(`<text x="${sx}" y="${stripY + 26}" text-anchor="middle" font-size="11.5" font-weight="700" fill="#0E1E36">${escapeXml(st.shortName || st.name)}</text>`);
+    parts.push(`<text x="${sx}" y="${stripY + 26}" text-anchor="middle" font-size="11" font-weight="700" fill="#0E1E36">${escapeXml(st.shortName || st.name)}</text>`);
+
     if (st.transfers.length > 0) {
-      const tr = st.transfers[0];
-      const bg = tr.line === 'M2' ? c.M2Badge : tr.line === 'M7' ? c.M7 : tr.line === 'T4' ? c.T4 : tr.line === 'T5' ? c.T5Badge : c.F3Badge;
-      const fg = (tr.line === 'M7' || tr.line === 'T4') ? '#0E1E36' : '#FFFFFF';
-      parts.push(`<rect x="${sx - 17}" y="${stripY + 35}" width="34" height="17" rx="3" fill="${bg}"/>`);
-      parts.push(`<text x="${sx}" y="${stripY + 47}" text-anchor="middle" font-size="10.5" font-weight="700" fill="${fg}">${escapeXml(tr.line)}</text>`);
+      const pillW = 34;
+      const gap = 4;
+      const totalW = st.transfers.length * pillW + (st.transfers.length - 1) * gap;
+      const startX = sx - totalW / 2;
+      st.transfers.forEach((tr, ti) => {
+        const [bg, fg] = badgeStyle(tr.line);
+        const px = startX + ti * (pillW + gap);
+        parts.push(`<rect x="${px.toFixed(1)}" y="${stripY + 35}" width="${pillW}" height="17" rx="3" fill="${bg}"/>`);
+        parts.push(`<text x="${(px + pillW / 2).toFixed(1)}" y="${stripY + 47}" text-anchor="middle" font-size="10" font-weight="700" fill="${fg}">${escapeXml(tr.line)}</text>`);
+      });
     }
   });
 
   parts.push(`</svg>`);
 
   const blob = new Blob([parts.join('\n')], { type: 'image/svg+xml;charset=utf-8' });
-  downloadBlob(blob, 'm2-sanayi-circir-goztepe-metro-map.svg');
+  downloadBlob(blob, 'm2-sanayi-circir-kirazli-metro-map.svg');
+  return { tilesFallback, tileCount: loadedTiles.length };
 }
