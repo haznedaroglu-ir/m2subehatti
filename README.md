@@ -31,7 +31,7 @@ Mevcut ağ bağlamı için M1B, M2 ana hattı, M3, M7 (Mecidiyeköy - Mahmutbey)
 | 12 | Esenler Belediye | Vizyon | Yeraltı | 70 m | +40 m | -30 m | - |
 | 13 | Bağcılar Çiftlik | Vizyon | Yeraltı | 41 m | +16 m | -25 m | - |
 | 14 | Kirazlı | Vizyon | Yeraltı | 40 m | +13 m | -27 m | M1B, M3 |
-| *   | _Sular İdaresi-Osmanpaşa istasyonu, İBB projesindeki Çobançeşme istasyonunun nüfus yoğunluğuna göre revize edilmiş halidir. |
+_Sular İdaresi-Osmanpaşa istasyonu, İBB projesindeki Çobançeşme istasyonunun nüfus yoğunluğuna göre revize edilmiş halidir._
 
 ## Kot ve vadi geçiş çözümleri
 
