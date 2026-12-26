@@ -21,7 +21,7 @@ Mevcut ağ bağlamı için M1B, M2 ana hattı, M3, M7 (Mecidiyeköy - Mahmutbey)
 | 02 | Seyrantepe | Mevcut | Yeraltı | 87 m | +60 m | -27 m | F3 |
 | 03 | Atlas Üniversitesi-Vadi | İBB Proje | Viyadük | 19 m | +36 m | +17 m | - |
 | 04 | Hamidiye | İBB Proje | Yeraltı | 109 m | +58 m | -51 m | - |
-| 05 | Sular İdaresi-Osmanpaşa | İBB Proje | Yeraltı | 86 m | +32 m | -54 m | - |
+| 05 | Sular İdaresi-Osmanpaşa* | İBB Proje | Yeraltı | 86 m | +32 m | -54 m | - |
 | 06 | Alibeyköy Cep Otogarı | İBB Proje | Yeraltı | 15 m | -14 m | -29 m | T5 |
 | 07 | Çırçır | İBB Proje | Yeraltı | 84 m | +22 m | -62 m | M7 |
 | 08 | Vialand | Vizyon | Yeraltı | 85 m | +14 m | -71 m | - |
@@ -31,6 +31,7 @@ Mevcut ağ bağlamı için M1B, M2 ana hattı, M3, M7 (Mecidiyeköy - Mahmutbey)
 | 12 | Esenler Belediye | Vizyon | Yeraltı | 70 m | +40 m | -30 m | - |
 | 13 | Bağcılar Çiftlik | Vizyon | Yeraltı | 41 m | +16 m | -25 m | - |
 | 14 | Kirazlı | Vizyon | Yeraltı | 40 m | +13 m | -27 m | M1B, M3 |
+| *   | _Sular İdaresi-Osmanpaşa istasyonu, İBB projesindeki Çobançeşme istasyonunun nüfus yoğunluğuna göre revize edilmiş halidir. |
 
 ## Kot ve vadi geçiş çözümleri
 
