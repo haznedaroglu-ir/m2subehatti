@@ -102,15 +102,15 @@ export function layoutExportLabels(items, bounds) {
   }));
 
   const dirOrderMap = {
-    top: ['top', 'top-left', 'top-right', 'bottom', 'left', 'right', 'top-far', 'bottom-far'],
-    bottom: ['bottom', 'bottom-left', 'bottom-right', 'top', 'left', 'right', 'bottom-far', 'top-far'],
-    left: ['left', 'top-left', 'bottom-left', 'top', 'bottom', 'right', 'left-far', 'top-far'],
-    right: ['right', 'top-right', 'bottom-right', 'top', 'bottom', 'left', 'right-far', 'bottom-far']
+    top: ['top', 'top-left', 'top-right', 'bottom', 'left', 'right', 'top-far', 'top-left-far', 'top-right-far', 'bottom-far', 'left-far', 'right-far'],
+    bottom: ['bottom', 'bottom-left', 'bottom-right', 'top', 'left', 'right', 'bottom-far', 'bottom-left-far', 'bottom-right-far', 'top-far', 'left-far', 'right-far'],
+    left: ['left', 'top-left', 'bottom-left', 'top', 'bottom', 'right', 'left-far', 'top-left-far', 'bottom-left-far', 'top-far', 'bottom-far', 'right-far'],
+    right: ['right', 'top-right', 'bottom-right', 'top', 'bottom', 'left', 'right-far', 'top-right-far', 'bottom-right-far', 'top-far', 'bottom-far', 'left-far']
   };
 
   const candidateRect = (it, slot) => {
     const gap = it.r + 7;
-    const farGap = it.r + 28;
+    const farGap = it.r + 30;
     const { x, y, w, h } = it;
     switch (slot) {
       case 'top': return { x: x - w / 2, y: y - gap - h, w, h, leader: false };
@@ -125,6 +125,10 @@ export function layoutExportLabels(items, bounds) {
       case 'bottom-far': return { x: x - w / 2, y: y + farGap, w, h, leader: true };
       case 'left-far': return { x: x - farGap - w, y: y - h / 2, w, h, leader: true };
       case 'right-far': return { x: x + farGap, y: y - h / 2, w, h, leader: true };
+      case 'top-left-far': return { x: x - w - 10, y: y - farGap - h, w, h, leader: true };
+      case 'top-right-far': return { x: x + 10, y: y - farGap - h, w, h, leader: true };
+      case 'bottom-left-far': return { x: x - w - 10, y: y + farGap, w, h, leader: true };
+      case 'bottom-right-far': return { x: x + 10, y: y + farGap, w, h, leader: true };
       default: return { x: x - w / 2, y: y - gap - h, w, h, leader: false };
     }
   };
@@ -415,21 +419,36 @@ export async function exportMapPNG({ map, geometry, stations, contextStations, s
   ctx.fillStyle = c.M2;
   ctx.fillRect(0, headerH - 4, width, 4);
 
-  ctx.fillStyle = '#C8102E';
-  ctx.beginPath();
-  ctx.arc(32, 32, 16, 0, Math.PI * 2);
-  ctx.fill();
+  // Official Metro İstanbul M emblem on crisp white badge
+  drawRoundedRect(ctx, 15, 15, 34, 34, 6);
   ctx.fillStyle = '#FFFFFF';
-  ctx.font = '700 18px "IBM Plex Sans", sans-serif';
-  ctx.textAlign = 'center';
-  ctx.textBaseline = 'middle';
-  ctx.fillText('M', 32, 33);
+  ctx.fill();
+  ctx.save();
+  ctx.translate(21.4, 18.2);
+  ctx.scale(21.2 / 47.74, 27.6 / 59.67);
+  const drawPoly = (pts, fill) => {
+    ctx.fillStyle = fill;
+    ctx.beginPath();
+    for (let i = 0; i < pts.length; i += 2) {
+      if (i === 0) ctx.moveTo(pts[i], pts[i + 1]);
+      else ctx.lineTo(pts[i], pts[i + 1]);
+    }
+    ctx.closePath();
+    ctx.fill();
+  };
+  drawPoly([23.87, 13.49, 0, 0, 0, 26.91, 10.13, 32.6, 10.13, 15.75, 23.86, 23.37, 37.61, 15.75, 37.61, 32.6, 47.74, 26.91, 47.74, 0], '#001E61');
+  drawPoly([23.87, 13.49, 23.87, 23.36, 37.61, 15.75, 37.61, 32.6, 47.74, 26.91, 47.74, 0], '#021D49');
+  drawPoly([47.74, 34.43, 23.87, 47.72, 0, 34.43, 0, 46.05, 23.87, 59.67, 47.74, 46.05], '#B2292E');
+  drawPoly([23.87, 47.72, 0, 34.43, 0, 46.05, 23.87, 59.67], '#D7282F');
+  ctx.restore();
 
   drawRoundedRect(ctx, 58, 19, 40, 26, 4);
   ctx.fillStyle = c.M2Badge;
   ctx.fill();
   ctx.fillStyle = '#FFFFFF';
   ctx.font = '700 14px "IBM Plex Sans", sans-serif';
+  ctx.textAlign = 'center';
+  ctx.textBaseline = 'middle';
   ctx.fillText('M2', 78, 33);
 
   ctx.textAlign = 'left';
@@ -694,8 +713,13 @@ export function exportMapSVG({ geometry, stations, contextStations, state, t }) 
   // Header Bar
   parts.push(`<rect x="0" y="0" width="${W}" height="${headerH}" fill="#0E1E36"/>`);
   parts.push(`<rect x="0" y="${headerH - 4}" width="${W}" height="4" fill="${c.M2}"/>`);
-  parts.push(`<circle cx="44" cy="40" r="20" fill="#C8102E"/>`);
-  parts.push(`<text x="44" y="47" text-anchor="middle" font-size="22" font-weight="700" fill="#FFFFFF">M</text>`);
+  parts.push(`<rect x="24" y="20" width="40" height="40" rx="7" fill="#FFFFFF"/>`);
+  parts.push(`<g transform="translate(31.5, 23.7) scale(0.525)">`);
+  parts.push(`  <polygon fill="#001E61" points="23.87 13.49 0 0 0 26.91 10.13 32.6 10.13 15.75 23.86 23.37 37.61 15.75 37.61 32.6 47.74 26.91 47.74 0 23.87 13.49"/>`);
+  parts.push(`  <polygon fill="#021D49" points="23.87 13.49 23.87 23.36 37.61 15.75 37.61 32.6 47.74 26.91 47.74 0 23.87 13.49"/>`);
+  parts.push(`  <polygon fill="#B2292E" points="47.74 34.43 23.87 47.72 0 34.43 0 46.05 23.87 59.67 47.74 46.05 47.74 34.43"/>`);
+  parts.push(`  <polygon fill="#D7282F" points="23.87 47.72 0 34.43 0 46.05 23.87 59.67 23.87 47.72"/>`);
+  parts.push(`</g>`);
   parts.push(`<rect x="78" y="24" width="48" height="32" rx="5" fill="${c.M2Badge}"/>`);
   parts.push(`<text x="102" y="46" text-anchor="middle" font-size="17" font-weight="700" fill="#FFFFFF">M2</text>`);
   parts.push(`<text x="142" y="38" font-size="22" font-weight="700" fill="#FFFFFF">${escapeXml(t.lineTitle)} (${escapeXml(t.projectBadge)} · ${escapeXml(t.visionHeaderTag)})</text>`);

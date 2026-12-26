@@ -1,5 +1,5 @@
 import { UI_TEXT, BRANCH_STATIONS, CONTEXT_STATIONS } from './data/stations.js';
-import { exportMapPNG, exportMapSVG } from './export.js';
+import { exportMapPNG, exportMapSVG, layoutExportLabels } from './export.js';
 
 const BASEMAPS = {
   osm: {
@@ -323,7 +323,7 @@ function renderMapLayers() {
     .on('click', () => openProfile('vision', true))
     .addTo(layers.viaductBadge);
 
-  // 5. All 13 Branch & Vision Stations + Permanent Labels
+  // 5. All 13 Branch & Vision Stations
   BRANCH_STATIONS.forEach((st) => {
     const isSelected = state.selectedStationId === st.id;
     const marker = L.marker([st.lat, st.lon], {
@@ -334,36 +334,107 @@ function renderMapLayers() {
     marker.on('click', () => selectStation(st.id, true));
     marker.addTo(layers.stations);
     stationMarkerMap.set(st.id, marker);
-
-    const isViaduct = st.structure === 'viaduct';
-    const isVision = st.status === 'vision';
-    const offsetMap = {
-      top: [0, -14],
-      bottom: [0, 14],
-      left: [-14, 0],
-      right: [14, 0]
-    };
-
-    const labelAnchor = L.circleMarker([st.lat, st.lon], {
-      radius: 1,
-      opacity: 0,
-      fillOpacity: 0,
-      interactive: false
-    }).addTo(layers.labels);
-
-    const tooltipClass = isViaduct
-      ? 'metro-station-tooltip metro-station-tooltip--viaduct'
-      : (isVision ? 'metro-station-tooltip metro-station-tooltip--vision' : 'metro-station-tooltip');
-
-    labelAnchor.bindTooltip(st.name, {
-      permanent: true,
-      direction: st.labelDir || 'top',
-      offset: offsetMap[st.labelDir || 'top'],
-      className: tooltipClass
-    });
   });
 
+  renderMapStationLabels();
   syncLayerVisibility();
+}
+
+let labelMeasureCtx = null;
+
+function measureLabelWidth(text, isCompact) {
+  if (!labelMeasureCtx) {
+    const c = document.createElement('canvas');
+    labelMeasureCtx = c.getContext('2d');
+  }
+  labelMeasureCtx.font = isCompact
+    ? '700 10.5px "IBM Plex Sans", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif'
+    : '700 12px "IBM Plex Sans", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif';
+  return Math.ceil(labelMeasureCtx.measureText(text).width) + (isCompact ? 14 : 18);
+}
+
+function escapeHtml(str) {
+  return String(str)
+    .replace(/&/g, '&amp;')
+    .replace(/</g, '&lt;')
+    .replace(/>/g, '&gt;')
+    .replace(/"/g, '&quot;');
+}
+
+function renderMapStationLabels() {
+  if (!map || !layers.labels) return;
+  layers.labels.clearLayers();
+  if (!state.showLabels) return;
+
+  const zoom = map.getZoom();
+  const isCompact = window.innerWidth <= 600;
+  const labelH = isCompact ? 19 : 23;
+
+  let minX = Infinity, maxX = -Infinity, minY = Infinity, maxY = -Infinity;
+  const items = BRANCH_STATIONS.map((st) => {
+    const pt = map.project([st.lat, st.lon], zoom);
+    const isInterchange = st.transfers.length > 0;
+    const isSelected = state.selectedStationId === st.id;
+    const r = (isSelected ? 13 : (isInterchange ? 11 : 9)) + 3;
+    if (pt.x < minX) minX = pt.x;
+    if (pt.x > maxX) maxX = pt.x;
+    if (pt.y < minY) minY = pt.y;
+    if (pt.y > maxY) maxY = pt.y;
+
+    return {
+      id: st.id,
+      station: st,
+      x: pt.x,
+      y: pt.y,
+      r,
+      w: measureLabelWidth(st.name, isCompact),
+      h: labelH,
+      preferredDir: st.labelDir || 'top'
+    };
+  });
+
+  const placed = layoutExportLabels(items, {
+    left: minX - 600,
+    right: maxX + 600,
+    top: minY - 600,
+    bottom: maxY + 600
+  });
+
+  placed.forEach(({ item, rect }) => {
+    const st = item.station;
+    const isViaduct = st.structure === 'viaduct';
+    const isVision = st.status === 'vision';
+    const dx = +(rect.x - item.x).toFixed(1);
+    const dy = +(rect.y - item.y).toFixed(1);
+
+    const pillClass = isViaduct
+      ? 'map-label-pill metro-station-tooltip metro-station-tooltip--viaduct'
+      : (isVision
+          ? 'map-label-pill metro-station-tooltip metro-station-tooltip--vision'
+          : 'map-label-pill metro-station-tooltip');
+
+    let leaderSvg = '';
+    if (rect.leader) {
+      const cx = Math.max(rect.x, Math.min(item.x, rect.x + rect.w));
+      const cy = Math.max(rect.y, Math.min(item.y, rect.y + rect.h));
+      const lx = +(cx - item.x).toFixed(1);
+      const ly = +(cy - item.y).toFixed(1);
+      const stroke = isViaduct ? '#92400E' : '#475569';
+      leaderSvg = `<svg class="map-label-leader" width="1" height="1" aria-hidden="true"><line x1="0" y1="0" x2="${lx}" y2="${ly}" stroke="${stroke}" stroke-width="1.4" stroke-linecap="round"/></svg>`;
+    }
+
+    L.marker([st.lat, st.lon], {
+      interactive: false,
+      keyboard: false,
+      zIndexOffset: isViaduct ? 520 : 500,
+      icon: L.divIcon({
+        className: 'map-label-anchor',
+        iconSize: [0, 0],
+        iconAnchor: [0, 0],
+        html: `${leaderSvg}<span class="${pillClass}" style="left:${dx}px;top:${dy}px;height:${rect.h}px;">${escapeHtml(st.name)}</span>`
+      })
+    }).addTo(layers.labels);
+  });
 }
 
 function syncLayerVisibility() {
@@ -376,8 +447,12 @@ function syncLayerVisibility() {
   if (state.showViaduct && map.getZoom() >= 14) layers.viaductBadge.addTo(map);
   else map.removeLayer(layers.viaductBadge);
 
-  if (state.showLabels) layers.labels.addTo(map);
-  else map.removeLayer(layers.labels);
+  if (state.showLabels) {
+    layers.labels.addTo(map);
+    if (layers.labels.getLayers().length === 0) renderMapStationLabels();
+  } else {
+    map.removeLayer(layers.labels);
+  }
 }
 
 function getCumulativeDistances() {
@@ -1088,6 +1163,8 @@ function selectStation(stationId, flyTo = true) {
     }
   });
 
+  renderMapStationLabels();
+
   if (flyTo) {
     const st = BRANCH_STATIONS.find((s) => s.id === stationId);
     if (st) {
@@ -1317,12 +1394,26 @@ async function init() {
   layers.stations = L.layerGroup().addTo(map);
   layers.labels = L.layerGroup();
 
-  map.on('zoomend', syncLayerVisibility);
+  map.on('zoomend', () => {
+    renderMapStationLabels();
+    syncLayerVisibility();
+  });
+
+  let resizeLabelTimer = null;
+  window.addEventListener('resize', () => {
+    clearTimeout(resizeLabelTimer);
+    resizeLabelTimer = setTimeout(() => renderMapStationLabels(), 120);
+  });
 
   setBasemap('osm');
   applyTranslations();
   wireEvents();
   fitEntireRoute();
+  renderMapStationLabels();
+
+  if (document.fonts && document.fonts.ready) {
+    document.fonts.ready.then(() => renderMapStationLabels());
+  }
 
   if (window.innerWidth <= 600) {
     const ctrlBtn = document.getElementById('btn-toggle-controls');

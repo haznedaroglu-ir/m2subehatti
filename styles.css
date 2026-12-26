@@ -40,7 +40,7 @@
   --font-mono: "IBM Plex Mono", ui-monospace, SFMono-Regular, Menlo, monospace;
 
   --topbar-h: 58px;
-  --strip-h: 112px;
+  --strip-h: 124px;
 }
 
 *, *::before, *::after {
@@ -149,7 +149,18 @@ button:disabled,
 .metro-roundel {
   display: flex;
   align-items: center;
+  justify-content: center;
+  width: 34px;
+  height: 34px;
+  border-radius: 6px;
+  background: #FFFFFF;
   flex-shrink: 0;
+}
+
+.metro-roundel img {
+  display: block;
+  width: 22px;
+  height: 28px;
 }
 
 .line-pill {
@@ -1267,7 +1278,7 @@ button:disabled,
   display: flex;
   align-items: stretch;
   flex: 1;
-  min-width: 1120px;
+  min-width: 1140px;
   height: 100%;
 }
 
@@ -1277,15 +1288,15 @@ button:disabled,
   display: flex;
   flex-direction: column;
   align-items: center;
-  justify-content: center;
+  justify-content: flex-start;
 }
 
-/* Connecting M2 Spine Track behind nodes */
+/* Connecting M2 Spine Track behind nodes (centered at y = 50px) */
 .strip-node::before,
 .strip-node::after {
   content: "";
   position: absolute;
-  top: 44px;
+  top: 47px;
   height: 6px;
   background: var(--m2-line);
   z-index: 1;
@@ -1313,7 +1324,7 @@ button:disabled,
 .strip-node--viaduct::before,
 .strip-node--viaduct::after {
   height: 10px;
-  top: 42px;
+  top: 45px;
   background: linear-gradient(
     to bottom,
     #78350F 0%,
@@ -1343,6 +1354,7 @@ button:disabled,
   padding: 1px 5px;
   border-radius: 3px;
   white-space: nowrap;
+  line-height: 1.15;
 }
 
 .strip-dot--vision {
@@ -1351,14 +1363,18 @@ button:disabled,
 
 .strip-dist-label {
   position: absolute;
-  top: 23px;
-  right: -24px;
+  top: 29px;
+  left: 100%;
+  transform: translateX(-50%);
   font-family: var(--font-mono);
-  font-size: 0.68rem;
+  font-size: 0.65rem;
   font-weight: 500;
+  line-height: 1;
   color: var(--ink-secondary);
   background: var(--surface);
-  padding: 0 3px;
+  padding: 1px 4px;
+  border-radius: 3px;
+  white-space: nowrap;
   z-index: 2;
   pointer-events: none;
 }
@@ -1369,10 +1385,13 @@ button:disabled,
   display: flex;
   flex-direction: column;
   align-items: center;
-  gap: 5px;
+  justify-content: flex-start;
+  width: 100%;
+  height: 100%;
+  gap: 0;
   background: transparent;
   border: 0;
-  padding: 4px 6px;
+  padding: 7px 3px 4px;
   min-width: 44px;
   min-height: 44px;
   font-family: inherit;
@@ -1381,14 +1400,14 @@ button:disabled,
 }
 
 .strip-station-btn:hover .strip-dot {
-  transform: scale(1.22);
+  transform: scale(1.18);
 }
 
 .strip-station-btn[aria-current="location"] .strip-dot {
   background: var(--navy);
   border-color: var(--m2-line);
-  box-shadow: 0 0 0 4px rgba(4, 120, 59, 0.28);
-  transform: scale(1.25);
+  box-shadow: 0 0 0 3.5px rgba(4, 120, 59, 0.28);
+  transform: scale(1.15);
 }
 
 .strip-station-btn[aria-current="location"] .strip-name {
@@ -1398,11 +1417,13 @@ button:disabled,
 
 .strip-meta-top {
   height: 18px;
+  margin-bottom: 15px;
   display: flex;
   align-items: center;
   justify-content: center;
-  font-size: 0.66rem;
+  font-size: 0.64rem;
   font-weight: 700;
+  flex-shrink: 0;
 }
 
 .strip-viaduct-chip {
@@ -1412,16 +1433,19 @@ button:disabled,
   padding: 1px 5px;
   border-radius: 3px;
   white-space: nowrap;
+  line-height: 1.15;
 }
 
 .strip-existing-chip {
   color: var(--ink-secondary);
   font-weight: 600;
+  line-height: 1.15;
 }
 
 .strip-dot {
   width: 16px;
   height: 16px;
+  margin: 2px 0;
   border-radius: 50%;
   background: #FFFFFF;
   border: 4px solid var(--m2-line);
@@ -1432,21 +1456,24 @@ button:disabled,
 .strip-dot--interchange {
   width: 20px;
   height: 20px;
+  margin: 0;
   border-width: 4px;
   border-color: var(--navy);
   box-shadow: inset 0 0 0 2px var(--m2-line);
 }
 
 .strip-name {
-  font-size: 0.7rem;
+  margin-top: 6px;
+  font-size: 0.69rem;
   font-weight: 600;
   line-height: 1.15;
   text-align: center;
-  max-width: 92px;
+  max-width: 96px;
   color: var(--ink);
 }
 
 .strip-transfers {
+  margin-top: 3px;
   display: flex;
   align-items: center;
   justify-content: center;
@@ -1455,6 +1482,30 @@ button:disabled,
 }
 
 /* Custom Leaflet Map Markers & Station Labels */
+.map-label-anchor {
+  pointer-events: none;
+  background: transparent;
+  border: 0;
+}
+
+.map-label-leader {
+  position: absolute;
+  left: 0;
+  top: 0;
+  overflow: visible;
+  pointer-events: none;
+}
+
+.map-label-pill {
+  position: absolute;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  box-sizing: border-box;
+  line-height: 1;
+  pointer-events: none;
+}
+
 .metro-station-tooltip {
   background: #FFFFFF;
   color: var(--ink);
@@ -1537,7 +1588,7 @@ button:disabled,
 @media (max-width: 960px) {
   :root {
     --topbar-h: auto;
-    --strip-h: 116px;
+    --strip-h: 128px;
   }
 
   .topbar {

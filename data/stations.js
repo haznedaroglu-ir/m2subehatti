@@ -380,7 +380,7 @@ export const BRANCH_STATIONS = [
     depthM: -71,
     structure: 'underground',
     status: 'vision',
-    labelDir: 'left',
+    labelDir: 'right',
     district: { tr: 'Eyüpsultan · Yeşilpınar / Vialand', en: 'Eyüpsultan · Yeşilpınar / Vialand' },
     transfers: [],
     note: {
