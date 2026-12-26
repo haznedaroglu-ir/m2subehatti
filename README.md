@@ -32,7 +32,7 @@ Mevcut ağ bağlamı için M1B, M2 ana hattı, M3, M7 (Mecidiyeköy - Mahmutbey)
 | 13 | Bağcılar Çiftlik | Vizyon | Yeraltı | 41 m | +16 m | -25 m | - |
 | 14 | Kirazlı | Vizyon | Yeraltı | 40 m | +13 m | -27 m | M1B, M3 |
 
-_*Atlas Üniversitesi-Vadi istasyonu, İBB projesinde bir istasyon değildi. Çünkü proje 2017 tarihli ve Atlas Üniversitesi 2018'de kuruldu. Günümüzün arzı doğrultusunda bu projede istasyon haline getirildi. (O kısmın viyadük oluşu zaten ÇED raporunda var.)
+_*Atlas Üniversitesi-Vadi istasyonu, İBB projesinde bir istasyon değildi. Çünkü proje 2017 tarihli ve Atlas Üniversitesi 2018'de kuruldu. Günümüzün arzı doğrultusunda bu projede istasyon haline getirildi. (O kısmın viyadük oluşu zaten ÇED raporunda var.)_
 
 _** Sular İdaresi-Osmanpaşa istasyonu, İBB projesindeki İSKİ Arıtma (bazı kaynaklarda Çobançeşme diye geçer) istasyonunun nüfus yoğunluğuna göre revize edilmiş halidir._
 
