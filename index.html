@@ -124,10 +124,11 @@
       </div>
     </section>
 
-    <!-- Floating Right Drawer: Station Detail & Zoomed Corridor Profiles -->
+    <!-- Floating Right Drawer: Station Detail, Structure Cutaway & Zoomed Profiles -->
     <aside id="inspector-drawer" class="map-panel inspector-drawer" aria-label="İstasyon ve mühendislik bilgisi">
       <div class="drawer-tabs" role="tablist" aria-label="Bilgi görünümü">
         <button type="button" role="tab" id="tab-station" class="drawer-tab is-active" aria-selected="true" aria-controls="panel-station" data-i18n="tabStation">İstasyon</button>
+        <button type="button" role="tab" id="tab-structure" class="drawer-tab" aria-selected="false" aria-controls="panel-structure" data-i18n="tabStructure">Yapı</button>
         <button type="button" role="tab" id="tab-viaduct" class="drawer-tab" aria-selected="false" aria-controls="panel-viaduct" data-i18n="tabViaduct">Boykesit</button>
         <button type="button" id="btn-close-drawer" class="drawer-close-btn" aria-label="Paneli kapat">
           <svg viewBox="0 0 16 16" width="14" height="14" aria-hidden="true"><path d="M4 4l8 8M12 4l-8 8" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg>
@@ -135,6 +136,7 @@
       </div>
 
       <div id="panel-station" role="tabpanel" aria-labelledby="tab-station" class="drawer-body"></div>
+      <div id="panel-structure" role="tabpanel" aria-labelledby="tab-structure" class="drawer-body" hidden></div>
       <div id="panel-viaduct" role="tabpanel" aria-labelledby="tab-viaduct" class="drawer-body" hidden></div>
     </aside>
 
@@ -142,6 +144,23 @@
       Hat Bilgisi
     </button>
   </main>
+
+  <!-- Centered Lightbox Modal for Expanded Station Cross-Section -->
+  <div id="structure-modal" class="structure-modal" role="dialog" aria-modal="true" aria-labelledby="structure-modal-title" hidden>
+    <div class="structure-modal-backdrop" data-close-structure-modal></div>
+    <div class="structure-modal-dialog">
+      <div class="structure-modal-header">
+        <div>
+          <h2 id="structure-modal-title" class="structure-modal-title"></h2>
+          <p id="structure-modal-sub" class="structure-modal-sub"></p>
+        </div>
+        <button type="button" id="btn-close-structure-modal" class="structure-modal-close" aria-label="İstasyon kesitini kapat">
+          <svg viewBox="0 0 16 16" width="15" height="15" aria-hidden="true"><path d="M4 4l8 8M12 4l-8 8" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg>
+        </button>
+      </div>
+      <div id="structure-modal-body" class="structure-modal-body"></div>
+    </div>
+  </div>
 
   <!-- Full-Width Toggleable Interactive 14-Station Elevation Graph Dock -->
   <section id="elevation-dock" class="elevation-dock" aria-label="Tam hat yükseklik grafiği" hidden>

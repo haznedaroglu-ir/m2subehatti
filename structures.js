@@ -1,0 +1,615 @@
+/* Station Structural Cross-Sections (Part 1/3: 6 Existing & Interchange Hubs)
+ * Verified data: Turkish Wikipedia station tables, İBB Open Data / raylisistem.github.io,
+ * OSM Overpass exit nodes, and Oct 14, 2026 flood elevations from geometry.json.
+ * Unpublished built depths (Sanayi M2, Seyrantepe M2, Kirazlı M1B) are explicitly marked with ~.
+ */
+
+export const STRUCTURE_STATION_IDS = [
+  'sanayi',
+  'seyrantepe',
+  'alibeykoy-otogar',
+  'circir',
+  'bosna-cukurcesme',
+  'kirazli'
+];
+
+export const STATION_STRUCTURES = {
+  sanayi: {
+    id: 'sanayi',
+    method: {
+      tr: 'Aç-Kapa (turnike/teknik) + NATM Tünel (peron)',
+      en: 'Cut-and-cover (concourse) + NATM Tunnel (platforms)'
+    },
+    platforms: {
+      tr: '1 ada peronu (M2 ana hat) + 1 kenar peronu (şube) · 3 ray',
+      en: '1 island platform (M2 mainline) + 1 side platform (branch) · 3 tracks'
+    },
+    vertical: {
+      tr: '26 yürüyen merdiven (6+20) · 4 asansör (1+3)',
+      en: '26 escalators (6+20) · 4 elevators (1+3)'
+    },
+    depthSummary: {
+      tr: 'B3 · ~28 m (kesin derinlik yayımlanmamış; M2 aralığı 15-45 m)',
+      en: 'B3 · ~28 m (exact depth unpublished; M2 range 15-45 m)'
+    },
+    exits: {
+      tr: ['Kuzey (Büyükdere Cd.)', 'Güney (Sanayi Mh. / Gece Metrosu)'],
+      en: ['North (Büyükdere Cd.)', 'South (Sanayi Mh. / Night Metro)']
+    },
+    note: {
+      tr: 'B2 aktarma katı, ana hat ada peronu ile Seyrantepe/Çırçır şube peronu arasında 20 yürüyen merdivenle yüksek kapasiteli geçiş sağlar.',
+      en: 'The B2 transfer mezzanine connects the M2 mainline island platform and the branch side platform via 20 platform escalators.'
+    }
+  },
+  seyrantepe: {
+    id: 'seyrantepe',
+    method: {
+      tr: 'Aç-Kapa (turnike/teknik) + NATM Tünel (peron) · F3 Viyadük',
+      en: 'Cut-and-cover (concourse) + NATM Tunnel (platform) · F3 Viaduct'
+    },
+    platforms: {
+      tr: 'M2: 1 ada peronu (2 ray, PAKS) · F3: 2 kenar peronu (1 ray)',
+      en: 'M2: 1 island platform (2 tracks, PSDs) · F3: 2 side platforms (1 track)'
+    },
+    vertical: {
+      tr: 'M2: 14 yürüyen merdiven (7+7) · 5 asansör (3+2)',
+      en: 'M2: 14 escalators (7+7) · 5 elevators (3+2)'
+    },
+    depthSummary: {
+      tr: 'M2 B3 · ~27 m (yayımlanmamış) · Stadyum tüneli O-2 altında ~7 m',
+      en: 'M2 B3 · ~27 m (unpublished) · Stadium tunnel ~7 m under O-2'
+    },
+    exits: {
+      tr: ['Polis Lojmanları (Z)', 'Seyrantepe (Z)', 'Ali Sami Yen Stadyumu / F3 (B5 altgeçidi)'],
+      en: ['Polis Lojmanları (Z)', 'Seyrantepe (Z)', 'Ali Sami Yen Stadium / F3 (B5 underpass)']
+    },
+    note: {
+      tr: 'Eğimli arazi nedeniyle Stadyum ve F3 bağlantısı M2 peronunun (B3) iki kat altındaki B5 bilet holünden girer ve TEM O-2 otoyolunu 3 yaya tüneliyle (~150 m) alttan geçer.',
+      en: 'Due to hillside slope, the Stadium and F3 link enters at the B5 ticket hall two levels below the B3 M2 platform, passing beneath TEM O-2 via three ~150 m pedestrian tunnels.'
+    }
+  },
+  'alibeykoy-otogar': {
+    id: 'alibeykoy-otogar',
+    method: {
+      tr: 'Mevcut T5: Hemzemin · Planlanan M2: Diyafram duvarlı Aç-Kapa',
+      en: 'Existing T5: At-grade · Planned M2: Diaphragm-wall Cut-and-cover'
+    },
+    platforms: {
+      tr: 'T5: 2 kenar peronu (2 ray) · M2: 1 ada peronu (2 ray, proje)',
+      en: 'T5: 2 side platforms (2 tracks) · M2: 1 island platform (2 tracks, project)'
+    },
+    vertical: {
+      tr: 'T5 hemzemin · M2 +15 m doğu yamacı şaftları + pasif üst geçit',
+      en: 'T5 at-grade · M2 +15 m east-hill shafts + passive skybridge'
+    },
+    depthSummary: {
+      tr: 'T5: 0 m (+7 m ova) · M2: -29 m (-14 m ray; dere altında -15 m)',
+      en: 'T5: 0 m (+7 m flat) · M2: -29 m (-14 m rail; -15 m under stream)'
+    },
+    exits: {
+      tr: ['T5 Otogar (Z)', 'T5 Atatürk Cd. (Z)', 'M2 Doğu Yamacı Ana Giriş (+15 m, taşkın üstü)', 'Pasif Yaya Üst Geçidi (+14-15 m -> T5)'],
+      en: ['T5 Bus Terminal (Z)', 'T5 Atatürk Cd. (Z)', 'M2 East-Hill Main Entry (+15 m, flood-safe)', 'Passive Skybridge (+14-15 m -> T5)']
+    },
+    note: {
+      tr: '14 Ekim 2026 taşkını sonrası M2 kutusu, havalandırma bacaları ve jeneratörler +15 m doğu yamacında tutulur; T5 aktarması taşkın kotunun üstünden geçen pasif üst geçitle çözülür.',
+      en: 'Following the Oct 14, 2026 flood, the M2 box, vent shafts, and generators sit on the +15 m east hill, linking to T5 via an elevated passive skybridge clear of floodwater.'
+    }
+  },
+  circir: {
+    id: 'circir',
+    method: {
+      tr: 'Mevcut M7: Aç-Kapa + Tünel · Planlanan M2: Derin TBM Şaftı',
+      en: 'Existing M7: Cut-and-cover + Tunnel · Planned M2: Deep TBM Shaft'
+    },
+    platforms: {
+      tr: 'M7: 1 ada peronu (2 ray, PAKS) · M2: 1 ada peronu (2 ray, proje)',
+      en: 'M7: 1 island platform (2 tracks, PSDs) · M2: 1 island platform (2 tracks, project)'
+    },
+    vertical: {
+      tr: 'M7: 14 yürüyen merdiven (6+8) · 9 asansör (B1: 2x2 + 3)',
+      en: 'M7: 14 escalators (6+8) · 9 elevators (B1: 2x2 + 3)'
+    },
+    depthSummary: {
+      tr: 'M7: 29 m (doğrulanmış, B4) · M2: -62 m (proje; 2017 ÇED: 42 m)',
+      en: 'M7: 29 m (verified, B4) · M2: -62 m (project; 2017 ÇED: 42 m)'
+    },
+    exits: {
+      tr: ['1: Tevfik Aydeniz Spor Salonu', '2: Alibeyköy İtfaiye Müdürlüğü', '3: Atatürk Bulvarı'],
+      en: ['1: Tevfik Aydeniz Sports Hall', '2: Alibeyköy Fire Station', '3: Atatürk Boulevard']
+    },
+    note: {
+      tr: 'Mevcut M7 peronu 29 m derinliktedir (12.464 m²). Planlanan M2 kavernası Alibeyköy yeraltı geçişine bağlı olarak 33 m daha derinde (-62 m) konumlanır ve hızlı asansör çekirdeğiyle M7 B1/B2 katlarına bağlanır.',
+      en: 'Existing M7 sits 29 m deep (12,464 m²). The planned M2 cavern sits 33 m deeper (-62 m) due to the underground Alibeyköy crossing, linked to M7 B1/B2 via high-speed lift cores.'
+    }
+  },
+  'bosna-cukurcesme': {
+    id: 'bosna-cukurcesme',
+    method: {
+      tr: 'Mevcut T4: Hemzemin (orta refüj) · Vizyon M2: Derin Tünel + Şaft',
+      en: 'Existing T4: At-grade (median) · Vision M2: Deep Tunnel + Shaft'
+    },
+    platforms: {
+      tr: 'T4: 1 ada peronu (2 ray) · M2 Vizyon: 1 ada peronu (2 ray)',
+      en: 'T4: 1 island platform (2 tracks) · M2 Vision: 1 island platform (2 tracks)'
+    },
+    vertical: {
+      tr: 'T4 hemzemin · M2 Vizyon: B1 ortak bilet holü + yüksek hızlı asansörler',
+      en: 'T4 at-grade · M2 Vision: shared B1 concourse + high-speed lifts'
+    },
+    depthSummary: {
+      tr: 'T4: 0 m (+115 m zemin) · M2 Vizyon: -43 m (+72 m ray)',
+      en: 'T4: 0 m (+115 m ground) · M2 Vision: -43 m (+72 m rail)'
+    },
+    exits: {
+      tr: ['Eski Edirne Asfaltı (T4 / Z)', 'Cengiz Topel Cd. (T4 / Z)', 'M2 Vizyon Aktarma Altgeçidi (B1)'],
+      en: ['Eski Edirne Asfaltı (T4 / Z)', 'Cengiz Topel Cd. (T4 / Z)', 'M2 Vision Transfer Underpass (B1)']
+    },
+    note: {
+      tr: 'Eski Edirne Asfaltı ortasındaki hemzemin T4 durağı korunur; -43 m kotundaki M2 Vizyon istasyonu B1 yeraltı altgeçidiyle iki cadde tarafına ve T4 turnikelerine bağlanır.',
+      en: 'The at-grade T4 median stop stays intact; the -43 m M2 Vision cavern connects to both street sides and the T4 turnstiles via a B1 pedestrian underpass.'
+    }
+  },
+  kirazli: {
+    id: 'kirazli',
+    method: {
+      tr: 'Mevcut M3 & M1B: Aç-Kapa · Vizyon M2: Bitişik Aç-Kapa / Tünel',
+      en: 'Existing M3 & M1B: Cut-and-cover · Vision M2: Adjacent Cut-and-cover / Tunnel'
+    },
+    platforms: {
+      tr: 'M3 (B2) + M1B (B3) + M2 Vizyon (B3 bitişik) · Her biri 1 ada peronu',
+      en: 'M3 (B2) + M1B (B3) + M2 Vision (B3 adjacent) · 1 island platform each'
+    },
+    vertical: {
+      tr: 'M3: 12 YM + 3 asansör · M1B: 12 YM + 2 asansör',
+      en: 'M3: 12 esc. + 3 lifts · M1B: 12 esc. + 2 lifts'
+    },
+    depthSummary: {
+      tr: 'M3: 22 m (B2, doğrulanmış) · M1B: B3 ~28 m (M3 altında) · M2: -27 m (bitişik)',
+      en: 'M3: 22 m (B2, verified) · M1B: B3 ~28 m (below M3) · M2: -27 m (adjacent)'
+    },
+    exits: {
+      tr: ['Engelliler Sarayı (M1B)', 'Kirazlı Mh. (M1B)', 'Ahmet Yesevi Cd. (M3)', 'Mevlana Cd. (M3)', 'Kazım Karabekir Mh. (M3)'],
+      en: ['Engelliler Sarayı (M1B)', 'Kirazlı Mh. (M1B)', 'Ahmet Yesevi Cd. (M3)', 'Mevlana Cd. (M3)', 'Kazım Karabekir Mh. (M3)']
+    },
+    note: {
+      tr: 'Kuzeyde iki galeri boşluğu (gün ışığı) barındıran ortak B1 bilet holü 5 girişi birbirine bağlar. M3 (22 m) üstte, M1B bir kat altta (B3) yer alır; M2 Vizyon (-27 m) M1B ile çakışmamak için B3 kotunda yanal bitişik konumlanıp B1/B2 koridoruna bağlanır.',
+      en: 'A shared northern B1 concourse with two daylight skylights links all 5 exits. M3 (22 m) sits above M1B (B3); M2 Vision (-27 m) sits laterally adjacent at B3 to clear M1B and connects into the B1/B2 transfer hall.'
+    }
+  }
+};
+
+function esc(str) {
+  return String(str)
+    .replace(/&/g, '&amp;')
+    .replace(/</g, '&lt;')
+    .replace(/>/g, '&gt;')
+    .replace(/"/g, '&quot;');
+}
+
+function linePill(x, y, code, bg, fg = '#FFFFFF', w = 32) {
+  return `<g>
+    <rect x="${x}" y="${y}" width="${w}" height="15" rx="3" fill="${bg}"/>
+    <text x="${x + w / 2}" y="${y + 11}" text-anchor="middle" font-size="9.2" font-weight="700" fill="${fg}">${esc(code)}</text>
+  </g>`;
+}
+
+function exitPortal(x, y, label, align = 'middle') {
+  return `<g>
+    <rect x="${x - 10}" y="${y - 11}" width="20" height="11" rx="2" fill="#0E1E36"/>
+    <path d="M${x - 3},${y - 7} L${x},${y - 3} L${x + 3},${y - 7}" fill="none" stroke="#FFFFFF" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/>
+    <text x="${x}" y="${y - 16}" text-anchor="${align}" font-size="8.8" font-weight="700" fill="#0E1E36">${esc(label)}</text>
+  </g>`;
+}
+
+function levelGuide(y, code, depthText, xStart = 58, xEnd = 446) {
+  const isGround = String(code).startsWith('Z');
+  const codeY = isGround ? y - 4 : y + 3;
+  const depthY = isGround ? y + 11 : y + 13;
+  return `<g>
+    <line x1="${xStart}" y1="${y}" x2="${xEnd}" y2="${y}" stroke="#CBD5E1" stroke-width="0.9" stroke-dasharray="3 3"/>
+    <text x="${xStart - 6}" y="${codeY}" text-anchor="end" font-size="9.5" font-weight="700" fill="#0E1E36" font-family="IBM Plex Mono, monospace">${esc(code)}</text>
+    ${depthText ? `<text x="${xStart - 6}" y="${depthY}" text-anchor="end" font-size="7.8" fill="#475569" font-family="IBM Plex Mono, monospace">${esc(depthText)}</text>` : ''}
+  </g>`;
+}
+
+function shaftConnector(x, y1, y2, kind = 'esc') {
+  const color = kind === 'lift' ? '#04783B' : '#334155';
+  const strokeDash = kind === 'lift' ? '' : 'stroke-dasharray="2.5 2"';
+  return `<g>
+    <line x1="${x}" y1="${y1}" x2="${x}" y2="${y2}" stroke="${color}" stroke-width="${kind === 'lift' ? '2.2' : '1.5'}" ${strokeDash}/>
+    <circle cx="${x}" cy="${y1}" r="2.2" fill="${color}"/>
+    <circle cx="${x}" cy="${y2}" r="2.2" fill="${color}"/>
+  </g>`;
+}
+
+function buildSanayiSvg(lang) {
+  const tr = lang === 'tr';
+  return `<svg viewBox="0 0 460 300" width="460" height="300" role="img" aria-label="${tr ? 'Sanayi Mahallesi M2 istasyon yapı kesiti' : 'Sanayi Mahallesi M2 station cross-section'}">
+    <rect x="0" y="0" width="460" height="62" fill="#F8FAFC"/>
+    <rect x="0" y="62" width="460" height="238" fill="#EDF2F7"/>
+    <line x1="0" y1="62" x2="460" y2="62" stroke="#64748B" stroke-width="2"/>
+
+    ${levelGuide(62, 'Z', '+124m')}
+    ${levelGuide(112, 'B1', '')}
+    ${levelGuide(166, 'B2', '')}
+    ${levelGuide(244, 'B3', '~28m')}
+
+    ${exitPortal(150, 62, tr ? 'Kuzey Girişi' : 'North Exit')}
+    ${exitPortal(340, 62, tr ? 'Güney Girişi' : 'South Exit')}
+
+    <!-- Cut-and-cover concourse envelope -->
+    <rect x="92" y="88" width="126" height="36" rx="4" fill="#FFFFFF" stroke="#0E1E36" stroke-width="1.6"/>
+    <text x="155" y="104" text-anchor="middle" font-size="9.5" font-weight="700" fill="#0E1E36">${tr ? 'Kuzey Bilet Holü' : 'North Ticket Hall'}</text>
+    <text x="155" y="117" text-anchor="middle" font-size="8" fill="#475569">${tr ? 'Aç-Kapa · 3 YM' : 'Cut-and-cover · 3 esc.'}</text>
+
+    <rect x="274" y="88" width="136" height="36" rx="4" fill="#FFFFFF" stroke="#0E1E36" stroke-width="1.6"/>
+    <text x="342" y="104" text-anchor="middle" font-size="9.5" font-weight="700" fill="#0E1E36">${tr ? 'Güney Bilet Holü' : 'South Ticket Hall'}</text>
+    <text x="342" y="117" text-anchor="middle" font-size="8" fill="#475569">${tr ? 'Aç-Kapa · 3 YM · 1 As.' : 'Cut-and-cover · 3 esc. · 1 lift'}</text>
+
+    ${shaftConnector(150, 62, 88, 'esc')}
+    ${shaftConnector(340, 62, 88, 'esc')}
+
+    <!-- B2 Transfer Mezzanine -->
+    <rect x="92" y="146" width="318" height="38" rx="4" fill="#FFFFFF" stroke="#0E1E36" stroke-width="1.6"/>
+    <text x="251" y="163" text-anchor="middle" font-size="10" font-weight="700" fill="#0E1E36">${tr ? 'B2 Aktarma Katı (Ana Hat <-> Şube)' : 'B2 Transfer Mezzanine (Mainline <-> Branch)'}</text>
+    <text x="251" y="176" text-anchor="middle" font-size="8.2" fill="#475569">${tr ? '20 yürüyen merdiven · 3 asansör peron bağlantısı' : '20 escalators · 3 elevators to platforms'}</text>
+
+    ${shaftConnector(155, 124, 146, 'esc')}
+    ${shaftConnector(342, 124, 146, 'esc')}
+
+    <!-- Vertical cores from B2 to B3 -->
+    ${shaftConnector(165, 184, 212, 'esc')}
+    ${shaftConnector(205, 184, 212, 'lift')}
+    ${shaftConnector(345, 184, 212, 'esc')}
+    ${shaftConnector(375, 184, 212, 'lift')}
+
+    <!-- B3 NATM Caverns: Mainline Island (2 tracks) + Branch Side (1 track) -->
+    <rect x="86" y="212" width="186" height="62" rx="14" fill="#E8F5EE" stroke="#059A4D" stroke-width="2.2"/>
+    ${linePill(98, 222, 'M2', '#04783B')}
+    <text x="138" y="233" font-size="9.5" font-weight="700" fill="#0E1E36">${tr ? 'Ana Hat (NATM)' : 'Mainline (NATM)'}</text>
+    <text x="179" y="250" text-anchor="middle" font-size="8.4" fill="#0E1E36">${tr ? '1 Ada Peronu · 2 Ray' : '1 Island Platform · 2 Tracks'}</text>
+    <text x="179" y="263" text-anchor="middle" font-size="8" fill="#475569">Yenikapı &lt;-&gt; Hacıosman</text>
+
+    <rect x="288" y="212" width="142" height="62" rx="14" fill="#E8F5EE" stroke="#059A4D" stroke-width="2.2"/>
+    ${linePill(300, 222, 'M2', '#04783B')}
+    <text x="338" y="233" font-size="9.5" font-weight="700" fill="#0E1E36">${tr ? 'Şube (NATM)' : 'Branch (NATM)'}</text>
+    <text x="359" y="250" text-anchor="middle" font-size="8.4" fill="#0E1E36">${tr ? '1 Kenar · 1 Ray' : '1 Side · 1 Track'}</text>
+    <text x="359" y="263" text-anchor="middle" font-size="8" fill="#475569">${tr ? 'Seyrantepe - Çırçır' : 'Seyrantepe - Çırçır'}</text>
+
+    <text x="251" y="292" text-anchor="middle" font-size="8" fill="#475569">${tr ? 'Mevcut yapı (2009) · ~28 m tahmini derinlik (resmi metre yayımlanmamış)' : 'Existing structure (2009) · ~28 m est. depth (official meter figure unpublished)'}</text>
+  </svg>`;
+}
+
+function buildSeyrantepeSvg(lang) {
+  const tr = lang === 'tr';
+  return `<svg viewBox="0 0 460 326" width="460" height="326" role="img" aria-label="${tr ? 'Seyrantepe M2 ve F3 istasyon yapı kesiti' : 'Seyrantepe M2 and F3 station cross-section'}">
+    <rect x="0" y="0" width="460" height="326" fill="#F8FAFC"/>
+    <!-- Sloping terrain dropping from Seyrantepe hill (left) down to TEM O-2 & Stadium/F3 (right) -->
+    <path d="M0,56 L220,56 L268,148 L460,148 L460,326 L0,326 Z" fill="#EDF2F7"/>
+    <path d="M0,56 L220,56 L268,148 L460,148" fill="none" stroke="#64748B" stroke-width="2"/>
+
+    ${levelGuide(56, 'Z', '+87m', 54, 224)}
+    ${levelGuide(96, 'B1', '', 54, 232)}
+    ${levelGuide(134, 'B2', '', 54, 232)}
+    ${levelGuide(186, 'B3', '~27m', 54, 240)}
+    ${levelGuide(238, 'B4', '', 54, 240)}
+    ${levelGuide(280, 'B5', '', 54, 446)}
+
+    ${exitPortal(104, 56, tr ? 'Polis Lojm.' : 'Polis Lojm.')}
+    ${exitPortal(182, 56, 'Seyrantepe')}
+
+    <!-- TEM O-2 Highway deck & Stadium/F3 -->
+    <rect x="272" y="138" width="66" height="12" rx="2" fill="#334155"/>
+    <text x="305" y="133" text-anchor="middle" font-size="8.4" font-weight="700" fill="#334155">TEM (O-2)</text>
+
+    <!-- F3 Viaduct/Stadium Complex on right -->
+    <rect x="352" y="96" width="96" height="52" rx="4" fill="#F3F1E8" stroke="#5F5A45" stroke-width="1.8"/>
+    ${linePill(360, 103, 'F3', '#5F5A45', '#FFFFFF', 26)}
+    <text x="392" y="114" font-size="8.8" font-weight="700" fill="#0E1E36">${tr ? 'Viyadük' : 'Viaduct'}</text>
+    <text x="400" y="129" text-anchor="middle" font-size="8" fill="#0E1E36">${tr ? '2 Kenar · 1 Ray' : '2 Side · 1 Track'}</text>
+    <text x="400" y="141" text-anchor="middle" font-size="7.6" fill="#475569">${tr ? 'Ali Sami Yen Stadyumu' : 'Ali Sami Yen Stadium'}</text>
+
+    <!-- B1 Mezzanine + B2 Ticket Hall -->
+    <rect x="74" y="80" width="136" height="28" rx="4" fill="#FFFFFF" stroke="#0E1E36" stroke-width="1.4"/>
+    <text x="142" y="98" text-anchor="middle" font-size="8.8" font-weight="600" fill="#0E1E36">${tr ? 'B1 Arakat' : 'B1 Mezzanine'}</text>
+
+    <rect x="74" y="118" width="136" height="28" rx="4" fill="#FFFFFF" stroke="#0E1E36" stroke-width="1.4"/>
+    <text x="142" y="136" text-anchor="middle" font-size="8.8" font-weight="700" fill="#0E1E36">${tr ? 'B2 Bilet Holü (Üst)' : 'B2 Ticket Hall (Upper)'}</text>
+
+    ${shaftConnector(104, 56, 80, 'esc')}
+    ${shaftConnector(182, 56, 80, 'esc')}
+    ${shaftConnector(142, 108, 118, 'esc')}
+    ${shaftConnector(122, 146, 160, 'esc')}
+    ${shaftConnector(162, 146, 160, 'lift')}
+
+    <!-- B3 M2 Island Platform (NATM + PAKS) -->
+    <rect x="66" y="160" width="160" height="50" rx="12" fill="#E8F5EE" stroke="#059A4D" stroke-width="2.2"/>
+    ${linePill(76, 168, 'M2', '#04783B')}
+    <text x="115" y="179" font-size="9.2" font-weight="700" fill="#0E1E36">${tr ? 'Ada Peronu · PAKS' : 'Island · PSDs'}</text>
+    <text x="146" y="196" text-anchor="middle" font-size="8" fill="#475569">${tr ? '2 Ray · NATM · Depo bağlantısı' : '2 Tracks · NATM · Depot link'}</text>
+
+    <!-- Lower Inverted Entry: B4 Mezzanine -> B5 Ticket Hall -> TEM O-2 Underpass -> Stadium/F3 -->
+    ${shaftConnector(122, 210, 224, 'esc')}
+    ${shaftConnector(162, 210, 224, 'lift')}
+
+    <rect x="74" y="224" width="136" height="24" rx="4" fill="#FFFFFF" stroke="#0E1E36" stroke-width="1.4"/>
+    <text x="142" y="239" text-anchor="middle" font-size="8.6" font-weight="600" fill="#0E1E36">${tr ? 'B4 Alt Arakat' : 'B4 Lower Mezzanine'}</text>
+
+    ${shaftConnector(142, 248, 260, 'esc')}
+
+    <rect x="74" y="260" width="150" height="34" rx="4" fill="#FFFFFF" stroke="#0E1E36" stroke-width="1.6"/>
+    <text x="149" y="275" text-anchor="middle" font-size="8.8" font-weight="700" fill="#0E1E36">${tr ? 'B5 Alt Bilet Holü' : 'B5 Lower Ticket Hall'}</text>
+    <text x="149" y="287" text-anchor="middle" font-size="7.6" fill="#475569">${tr ? 'Peronun 2 kat altında' : '2 levels below platform'}</text>
+
+    <!-- 150m Pedestrian Tunnels passing ~7m below TEM O-2 -->
+    <rect x="224" y="266" width="162" height="22" rx="3" fill="#FFFBEB" stroke="#92400E" stroke-width="1.5"/>
+    <text x="305" y="280" text-anchor="middle" font-size="8" font-weight="700" fill="#78350F">${tr ? '3 Yaya Tüneli (~150m · O-2 -7m)' : '3 Ped. Tunnels (~150m · -7m O-2)'}</text>
+
+    <!-- Connector up from tunnel to Stadium / F3 -->
+    <path d="M386,277 L400,277 L400,148" fill="none" stroke="#5F5A45" stroke-width="2" stroke-dasharray="3 2"/>
+    <circle cx="400" cy="148" r="3" fill="#5F5A45"/>
+
+    <text x="230" y="316" text-anchor="middle" font-size="8" fill="#475569">${tr ? 'M2 (2010) + F3 (2017) · 14 YM · 5 asansör · M2 derinliği ~27 m (tahmini)' : 'M2 (2010) + F3 (2017) · 14 esc. · 5 lifts · M2 depth ~27 m (est.)'}</text>
+  </svg>`;
+}
+
+function buildAlibeykoySvg(lang) {
+  const tr = lang === 'tr';
+  return `<svg viewBox="0 0 460 326" width="460" height="326" role="img" aria-label="${tr ? 'Alibeyköy Cep Otogarı T5 ve planlanan M2 taşkın korumalı kesit' : 'Alibeyköy Cep Otogarı T5 and planned flood-safe M2 cross-section'}">
+    <rect x="0" y="0" width="460" height="326" fill="#F8FAFC"/>
+    <!-- Terrain: Alibeyköy Stream (+4m) on left, T5/Otogar (+7m) middle-left, East Hill (+15m) on right -->
+    <path d="M0,126 L56,126 L72,142 L116,142 L130,126 L262,126 L300,82 L460,82 L460,326 L0,326 Z" fill="#EDF2F7"/>
+    <!-- Stream normal water -->
+    <path d="M62,132 L124,132 L116,142 L72,142 Z" fill="#93C5FD"/>
+    <!-- Oct 14 2026 Flood Surge Level (~+10m across flat) -->
+    <rect x="56" y="110" width="218" height="16" fill="#BFDBFE" opacity="0.52"/>
+    <line x1="56" y1="110" x2="274" y2="110" stroke="#DC2626" stroke-width="1.3" stroke-dasharray="4 2.5"/>
+    <text x="142" y="105" text-anchor="middle" font-size="7.6" font-weight="700" fill="#991B1B">${tr ? '14 Ekim 2026 sel kotu (T5 / Otogar)' : 'Oct 14, 2026 flood level (T5 / Bus yard)'}</text>
+
+    <path d="M0,126 L56,126 L72,142 L116,142 L130,126 L262,126 L300,82 L460,82" fill="none" stroke="#64748B" stroke-width="2"/>
+
+    ${levelGuide(82, 'Z+', '+15m', 50, 446)}
+    ${levelGuide(126, 'Z', '+7m', 50, 270)}
+    ${levelGuide(194, 'B1', '', 50, 446)}
+    ${levelGuide(268, 'B3', '-29m', 50, 446)}
+
+    <!-- Stream label -->
+    <text x="94" y="154" text-anchor="middle" font-size="8" font-weight="700" fill="#1D4ED8">${tr ? 'Alibeyköy Deresi (+4m)' : 'Alibeyköy Stream (+4m)'}</text>
+
+    <!-- Existing T5 at-grade stop (+7m) -->
+    <rect x="148" y="114" width="102" height="22" rx="3" fill="#EFEBF9" stroke="#62589C" stroke-width="1.8"/>
+    ${linePill(154, 117.5, 'T5', '#62589C', '#FFFFFF', 26)}
+    <text x="186" y="128" font-size="8.4" font-weight="700" fill="#0E1E36">${tr ? 'Hemzemin (0m)' : 'At-grade (0m)'}</text>
+    <text x="199" y="148" text-anchor="middle" font-size="7.6" fill="#475569">${tr ? 'Otogar · Atatürk Cd. (2 kenar)' : 'Otogar · Atatürk Cd. (2 side)'}</text>
+
+    <!-- Passive Flood-Safe Elevated Skybridge (+14-15m) -->
+    <path d="M242,114 L242,78 L314,78" fill="none" stroke="#04783B" stroke-width="4" stroke-linejoin="round"/>
+    <path d="M242,114 L242,78 L314,78" fill="none" stroke="#FFFFFF" stroke-width="1.4" stroke-dasharray="4 3" stroke-linejoin="round"/>
+    <rect x="206" y="60" width="102" height="14" rx="3" fill="#E8F5EE" stroke="#04783B" stroke-width="0.9"/>
+    <text x="257" y="70" text-anchor="middle" font-size="7.8" font-weight="700" fill="#04783B">${tr ? 'Pasif Üst Geçit (+15m)' : 'Passive Skybridge (+15m)'}</text>
+
+    <!-- East Hill Main Entry & Flood-Safe Shaft (+15m) -->
+    ${exitPortal(364, 82, tr ? 'M2 Doğu Yamacı (+15m)' : 'M2 East Hill (+15m)')}
+    <text x="418" y="76" text-anchor="middle" font-size="7.4" font-weight="600" fill="#04783B">${tr ? 'Baca/Jeneratör' : 'Vents/Gen.'}</text>
+
+    <!-- Diaphragm-wall cut-and-cover M2 box (dashed project outline) -->
+    <rect x="308" y="88" width="124" height="202" rx="5" fill="#F0FDF4" fill-opacity="0.72" stroke="#04783B" stroke-width="1.8" stroke-dasharray="5 3"/>
+
+    <rect x="318" y="176" width="104" height="32" rx="4" fill="#FFFFFF" stroke="#04783B" stroke-width="1.3" stroke-dasharray="4 2"/>
+    <text x="370" y="191" text-anchor="middle" font-size="8.6" font-weight="700" fill="#0E1E36">${tr ? 'M2 Bilet Holü' : 'M2 Ticket Hall'}</text>
+    <text x="370" y="202" text-anchor="middle" font-size="7.5" fill="#475569">${tr ? 'Su geçirimsiz diyafram' : 'Watertight diaphragm'}</text>
+
+    ${shaftConnector(364, 82, 176, 'lift')}
+    ${shaftConnector(348, 208, 240, 'esc')}
+    ${shaftConnector(392, 208, 240, 'lift')}
+
+    <!-- Planned M2 Platform (-14m rail / -29m depth) -->
+    <rect x="316" y="240" width="108" height="44" rx="10" fill="#E8F5EE" stroke="#04783B" stroke-width="2" stroke-dasharray="5 3"/>
+    ${linePill(324, 247, 'M2', '#04783B')}
+    <text x="362" y="258" font-size="8.5" font-weight="700" fill="#0E1E36">${tr ? 'Proje (-29m)' : 'Proj. (-29m)'}</text>
+    <text x="370" y="274" text-anchor="middle" font-size="7.8" fill="#475569">${tr ? '-14m ray · 19m dere örtüsü' : '-14m rail · 19m cover'}</text>
+
+    <!-- Deep TBM tube continuing under stream at -15m rail -->
+    <path d="M316,266 L94,270 L54,264" fill="none" stroke="#059A4D" stroke-width="3" stroke-dasharray="5 3"/>
+    <text x="180" y="286" text-anchor="middle" font-size="7.8" font-weight="600" fill="#04783B">${tr ? 'TBM Tüneli: -15m ray kotu (en alçak nokta · pompa haznesi)' : 'TBM Tunnel: -15m rail (corridor sump · pump cavern)'}</text>
+
+    <text x="230" y="316" text-anchor="middle" font-size="8" fill="#475569">${tr ? 'Mevcut T5 (2021) + M2 Proje kutusu (2017 ÇED viyadüğü yerine yeraltı + pasif sel koruması)' : 'Existing T5 (2021) + M2 Project box (underground + passive flood shield vs 2017 ÇED viaduct)'}</text>
+  </svg>`;
+}
+
+function buildCircirSvg(lang) {
+  const tr = lang === 'tr';
+  return `<svg viewBox="0 0 460 328" width="460" height="328" role="img" aria-label="${tr ? 'Çırçır M7 ve planlanan M2 istasyon yapı kesiti' : 'Çırçır M7 and planned M2 station cross-section'}">
+    <rect x="0" y="0" width="460" height="58" fill="#F8FAFC"/>
+    <rect x="0" y="58" width="460" height="270" fill="#EDF2F7"/>
+    <line x1="0" y1="58" x2="460" y2="58" stroke="#64748B" stroke-width="2"/>
+
+    ${levelGuide(58, 'Z', '+84m')}
+    ${levelGuide(100, 'B1', '')}
+    ${levelGuide(142, 'B2/B3', '')}
+    ${levelGuide(194, 'B4', '29m')}
+    ${levelGuide(276, 'M2', '-62m')}
+
+    ${exitPortal(104, 58, tr ? '1: Spor Salonu' : '1: Sports Hall')}
+    ${exitPortal(228, 58, tr ? '2: İtfaiye' : '2: Fire Station')}
+    ${exitPortal(360, 58, tr ? '3: Atatürk Blv.' : '3: Atatürk Blvd.')}
+
+    <!-- M7 B1 Ticket Hall with asymmetric lift banks (2x2 + 3) -->
+    <rect x="82" y="82" width="322" height="34" rx="4" fill="#FFFFFF" stroke="#0E1E36" stroke-width="1.6"/>
+    <text x="243" y="97" text-anchor="middle" font-size="9.5" font-weight="700" fill="#0E1E36">${tr ? 'M7 B1 Bilet Holü (Aç-Kapa)' : 'M7 B1 Ticket Hall (Cut-and-cover)'}</text>
+    <text x="243" y="109" text-anchor="middle" font-size="7.8" fill="#475569">${tr ? 'Giriş 1-2: 2x2 Asansör · Giriş 3: 3 Asansör · Toplam 14 YM, 9 As.' : 'Exits 1-2: 2x2 Lifts · Exit 3: 3 Lifts · 14 esc., 9 lifts total'}</text>
+
+    ${shaftConnector(104, 58, 82, 'esc')}
+    ${shaftConnector(228, 58, 82, 'esc')}
+    ${shaftConnector(360, 58, 82, 'esc')}
+
+    <!-- M7 B2 & B3 Mezzanines -->
+    <rect x="98" y="130" width="234" height="24" rx="4" fill="#FFFFFF" stroke="#0E1E36" stroke-width="1.4"/>
+    <text x="215" y="146" text-anchor="middle" font-size="8.6" font-weight="600" fill="#0E1E36">${tr ? 'M7 B2 & B3 Arakatlar' : 'M7 B2 & B3 Mezzanines'}</text>
+
+    ${shaftConnector(156, 116, 130, 'esc')}
+    ${shaftConnector(274, 116, 130, 'lift')}
+    ${shaftConnector(156, 154, 168, 'esc')}
+    ${shaftConnector(274, 154, 168, 'lift')}
+
+    <!-- Existing M7 B4 Platform (29 m verified) -->
+    <rect x="88" y="168" width="256" height="48" rx="12" fill="#FCE7F3" stroke="#C95B86" stroke-width="2.2"/>
+    ${linePill(100, 176, 'M7', '#F490B3', '#0E1E36')}
+    <text x="140" y="187" font-size="9.5" font-weight="700" fill="#0E1E36">${tr ? 'Mevcut Peron · 29 m (doğrulanmış)' : 'Existing Platform · 29 m (verified)'}</text>
+    <text x="216" y="204" text-anchor="middle" font-size="8" fill="#475569">${tr ? '1 Ada Peronu · 2 Ray · PAKS · 12.464 m² (Tünel)' : '1 Island · 2 Tracks · PSDs · 12,464 m² (Tunnel)'}</text>
+
+    <!-- High-Speed Transfer Core from B1/B2 down to M2 (-62 m) -->
+    <rect x="356" y="116" width="44" height="132" rx="4" fill="#F0FDF4" stroke="#04783B" stroke-width="1.6" stroke-dasharray="4 2.5"/>
+    <text x="378" y="176" text-anchor="middle" font-size="8" font-weight="700" fill="#04783B">${tr ? 'Aktarma' : 'Transfer'}</text>
+    <text x="378" y="188" text-anchor="middle" font-size="7.6" fill="#04783B">${tr ? 'Şaftı' : 'Shaft'}</text>
+    <text x="378" y="200" text-anchor="middle" font-size="7.5" fill="#475569">33 m</text>
+
+    <!-- Planned M2 Cavern (-62 m / +22 m rail) -->
+    <rect x="116" y="248" width="292" height="50" rx="13" fill="#E8F5EE" stroke="#04783B" stroke-width="2.2" stroke-dasharray="5 3"/>
+    ${linePill(128, 256, 'M2', '#04783B')}
+    <text x="168" y="267" font-size="9.5" font-weight="700" fill="#0E1E36">${tr ? 'Planlanan M2 Kavernası · -62 m' : 'Planned M2 Cavern · -62 m'}</text>
+    <text x="262" y="284" text-anchor="middle" font-size="8" fill="#475569">${tr ? '+22 m ray · M7 altında 33 m düşey ayrım (2017 ÇED: 42 m)' : '+22 m rail · 33 m below M7 (2017 ÇED ref: 42 m)'}</text>
+
+    <text x="230" y="317" text-anchor="middle" font-size="8" fill="#475569">${tr ? 'Mevcut M7 (2020, İBB Açık Veri) + Planlanan M2 İBB / Vizyon geçiş noktası' : 'Existing M7 (2020, İBB Open Data) + Planned M2 İBB / Vision junction'}</text>
+  </svg>`;
+}
+
+function buildBosnaSvg(lang) {
+  const tr = lang === 'tr';
+  return `<svg viewBox="0 0 460 300" width="460" height="300" role="img" aria-label="${tr ? 'Bosna Çukurçeşme T4 ve Vizyon M2 yapı kesiti' : 'Bosna Çukurçeşme T4 and Vision M2 cross-section'}">
+    <rect x="0" y="0" width="460" height="72" fill="#F8FAFC"/>
+    <rect x="0" y="72" width="460" height="228" fill="#EDF2F7"/>
+    <line x1="0" y1="72" x2="460" y2="72" stroke="#64748B" stroke-width="2"/>
+
+    ${levelGuide(72, 'Z', '+115m')}
+    ${levelGuide(132, 'B1', '')}
+    ${levelGuide(238, 'M2', '-43m')}
+
+    ${exitPortal(106, 72, tr ? 'Eski Edirne Asf.' : 'Eski Edirne Asf.')}
+    ${exitPortal(374, 72, tr ? 'Cengiz Topel Cd.' : 'Cengiz Topel Cd.')}
+
+    <!-- Existing T4 at-grade median platform -->
+    <rect x="164" y="48" width="152" height="24" rx="3" fill="#FFF0E1" stroke="#D4600A" stroke-width="2"/>
+    ${linePill(172, 52.5, 'T4', '#F47920', '#0E1E36', 26)}
+    <text x="204" y="63" font-size="8.8" font-weight="700" fill="#0E1E36">${tr ? 'Hemzemin (0m)' : 'At-grade (0m)'}</text>
+    <text x="240" y="41" text-anchor="middle" font-size="8" fill="#475569">${tr ? 'Orta Refüj · 1 Ada Peronu · 2 Ray' : 'Street Median · 1 Island · 2 Tracks'}</text>
+
+    <!-- Planned B1 Transfer Underpass / Concourse -->
+    <rect x="92" y="114" width="298" height="36" rx="4" fill="#FFFFFF" stroke="#04783B" stroke-width="1.6" stroke-dasharray="5 3"/>
+    <text x="241" y="130" text-anchor="middle" font-size="9.2" font-weight="700" fill="#0E1E36">${tr ? 'B1 Ortak Bilet Holü & T4 Aktarma Altgeçidi (Vizyon)' : 'B1 Shared Concourse & T4 Transfer Underpass (Vision)'}</text>
+    <text x="241" y="143" text-anchor="middle" font-size="7.8" fill="#475569">${tr ? 'İki cadde yönü + orta refüj T4 turnike erişimi' : 'Both street sides + median T4 turnstile access'}</text>
+
+    ${shaftConnector(106, 72, 114, 'esc')}
+    ${shaftConnector(240, 72, 114, 'esc')}
+    ${shaftConnector(374, 72, 114, 'esc')}
+
+    <!-- Vertical shaft to -43m M2 Vision cavern -->
+    <rect x="208" y="150" width="66" height="60" rx="3" fill="#F0FDF4" stroke="#04783B" stroke-width="1.4" stroke-dasharray="4 2.5"/>
+    <text x="241" y="177" text-anchor="middle" font-size="8" font-weight="700" fill="#04783B">${tr ? 'Asansör / YM' : 'Lifts / Esc.'}</text>
+    <text x="241" y="190" text-anchor="middle" font-size="7.6" fill="#475569">-43 m</text>
+
+    <!-- Vision M2 Cavern (-43m / +72m rail) -->
+    <rect x="108" y="210" width="266" height="54" rx="13" fill="#E8F5EE" stroke="#04783B" stroke-width="2.2" stroke-dasharray="5 3"/>
+    ${linePill(120, 219, 'M2', '#04783B')}
+    <text x="160" y="230" font-size="9.5" font-weight="700" fill="#0E1E36">${tr ? 'Vizyon M2 İstasyonu · -43 m' : 'Vision M2 Station · -43 m'}</text>
+    <text x="241" y="248" text-anchor="middle" font-size="8" fill="#475569">${tr ? '+72 m ray · 1 Ada Peronu · 2 Ray (TBM / NATM)' : '+72 m rail · 1 Island · 2 Tracks (TBM / NATM)'}</text>
+
+    <text x="230" y="288" text-anchor="middle" font-size="8" fill="#475569">${tr ? 'Mevcut T4 (2007, 0 m) + M2 Vizyon Uzatması yeraltı aktarma çözümü' : 'Existing T4 (2007, 0 m) + M2 Vision underground interchange design'}</text>
+  </svg>`;
+}
+
+function buildKirazliSvg(lang) {
+  const tr = lang === 'tr';
+  return `<svg viewBox="0 0 460 330" width="460" height="330" role="img" aria-label="${tr ? 'Kirazlı M3, M1B ve Vizyon M2 aktarma merkezi yapı kesiti' : 'Kirazlı M3, M1B and Vision M2 hub cross-section'}">
+    <rect x="0" y="0" width="460" height="60" fill="#F8FAFC"/>
+    <rect x="0" y="60" width="460" height="270" fill="#EDF2F7"/>
+    <line x1="0" y1="60" x2="460" y2="60" stroke="#64748B" stroke-width="2"/>
+
+    ${levelGuide(60, 'Z', '+40m')}
+    ${levelGuide(106, 'B1', '')}
+    ${levelGuide(172, 'B2', '22m')}
+    ${levelGuide(252, 'B3', '~28m')}
+
+    ${exitPortal(88, 60, tr ? 'Engelliler S.' : 'Engelliler S.')}
+    ${exitPortal(164, 60, tr ? 'Kirazlı Mh.' : 'Kirazlı Mh.')}
+    ${exitPortal(244, 60, tr ? 'A. Yesevi' : 'A. Yesevi')}
+    ${exitPortal(316, 60, 'Mevlana')}
+    ${exitPortal(392, 60, tr ? 'K. Karabekir' : 'K. Karabekir')}
+
+    <!-- Daylight Skylights (galeri boşluğu) -->
+    <polygon points="140,60 156,60 162,84 134,84" fill="#FEF9C3" opacity="0.75"/>
+    <polygon points="300,60 316,60 322,84 294,84" fill="#FEF9C3" opacity="0.75"/>
+
+    <!-- Shared B1 Concourse with Skylights & Underpass -->
+    <rect x="68" y="84" width="376" height="38" rx="4" fill="#FFFFFF" stroke="#0E1E36" stroke-width="1.6"/>
+    <text x="256" y="100" text-anchor="middle" font-size="9.4" font-weight="700" fill="#0E1E36">${tr ? 'Ortak B1 Bilet Holleri & Altgeçit (2 Gün Işığı Galerisi)' : 'Shared B1 Concourse & Underpass (2 Daylight Skylights)'}</text>
+    <text x="256" y="113" text-anchor="middle" font-size="7.8" fill="#475569">${tr ? '5 giriş tüm hatlara ortak · M3: 12 YM, 3 As. · M1B: 12 YM, 2 As.' : 'All 5 exits shared · M3: 12 esc., 3 lifts · M1B: 12 esc., 2 lifts'}</text>
+
+    ${shaftConnector(88, 60, 84, 'esc')}
+    ${shaftConnector(244, 60, 84, 'esc')}
+    ${shaftConnector(392, 60, 84, 'esc')}
+
+    <!-- B2 Level: M1B Mezzanine (left) + Free Transfer Corridor + Existing M3 Platform (22 m, middle) -->
+    <rect x="68" y="148" width="112" height="44" rx="4" fill="#FFFFFF" stroke="#C8102E" stroke-width="1.5"/>
+    <text x="124" y="166" text-anchor="middle" font-size="8.6" font-weight="700" fill="#0E1E36">${tr ? 'M1B Arakat (B2)' : 'M1B Mezz. (B2)'}</text>
+    <text x="124" y="180" text-anchor="middle" font-size="7.5" fill="#475569">${tr ? 'Ücretsiz aktarma' : 'Free transfer'}</text>
+
+    <!-- Free transfer bridge at B2 -->
+    <line x1="180" y1="170" x2="206" y2="170" stroke="#0E1E36" stroke-width="3"/>
+
+    <!-- Existing M3 Platform at B2 (22 m verified) -->
+    <rect x="206" y="144" width="144" height="52" rx="8" fill="#E0F4FC" stroke="#0086B3" stroke-width="2.2"/>
+    ${linePill(214, 152, 'M3', '#00A9E0', '#0E1E36', 28)}
+    <text x="248" y="163" font-size="9" font-weight="700" fill="#0E1E36">${tr ? '22 m (doğrulanmış)' : '22 m (verified)'}</text>
+    <text x="278" y="179" text-anchor="middle" font-size="7.8" fill="#0E1E36">${tr ? 'Aç-Kapa · 1 Ada · 2 Ray' : 'Cut-and-cover · 1 Island'}</text>
+    <text x="278" y="190" text-anchor="middle" font-size="7.4" fill="#475569">${tr ? 'M1B üstünde (B2)' : 'Above M1B (B2)'}</text>
+
+    <!-- B2 Transfer Link to M2 Vision (right) -->
+    <rect x="358" y="152" width="86" height="36" rx="4" fill="#F0FDF4" stroke="#04783B" stroke-width="1.4" stroke-dasharray="4 2"/>
+    <text x="401" y="168" text-anchor="middle" font-size="8" font-weight="700" fill="#04783B">${tr ? 'M2 Aktarma' : 'M2 Link'}</text>
+    <text x="401" y="180" text-anchor="middle" font-size="7.4" fill="#475569">${tr ? 'B1/B2 koridoru' : 'B1/B2 corridor'}</text>
+    <line x1="350" y1="170" x2="358" y2="170" stroke="#04783B" stroke-width="2" stroke-dasharray="3 2"/>
+
+    ${shaftConnector(124, 122, 148, 'esc')}
+    ${shaftConnector(278, 122, 144, 'esc')}
+    ${shaftConnector(401, 122, 152, 'lift')}
+
+    <!-- B3 Level: Existing M1B Platform (left-center, ~28 m) + Laterally Adjacent M2 Vision (-27 m, right) -->
+    ${shaftConnector(124, 192, 224, 'esc')}
+    ${shaftConnector(154, 192, 224, 'lift')}
+    ${shaftConnector(401, 188, 224, 'lift')}
+
+    <rect x="68" y="224" width="194" height="58" rx="8" fill="#FEE2E2" stroke="#C8102E" stroke-width="2.2"/>
+    ${linePill(78, 233, 'M1B', '#C8102E', '#FFFFFF', 34)}
+    <text x="118" y="244" font-size="9" font-weight="700" fill="#0E1E36">${tr ? 'B3 · ~28 m (M3 altında)' : 'B3 · ~28 m (below M3)'}</text>
+    <text x="165" y="261" text-anchor="middle" font-size="7.9" fill="#0E1E36">${tr ? 'Aç-Kapa · 1 Ada Peronu · 2 Ray' : 'Cut-and-cover · 1 Island · 2 Tracks'}</text>
+    <text x="165" y="273" text-anchor="middle" font-size="7.4" fill="#475569">${tr ? 'Kesin metre yayımlanmamış' : 'Exact meters unpublished'}</text>
+
+    <rect x="278" y="224" width="166" height="58" rx="10" fill="#E8F5EE" stroke="#04783B" stroke-width="2.2" stroke-dasharray="5 3"/>
+    ${linePill(288, 233, 'M2', '#04783B')}
+    <text x="326" y="244" font-size="9" font-weight="700" fill="#0E1E36">${tr ? 'Vizyon · -27 m' : 'Vision · -27 m'}</text>
+    <text x="361" y="261" text-anchor="middle" font-size="7.9" fill="#0E1E36">${tr ? 'Yanal Bitişik (B3 kotu)' : 'Laterally Adjacent (B3)'}</text>
+    <text x="361" y="273" text-anchor="middle" font-size="7.4" fill="#475569">${tr ? '+13 m ray · 1 Ada Peronu' : '+13 m rail · 1 Island'}</text>
+
+    <text x="230" y="316" text-anchor="middle" font-size="8" fill="#475569">${tr ? 'Mevcut M3 (2013, 22 m) + M1B (2013, B3) + M2 Vizyon (-27 m yanal aktarma)' : 'Existing M3 (2013, 22 m) + M1B (2013, B3) + M2 Vision (-27 m lateral link)'}</text>
+  </svg>`;
+}
+
+export function buildStationStructureSvg(stationId, lang = 'tr') {
+  switch (stationId) {
+    case 'sanayi':
+      return buildSanayiSvg(lang);
+    case 'seyrantepe':
+      return buildSeyrantepeSvg(lang);
+    case 'alibeykoy-otogar':
+      return buildAlibeykoySvg(lang);
+    case 'circir':
+      return buildCircirSvg(lang);
+    case 'bosna-cukurcesme':
+      return buildBosnaSvg(lang);
+    case 'kirazli':
+      return buildKirazliSvg(lang);
+    default:
+      return '';
+  }
+}

@@ -1,5 +1,6 @@
 import { UI_TEXT, BRANCH_STATIONS, CONTEXT_STATIONS } from './data/stations.js';
 import { exportMapSVG, layoutExportLabels } from './export.js';
+import { STRUCTURE_STATION_IDS, STATION_STRUCTURES, buildStationStructureSvg } from './structures.js';
 
 const BASEMAPS = {
   osm: {
@@ -27,6 +28,7 @@ const state = {
   activeTab: 'station',
   profileMode: 'sular',
   elevDockOpen: false,
+  structureModalStationId: null,
   showContext: true,
   showViaduct: true,
   showLabels: true,
@@ -608,6 +610,7 @@ function renderStationPanel() {
   const profileActionMode = st.status === 'vision'
     ? 'vision'
     : (st.id === 'sular-idaresi' || st.id === 'alibeykoy-otogar' || st.id === 'circir' ? 'sular' : (st.id === 'atlas-vadi' ? 'cendere' : null));
+  const hasStructure = STRUCTURE_STATION_IDS.includes(st.id);
 
   container.innerHTML = `
     <div class="station-header-band">
@@ -646,6 +649,7 @@ function renderStationPanel() {
 
     <p class="station-note">${st.note[state.lang]}</p>
 
+    ${hasStructure ? `<button type="button" id="btn-station-structure" class="btn btn--primary btn--small">${txt.structViewBtn}</button>` : ''}
     ${profileActionMode ? `<button type="button" id="btn-station-profile" class="btn btn--secondary btn--small">${txt.openWideGraphBtn}</button>` : ''}
 
     <div class="transfers-section">
@@ -666,6 +670,10 @@ function renderStationPanel() {
       <button type="button" id="btn-next-st" class="btn btn--secondary" ${idx === BRANCH_STATIONS.length - 1 ? 'disabled' : ''}>${txt.nextStation}</button>
     </div>
   `;
+
+  document.getElementById('btn-station-structure')?.addEventListener('click', () => {
+    switchTab('structure');
+  });
 
   document.getElementById('btn-station-profile')?.addEventListener('click', () => {
     setElevDockOpen(true);
@@ -693,6 +701,137 @@ function renderStationPanel() {
   document.getElementById('btn-next-st')?.addEventListener('click', () => {
     if (idx < BRANCH_STATIONS.length - 1) selectStation(BRANCH_STATIONS[idx + 1].id, true);
   });
+}
+
+function buildStructureQuickChipsHtml(activeId, showHeading = true) {
+  const txt = t();
+  const chips = STRUCTURE_STATION_IDS.map((id) => {
+    const st = BRANCH_STATIONS.find((s) => s.id === id);
+    if (!st) return '';
+    const active = id === activeId;
+    return `<button type="button" class="structure-chip ${active ? 'is-active' : ''}" data-structure-station="${id}" aria-pressed="${active ? 'true' : 'false'}">${st.name}</button>`;
+  }).join('');
+
+  return `
+    <div class="structure-quick-block">
+      ${showHeading ? `<h3>${txt.structQuickHeading}</h3>` : ''}
+      <div class="structure-chips">${chips}</div>
+    </div>
+  `;
+}
+
+function buildStructureDetailsHtml(stationId) {
+  const txt = t();
+  const spec = STATION_STRUCTURES[stationId];
+  if (!spec) return '';
+  const lang = state.lang;
+  const exitsHtml = spec.exits[lang].map((ex) => `<li>${ex}</li>`).join('');
+
+  return `
+    <div class="structure-svg-wrap">
+      ${buildStationStructureSvg(stationId, lang)}
+    </div>
+
+    <div class="structure-legend">
+      <span class="structure-legend-item"><span class="struct-swatch" aria-hidden="true"></span>${txt.structLegendExisting}</span>
+      <span class="structure-legend-item"><span class="struct-swatch struct-swatch--planned" aria-hidden="true"></span>${txt.structLegendPlanned}</span>
+      <span class="structure-legend-item">${txt.structLegendEst}</span>
+    </div>
+
+    <dl class="structure-specs">
+      <div class="structure-spec-row">
+        <dt>${txt.structMethod}</dt>
+        <dd>${spec.method[lang]}</dd>
+      </div>
+      <div class="structure-spec-row">
+        <dt>${txt.structPlatforms}</dt>
+        <dd>${spec.platforms[lang]}</dd>
+      </div>
+      <div class="structure-spec-row">
+        <dt>${txt.structVertical}</dt>
+        <dd>${spec.vertical[lang]}</dd>
+      </div>
+      <div class="structure-spec-row">
+        <dt>${txt.structDepth}</dt>
+        <dd>${spec.depthSummary[lang]}</dd>
+      </div>
+    </dl>
+
+    <div class="structure-exits">
+      <h3>${txt.structExits}</h3>
+      <ul class="structure-exit-list">${exitsHtml}</ul>
+    </div>
+
+    <p class="station-note">${spec.note[lang]}</p>
+  `;
+}
+
+function renderStructurePanel() {
+  const container = document.getElementById('panel-structure');
+  if (!container) return;
+  const txt = t();
+  const st = state.selectedStationId
+    ? BRANCH_STATIONS.find((s) => s.id === state.selectedStationId)
+    : null;
+  const spec = st ? STATION_STRUCTURES[st.id] : null;
+
+  if (!spec) {
+    container.innerHTML = `
+      <div class="structure-empty">
+        <h3>${st ? `${st.name} · ${txt.structEmptyTitle}` : txt.structQuickHeading}</h3>
+        <p>${st ? txt.structEmptyBody : txt.structOverviewBody}</p>
+      </div>
+      ${buildStructureQuickChipsHtml(null, Boolean(st))}
+    `;
+  } else {
+    container.innerHTML = `
+      <div class="structure-header">
+        <div>
+          <h2 class="structure-title">${st.name}</h2>
+          <p class="structure-sub">M2 · ${st.seq} / ${BRANCH_STATIONS.length} · ${st.district[state.lang]}</p>
+        </div>
+        <button type="button" id="btn-expand-structure" class="btn btn--secondary btn--small">${txt.structExpand}</button>
+      </div>
+      ${buildStructureDetailsHtml(st.id)}
+      ${buildStructureQuickChipsHtml(st.id)}
+    `;
+
+    document.getElementById('btn-expand-structure')?.addEventListener('click', () => {
+      openStructureModal(st.id);
+    });
+  }
+
+  container.querySelectorAll('[data-structure-station]').forEach((btn) => {
+    btn.addEventListener('click', () => {
+      selectStation(btn.dataset.structureStation, true, 'structure');
+    });
+  });
+}
+
+function openStructureModal(stationId) {
+  const modal = document.getElementById('structure-modal');
+  const titleEl = document.getElementById('structure-modal-title');
+  const subEl = document.getElementById('structure-modal-sub');
+  const bodyEl = document.getElementById('structure-modal-body');
+  const st = BRANCH_STATIONS.find((s) => s.id === stationId);
+  if (!modal || !st || !STATION_STRUCTURES[stationId]) return;
+
+  state.structureModalStationId = stationId;
+  titleEl.textContent = st.name;
+  subEl.textContent = `M2 · ${st.seq} / ${BRANCH_STATIONS.length} · ${st.district[state.lang]}`;
+  bodyEl.innerHTML = buildStructureDetailsHtml(stationId);
+  modal.hidden = false;
+  document.getElementById('btn-close-structure-modal')?.focus();
+}
+
+function closeStructureModal(restoreFocus = true) {
+  const modal = document.getElementById('structure-modal');
+  if (!modal || modal.hidden) return;
+  modal.hidden = true;
+  state.structureModalStationId = null;
+  if (restoreFocus) {
+    document.getElementById('btn-expand-structure')?.focus();
+  }
 }
 
 /* ============================================================================
@@ -1139,26 +1278,33 @@ function setDrawerOpen(isOpen) {
 
 function switchTab(tab) {
   state.activeTab = tab;
-  const tabStation = document.getElementById('tab-station');
-  const tabViaduct = document.getElementById('tab-viaduct');
-  const panelStation = document.getElementById('panel-station');
-  const panelViaduct = document.getElementById('panel-viaduct');
-
-  const isStation = tab === 'station';
-  tabStation.classList.toggle('is-active', isStation);
-  tabStation.setAttribute('aria-selected', String(isStation));
-  panelStation.hidden = !isStation;
-
-  tabViaduct.classList.toggle('is-active', !isStation);
-  tabViaduct.setAttribute('aria-selected', String(!isStation));
-  panelViaduct.hidden = isStation;
+  const tabs = [
+    ['station', 'tab-station', 'panel-station'],
+    ['structure', 'tab-structure', 'panel-structure'],
+    ['viaduct', 'tab-viaduct', 'panel-viaduct']
+  ];
+  tabs.forEach(([key, tabId, panelId]) => {
+    const isActive = tab === key;
+    const tabEl = document.getElementById(tabId);
+    const panelEl = document.getElementById(panelId);
+    if (tabEl) {
+      tabEl.classList.toggle('is-active', isActive);
+      tabEl.setAttribute('aria-selected', String(isActive));
+    }
+    if (panelEl) {
+      panelEl.hidden = !isActive;
+    }
+  });
+  if (tab === 'structure') renderStructurePanel();
 }
 
-function selectStation(stationId, flyTo = true) {
+function selectStation(stationId, flyTo = true, targetTab = null) {
   state.selectedStationId = stationId;
   setDrawerOpen(true);
-  switchTab('station');
+  const nextTab = targetTab || (state.activeTab === 'structure' ? 'structure' : 'station');
+  switchTab(nextTab);
   renderStationPanel();
+  renderStructurePanel();
   renderStripDiagram();
   if (state.elevDockOpen) renderFullElevationDock();
 
@@ -1262,6 +1408,7 @@ function applyTranslations() {
   document.getElementById('btn-lang').textContent = txt.langSwitch;
   document.getElementById('btn-close-drawer').setAttribute('aria-label', txt.closePanel);
   document.getElementById('btn-close-elev').setAttribute('aria-label', txt.elevDockClose);
+  document.getElementById('btn-close-structure-modal').setAttribute('aria-label', txt.structCloseModal);
   document.getElementById('btn-toggle-controls').setAttribute('aria-label', txt.expandControls);
 
   const summary = document.getElementById('route-summary');
@@ -1278,8 +1425,10 @@ function applyTranslations() {
     renderMapLayers();
     renderStripDiagram();
     renderStationPanel();
+    renderStructurePanel();
     renderViaductProfilePanel();
     if (state.elevDockOpen) renderFullElevationDock();
+    if (state.structureModalStationId) openStructureModal(state.structureModalStationId);
   }
 }
 
@@ -1328,13 +1477,20 @@ function wireEvents() {
   });
 
   document.getElementById('tab-station').addEventListener('click', () => switchTab('station'));
+  document.getElementById('tab-structure').addEventListener('click', () => switchTab('structure'));
   document.getElementById('tab-viaduct').addEventListener('click', () => switchTab('viaduct'));
   document.getElementById('btn-close-drawer').addEventListener('click', () => setDrawerOpen(false));
   document.getElementById('btn-open-drawer').addEventListener('click', () => setDrawerOpen(true));
+  document.getElementById('btn-close-structure-modal').addEventListener('click', () => closeStructureModal(true));
+  document.querySelectorAll('[data-close-structure-modal]').forEach((el) => {
+    el.addEventListener('click', () => closeStructureModal(true));
+  });
 
   document.addEventListener('keydown', (e) => {
     if (e.key === 'Escape') {
-      if (state.elevDockOpen) {
+      if (state.structureModalStationId) {
+        closeStructureModal(true);
+      } else if (state.elevDockOpen) {
         setElevDockOpen(false);
         document.getElementById('btn-elev-graph').focus();
       } else {
