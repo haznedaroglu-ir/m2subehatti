@@ -6,9 +6,30 @@
 
 ![M2 Sanayi Mahallesi - Çırçır (+ Kirazlı Vizyon) 14 istasyonlu hat şeması](assets/hat-semasi-tr.svg)
 
-İstanbul M2 şube hattının (Sanayi Mahallesi - Seyrantepe) Çırçır'a uzatılmasına yönelik İBB projesini ve Çırçır'dan Bağcılar Çiftlik üzerinden Kirazlı'ya uzanan kişisel vizyon etabını OpenStreetMap üzerinde gösteren etkileşimli web haritası.
+İstanbul M2 şube hattının (Sanayi Mahallesi - Seyrantepe) Çırçır'a uzatılmasına yönelik İBB projesini ve Çırçır'dan Kirazlı'ya uzanan kişisel vizyon etabını OpenStreetMap üzerinde gösteren etkileşimli web haritası.
 
 Harita, Metro İstanbul'un hat renklerini ve araç içi hat şeması düzenini temel alır. Gerçek istasyon koordinatları, OpenStreetMap raylı sistem geometrileri ve Copernicus / EU-DEM zemin yükseklikleriyle hazırlanmıştır.
+
+## Neden?
+
+Açıklayayım birkaç sebeple;
+
+**1) GOP:** Gaziosmanpaşa Meydan, 400 binden fazla insanın yaşadığı Gaziosmanpaşa ilçesi için paha biçilemez bir merkez, ayrıca gayet büyük bir İETT peronu. Bu yüzden, buraya sağlanacak herhangi bir raylı sistem (hele M2 gibi bir metro hattına bağlantı sağlayan) bu kişilerin ulaşım sorununu büyük oranda çözecektir.
+
+**2) Vadistanbul:** (Her ne kadar yanlış yapılmış olsa da) Vadistanbul hem ofislerin hem de konutların hallice bulunduğu bir yer. Çift yönlü insan trafiği fazla olduğundan bu bölgenin kırık dökük 2013 Temsalar ve F3 hattıyla yetinmesi imkansız. (ve bunu görüyoruz) Bu yüzden hem [İBB'nin projesi olan İTÜ-Kağıthane Metro hattının](https://www.metro.istanbul/Hatlarimiz/ProjeHalindekiHatlar?projeInsaat=1&q=18) hem de bu projenin eklenmesiyle bu bölgenin ulaşım problemlerini büyük oranda rahatlacaktır.
+
+**3) Bu hattın geçtiği yerlerin nüfus yoğunluğu:** Bu vizyondaki bazı istasyonların bulundukları mahallelerin nüfus yoğunluklarını tablolaştıracak olursam;
+
+| İstasyon | Hizmet edilen mahalleler | Sırasıyla km² yoğunlukları (yaklaşık) |
+|---|---|---|
+| Sular İdaresi-Osmanpaşa | Kağıthane ilçesi: Merkez ve Nurtepe | 15630, 33951 |
+| Gaziosmanpaşa | Gaziosmanpaşa ilçesi: Merkez, Sarıgöl, Şemsipaşa, Yenidoğan / Eyüpsultan ilçesi: Rami Yeni | 35625, 41569, 69425, 23796, 28999 |
+| Esenler Belediye | Esenler ilçesi: Birlik, Atışalanı, Tuna, Turgut Reis | 42128, 53027, 42803, 71128 (😮) |
+| Bağcılar Çiftlik | Bağcılar ilçesi: Kemalpaşa, Fevzi Çakmak, Sancaktepe, Yavuz Selim, Fatih | 54725, 44604, 47804, 41932, 59628 |
+
+_Kaynak: Endeksa_
+
+Bu tablodan anlaşılabileceği gibi, nüfus yoğunluğu böyle astronomik olan yerlerin herhangi bir raylı sistemden mahrum bırakılması kentsel suça çok yakın bir olgudur.
 
 ## Hat yapısı
 
