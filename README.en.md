@@ -10,6 +10,29 @@ Interactive web map built on OpenStreetMap showing the İBB project to extend Is
 
 The map follows Metro İstanbul's line color palette and in-train linear strip diagram layout. It is built with real station coordinates, OpenStreetMap rail geometries, and Copernicus / EU-DEM terrain elevations.
 
+## Why?
+
+Let me explain with a few reasons:
+
+**1) GOP (Gaziosmanpaşa):** Gaziosmanpaşa Square is an irreplaceable hub for the Gaziosmanpaşa district, home to over 400,000 people, and it also hosts a sizeable İETT bus terminal. Any rail connection here (especially one linking straight into a major metro line like M2) would solve a huge share of the area's daily transit problem.
+
+**2) Vadistanbul:** (As badly planned as it was) Vadistanbul packs a substantial mix of offices and housing. Because it generates heavy two-way foot traffic, expecting the area to get by on beat-up 2013 Temsa buses and the F3 funicular alone is impossible (and we can already see it). Adding both [İBB's planned İTÜ-Kağıthane Metro line](https://www.metro.istanbul/Hatlarimiz/ProjeHalindekiHatlar?projeInsaat=1&q=18) and this corridor would take a massive load off the area's transit bottlenecks.
+
+**3) Population density along the corridor:** Putting the neighborhood population densities around several stations in this vision into a table:
+
+| Station | Neighborhoods served | Approx. density per km² (in order) |
+|---|---|---|
+| Sular İdaresi-Osmanpaşa | Kağıthane district: Merkez and Nurtepe | 15630*, 33951 |
+| Gaziosmanpaşa | Gaziosmanpaşa district: Merkez, Sarıgöl, Şemsipaşa, Yenidoğan / Eyüpsultan district: Rami Yeni | 35625, 41569, 69425, 23796, 28999 |
+| Esenler Belediye | Esenler district: Birlik, Atışalanı, Tuna, Turgut Reis | 42128, 53027, 42803, 71128 (😮) |
+| Bağcılar Çiftlik | Bağcılar district: Kemalpaşa, Fevzi Çakmak, Sancaktepe, Yavuz Selim, Fatih | 54725, 44604, 47804, 41932, 59628 |
+
+_* For some reason, the administrative boundary of Kağıthane Merkez includes roughly 2-3 km² of completely uninhabited land. The actual density of the inhabited part is closer to 30000._
+
+_Source: Endeksa_
+
+As this table makes clear, leaving areas with population densities this astronomical without any rail transit is borderline urban crime.
+
 ## Corridor structure
 
 The full corridor is 18.84 km long with 14 stations. Its two phases are clearly separated on both the map and the elevation profile:
