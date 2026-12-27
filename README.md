@@ -27,7 +27,7 @@ Açıklayayım birkaç sebeple;
 | Esenler Belediye | Esenler ilçesi: Birlik, Atışalanı, Tuna, Turgut Reis | 42128, 53027, 42803, 71128 (😮) |
 | Bağcılar Çiftlik | Bağcılar ilçesi: Kemalpaşa, Fevzi Çakmak, Sancaktepe, Yavuz Selim, Fatih | 54725, 44604, 47804, 41932, 59628 |
 
-_* Kağıthane Merkez Mahallesinin sınırı nedense yaklaşık 2-3km² kadar hiç nüfusu olmayan bir parçası vardır. Yaşanılan alanın nüfus yoğunluğu 30000'e daha yakındır._
+_* Kağıthane Merkez Mahallesinin sınırı nedense yaklaşık 2-3km² kadar hiç nüfusu olmayan bir parça barındırır. Yaşanılan alanın nüfus yoğunluğu 30000'e daha yakındır._
 _Kaynak: Endeksa_
 
 Bu tablodan anlaşılabileceği gibi, nüfus yoğunluğu böyle astronomik olan yerlerin herhangi bir raylı sistemden mahrum bırakılması kentsel suça çok yakın bir olgudur.
