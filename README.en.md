@@ -4,6 +4,8 @@
 
 ## STATUS: STATION STRUCTURES BEING DESIGNED / COMPILED (1/3)
 
+![M2 Sanayi Mahallesi - Çırçır (+ Kirazlı Vision) 14-station linear strip diagram](assets/hat-semasi-en.svg)
+
 Interactive web map built on OpenStreetMap showing the İBB project to extend Istanbul's M2 branch line (Sanayi Mahallesi - Seyrantepe) to Çırçır, alongside a personal Vision Extension continuing from Çırçır via Bağcılar Çiftlik to Kirazlı.
 
 The map follows Metro İstanbul's line color palette and in-train linear strip diagram layout. It is built with real station coordinates, OpenStreetMap rail geometries, and Copernicus / EU-DEM terrain elevations.

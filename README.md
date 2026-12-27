@@ -3,6 +3,9 @@
 **Türkçe** | [English](README.en.md) | [İstasyon Yapıları (Etap 1/3)](istasyonyapilari/istasyon-yapilari-tr.md)
 
 ## DURUM: İSTASYON YAPILARI TASARLANIYOR/TOPLANIYOR 1/3
+
+![M2 Sanayi Mahallesi - Çırçır (+ Kirazlı Vizyon) 14 istasyonlu hat şeması](assets/hat-semasi-tr.svg)
+
 İstanbul M2 şube hattının (Sanayi Mahallesi - Seyrantepe) Çırçır'a uzatılmasına yönelik İBB projesini ve Çırçır'dan Bağcılar Çiftlik üzerinden Kirazlı'ya uzanan kişisel vizyon etabını OpenStreetMap üzerinde gösteren etkileşimli web haritası.
 
 Harita, Metro İstanbul'un hat renklerini ve araç içi hat şeması düzenini temel alır. Gerçek istasyon koordinatları, OpenStreetMap raylı sistem geometrileri ve Copernicus / EU-DEM zemin yükseklikleriyle hazırlanmıştır.
