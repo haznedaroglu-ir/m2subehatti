@@ -1,0 +1,155 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" style="font-family: Inter, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;" viewBox="0 0 460 330" width="460" height="330" role="img" aria-label="Kirazlı M3, M1B ve Vizyon M2 aktarma merkezi yapı kesiti">
+    <rect x="0" y="0" width="460" height="60" fill="#F8FAFC"/>
+    <rect x="0" y="60" width="460" height="270" fill="#EDF2F7"/>
+    <line x1="0" y1="60" x2="460" y2="60" stroke="#64748B" stroke-width="2"/>
+
+    <g>
+    <line x1="58" y1="60" x2="446" y2="60" stroke="#CBD5E1" stroke-width="0.9" stroke-dasharray="3 3"/>
+    <text x="52" y="56" text-anchor="end" font-size="9.5" font-weight="700" fill="#0E1E36" font-family="IBM Plex Mono, monospace">Z</text>
+    <text x="52" y="71" text-anchor="end" font-size="7.8" fill="#475569" font-family="IBM Plex Mono, monospace">+40m</text>
+  </g>
+    <g>
+    <line x1="58" y1="106" x2="446" y2="106" stroke="#CBD5E1" stroke-width="0.9" stroke-dasharray="3 3"/>
+    <text x="52" y="109" text-anchor="end" font-size="9.5" font-weight="700" fill="#0E1E36" font-family="IBM Plex Mono, monospace">B1</text>
+    
+  </g>
+    <g>
+    <line x1="58" y1="172" x2="446" y2="172" stroke="#CBD5E1" stroke-width="0.9" stroke-dasharray="3 3"/>
+    <text x="52" y="175" text-anchor="end" font-size="9.5" font-weight="700" fill="#0E1E36" font-family="IBM Plex Mono, monospace">B2</text>
+    <text x="52" y="185" text-anchor="end" font-size="7.8" fill="#475569" font-family="IBM Plex Mono, monospace">22m</text>
+  </g>
+    <g>
+    <line x1="58" y1="252" x2="446" y2="252" stroke="#CBD5E1" stroke-width="0.9" stroke-dasharray="3 3"/>
+    <text x="52" y="255" text-anchor="end" font-size="9.5" font-weight="700" fill="#0E1E36" font-family="IBM Plex Mono, monospace">B3</text>
+    <text x="52" y="265" text-anchor="end" font-size="7.8" fill="#475569" font-family="IBM Plex Mono, monospace">~28m</text>
+  </g>
+
+    <g>
+    <rect x="78" y="49" width="20" height="11" rx="2" fill="#0E1E36"/>
+    <path d="M85,53 L88,57 L91,53" fill="none" stroke="#FFFFFF" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/>
+    <text x="88" y="44" text-anchor="middle" font-size="8.8" font-weight="700" fill="#0E1E36">Engelliler S.</text>
+  </g>
+    <g>
+    <rect x="154" y="49" width="20" height="11" rx="2" fill="#0E1E36"/>
+    <path d="M161,53 L164,57 L167,53" fill="none" stroke="#FFFFFF" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/>
+    <text x="164" y="44" text-anchor="middle" font-size="8.8" font-weight="700" fill="#0E1E36">Kirazlı Mh.</text>
+  </g>
+    <g>
+    <rect x="234" y="49" width="20" height="11" rx="2" fill="#0E1E36"/>
+    <path d="M241,53 L244,57 L247,53" fill="none" stroke="#FFFFFF" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/>
+    <text x="244" y="44" text-anchor="middle" font-size="8.8" font-weight="700" fill="#0E1E36">A. Yesevi</text>
+  </g>
+    <g>
+    <rect x="306" y="49" width="20" height="11" rx="2" fill="#0E1E36"/>
+    <path d="M313,53 L316,57 L319,53" fill="none" stroke="#FFFFFF" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/>
+    <text x="316" y="44" text-anchor="middle" font-size="8.8" font-weight="700" fill="#0E1E36">Mevlana</text>
+  </g>
+    <g>
+    <rect x="382" y="49" width="20" height="11" rx="2" fill="#0E1E36"/>
+    <path d="M389,53 L392,57 L395,53" fill="none" stroke="#FFFFFF" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/>
+    <text x="392" y="44" text-anchor="middle" font-size="8.8" font-weight="700" fill="#0E1E36">K. Karabekir</text>
+  </g>
+
+    <!-- Daylight Skylights (galeri boşluğu) -->
+    <polygon points="140,60 156,60 162,84 134,84" fill="#FEF9C3" opacity="0.75"/>
+    <polygon points="300,60 316,60 322,84 294,84" fill="#FEF9C3" opacity="0.75"/>
+
+    <!-- Shared B1 Concourse with Skylights &amp; Underpass -->
+    <rect x="68" y="84" width="376" height="38" rx="4" fill="#FFFFFF" stroke="#0E1E36" stroke-width="1.6"/>
+    <text x="256" y="100" text-anchor="middle" font-size="9.4" font-weight="700" fill="#0E1E36">Ortak B1 Bilet Holleri &amp; Altgeçit (2 Gün Işığı Galerisi)</text>
+    <text x="256" y="113" text-anchor="middle" font-size="7.8" fill="#475569">5 giriş tüm hatlara ortak · M3: 12 YM, 3 As. · M1B: 12 YM, 2 As.</text>
+
+    <g>
+    <line x1="88" y1="60" x2="88" y2="84" stroke="#334155" stroke-width="1.5" stroke-dasharray="2.5 2"/>
+    <circle cx="88" cy="60" r="2.2" fill="#334155"/>
+    <circle cx="88" cy="84" r="2.2" fill="#334155"/>
+  </g>
+    <g>
+    <line x1="244" y1="60" x2="244" y2="84" stroke="#334155" stroke-width="1.5" stroke-dasharray="2.5 2"/>
+    <circle cx="244" cy="60" r="2.2" fill="#334155"/>
+    <circle cx="244" cy="84" r="2.2" fill="#334155"/>
+  </g>
+    <g>
+    <line x1="392" y1="60" x2="392" y2="84" stroke="#334155" stroke-width="1.5" stroke-dasharray="2.5 2"/>
+    <circle cx="392" cy="60" r="2.2" fill="#334155"/>
+    <circle cx="392" cy="84" r="2.2" fill="#334155"/>
+  </g>
+
+    <!-- B2 Level: M1B Mezzanine (left) + Free Transfer Corridor + Existing M3 Platform (22 m, middle) -->
+    <rect x="68" y="148" width="112" height="44" rx="4" fill="#FFFFFF" stroke="#C8102E" stroke-width="1.5"/>
+    <text x="124" y="166" text-anchor="middle" font-size="8.6" font-weight="700" fill="#0E1E36">M1B Arakat (B2)</text>
+    <text x="124" y="180" text-anchor="middle" font-size="7.5" fill="#475569">Ücretsiz aktarma</text>
+
+    <!-- Free transfer bridge at B2 -->
+    <line x1="180" y1="170" x2="206" y2="170" stroke="#0E1E36" stroke-width="3"/>
+
+    <!-- Existing M3 Platform at B2 (22 m verified) -->
+    <rect x="206" y="144" width="144" height="52" rx="8" fill="#E0F4FC" stroke="#0086B3" stroke-width="2.2"/>
+    <g>
+    <rect x="214" y="152" width="28" height="15" rx="3" fill="#00A9E0"/>
+    <text x="228" y="163" text-anchor="middle" font-size="9.2" font-weight="700" fill="#0E1E36">M3</text>
+  </g>
+    <text x="248" y="163" font-size="9" font-weight="700" fill="#0E1E36">22 m (doğrulanmış)</text>
+    <text x="278" y="179" text-anchor="middle" font-size="7.8" fill="#0E1E36">Aç-Kapa · 1 Ada · 2 Ray</text>
+    <text x="278" y="190" text-anchor="middle" font-size="7.4" fill="#475569">M1B üstünde (B2)</text>
+
+    <!-- B2 Transfer Link to M2 Vision (right) -->
+    <rect x="358" y="152" width="86" height="36" rx="4" fill="#F0FDF4" stroke="#04783B" stroke-width="1.4" stroke-dasharray="4 2"/>
+    <text x="401" y="168" text-anchor="middle" font-size="8" font-weight="700" fill="#04783B">M2 Aktarma</text>
+    <text x="401" y="180" text-anchor="middle" font-size="7.4" fill="#475569">B1/B2 koridoru</text>
+    <line x1="350" y1="170" x2="358" y2="170" stroke="#04783B" stroke-width="2" stroke-dasharray="3 2"/>
+
+    <g>
+    <line x1="124" y1="122" x2="124" y2="148" stroke="#334155" stroke-width="1.5" stroke-dasharray="2.5 2"/>
+    <circle cx="124" cy="122" r="2.2" fill="#334155"/>
+    <circle cx="124" cy="148" r="2.2" fill="#334155"/>
+  </g>
+    <g>
+    <line x1="278" y1="122" x2="278" y2="144" stroke="#334155" stroke-width="1.5" stroke-dasharray="2.5 2"/>
+    <circle cx="278" cy="122" r="2.2" fill="#334155"/>
+    <circle cx="278" cy="144" r="2.2" fill="#334155"/>
+  </g>
+    <g>
+    <line x1="401" y1="122" x2="401" y2="152" stroke="#04783B" stroke-width="2.2" />
+    <circle cx="401" cy="122" r="2.2" fill="#04783B"/>
+    <circle cx="401" cy="152" r="2.2" fill="#04783B"/>
+  </g>
+
+    <!-- B3 Level: Existing M1B Platform (left-center, ~28 m) + Laterally Adjacent M2 Vision (-27 m, right) -->
+    <g>
+    <line x1="124" y1="192" x2="124" y2="224" stroke="#334155" stroke-width="1.5" stroke-dasharray="2.5 2"/>
+    <circle cx="124" cy="192" r="2.2" fill="#334155"/>
+    <circle cx="124" cy="224" r="2.2" fill="#334155"/>
+  </g>
+    <g>
+    <line x1="154" y1="192" x2="154" y2="224" stroke="#04783B" stroke-width="2.2" />
+    <circle cx="154" cy="192" r="2.2" fill="#04783B"/>
+    <circle cx="154" cy="224" r="2.2" fill="#04783B"/>
+  </g>
+    <g>
+    <line x1="401" y1="188" x2="401" y2="224" stroke="#04783B" stroke-width="2.2" />
+    <circle cx="401" cy="188" r="2.2" fill="#04783B"/>
+    <circle cx="401" cy="224" r="2.2" fill="#04783B"/>
+  </g>
+
+    <rect x="68" y="224" width="194" height="58" rx="8" fill="#FEE2E2" stroke="#C8102E" stroke-width="2.2"/>
+    <g>
+    <rect x="78" y="233" width="34" height="15" rx="3" fill="#C8102E"/>
+    <text x="95" y="244" text-anchor="middle" font-size="9.2" font-weight="700" fill="#FFFFFF">M1B</text>
+  </g>
+    <text x="118" y="244" font-size="9" font-weight="700" fill="#0E1E36">B3 · ~28 m (M3 altında)</text>
+    <text x="165" y="261" text-anchor="middle" font-size="7.9" fill="#0E1E36">Aç-Kapa · 1 Ada Peronu · 2 Ray</text>
+    <text x="165" y="273" text-anchor="middle" font-size="7.4" fill="#475569">Kesin metre yayımlanmamış</text>
+
+    <rect x="278" y="224" width="166" height="58" rx="10" fill="#E8F5EE" stroke="#04783B" stroke-width="2.2" stroke-dasharray="5 3"/>
+    <g>
+    <rect x="288" y="233" width="32" height="15" rx="3" fill="#04783B"/>
+    <text x="304" y="244" text-anchor="middle" font-size="9.2" font-weight="700" fill="#FFFFFF">M2</text>
+  </g>
+    <text x="326" y="244" font-size="9" font-weight="700" fill="#0E1E36">Vizyon · -27 m</text>
+    <text x="361" y="261" text-anchor="middle" font-size="7.9" fill="#0E1E36">Yanal Bitişik (B3 kotu)</text>
+    <text x="361" y="273" text-anchor="middle" font-size="7.4" fill="#475569">+13 m ray · 1 Ada Peronu</text>
+
+    <text x="230" y="316" text-anchor="middle" font-size="8" fill="#475569">Mevcut M3 (2013, 22 m) + M1B (2013, B3) + M2 Vizyon (-27 m yanal aktarma)</text>
+  </svg>

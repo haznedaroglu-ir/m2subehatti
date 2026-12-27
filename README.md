@@ -1,5 +1,7 @@
 # M2 Sanayi Mahallesi - Çırçır (+ Kirazlı Vizyon, M15) Haritası
 
+**Türkçe** | [English](README.en.md) | [İstasyon Yapıları (Etap 1/3)](istasyonyapilari/istasyon-yapilari-tr.md)
+
 ## DURUM: İSTASYON YAPILARI TASARLANIYOR/TOPLANIYOR 1/3
 İstanbul M2 şube hattının (Sanayi Mahallesi - Seyrantepe) Çırçır'a uzatılmasına yönelik İBB projesini ve Çırçır'dan Bağcılar Çiftlik üzerinden Kirazlı'ya uzanan kişisel vizyon etabını OpenStreetMap üzerinde gösteren etkileşimli web haritası.
 
@@ -63,7 +65,7 @@ Vizyon Uzatmasında Vialand güneyindeki vadi tabanı 33 m kotuna iner ve hemen 
 - OSM ve Uydu (Esri World Imagery) altlık geçişi ile aktarma hatları, viyadük/kot etiketleri ve istasyon isimleri için ayrı katman anahtarları.
 - Alt şeritte 14 istasyonlu Metro İstanbul hat şeması (İBB bölümü kesintisiz, Vizyon bölümü kesikli) ve haritayla eşzamanlı odaklanma.
 - Üst çubuktan açılıp kapanabilen 18,84 km tam hat yükseklik grafiği (İBB proje kısmı kesintisiz, Vizyon Uzatması noktalı; grafikteki istasyonlara tıklandığında harita o istasyona gider).
-- Sağ panelde istasyon detay kartları (mesafeler, DEM ve ray kotu, aktarmalar, kopyalanabilir WGS84 koordinatları) ve üç ayrı yakınlaştırılmış boykesit görünümü (Sular - Alibeyköy, Vialand - Kirazlı, Cendere).
+- Sağ panelde istasyon detay kartları (mesafeler, DEM ve ray kotu, aktarmalar, kopyalanabilir WGS84 koordinatları), ilk 6 mevcut/aktarma istasyonunun düşey yapı kesitlerini ve büyütülebilir penceresini gösteren `Yapı` sekmesi (tasarım gerekçeleri için bkz. [İstasyon Yapıları](istasyonyapilari/istasyon-yapilari-tr.md)) ve üç ayrı yakınlaştırılmış boykesit görünümü (Sular - Alibeyköy, Vialand - Kirazlı, Cendere).
 - Türkçe / İngilizce dil değişimi ve koridora ölçekli OSM altlıklı, çakışmasız etiket yerleşimli vektörel SVG dışa aktarımı.
 
 ## Yerel çalıştırma
@@ -80,12 +82,14 @@ Ardından tarayıcıda `http://localhost:4173` adresini açın.
 
 | Dosya | Görevi |
 |---|---|
-| `index.html` | Sayfa iskeleti, üst araç çubuğu, katman/detay panelleri, yükseklik grafiği ve alt hat şeması |
+| `index.html` | Sayfa iskeleti, üst araç çubuğu, katman/detay panelleri, yapı kesit penceresi, yükseklik grafiği ve alt hat şeması |
 | `styles.css` | Metro İstanbul renk paleti, WCAG AA kontrast ayarları ve mobil uyumlu yerleşim |
-| `app.js` | Leaflet harita denetimi, viyadük ayakları ve portallar, etkileşimli yükseklik grafiği ve boykesitler |
+| `app.js` | Leaflet harita denetimi, viyadük ayakları ve portallar, etkileşimli yükseklik grafiği, yapı sekmesi ve boykesitler |
+| `structures.js` | Etap 1/3 kapsamındaki 6 mevcut/aktarma istasyonu için düşey yapı kesiti SVG üreteçleri ve teknik veriler |
 | `export.js` | Koridora ölçekli OSM altlıklı ve çakışma önleyici etiket yerleşimli vektörel SVG dışa aktarımı |
 | `data/stations.js` | 14 şube/vizyon istasyonu, aktarma istasyonları ve TR/EN arayüz metinleri |
 | `data/geometry.json` | OpenStreetMap raylı sistem geometrileri, eğri koordinatları ve Copernicus / EU-DEM profili |
+| `istasyonyapilari/` | Etap 1/3 için bağımsız dışa aktarılmış istasyon kesiti SVG dosyaları ile Türkçe ve İngilizce tasarım gerekçesi belgeleri |
 
 ## Kaynaklar
 
