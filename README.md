@@ -87,10 +87,34 @@ Ardından tarayıcıda `http://localhost:4173` adresini açın.
 | `data/stations.js` | 14 şube/vizyon istasyonu, aktarma istasyonları ve TR/EN arayüz metinleri |
 | `data/geometry.json` | OpenStreetMap raylı sistem geometrileri, eğri koordinatları ve Copernicus / EU-DEM profili |
 
-## Veri kaynakları
+## Kaynaklar
 
-- Mevcut raylı sistem hatları ve istasyon konumları: OpenStreetMap katkıda bulunanları (Overpass API)
-- Zemin yükseklik profili: Open-Meteo Copernicus DEM ve EU-DEM 25 m
+### ÇED süreci ve İBB / Metro İstanbul raporları
+
+- [T.C. Çevre, Şehircilik ve İklim Değişikliği Bakanlığı e-ÇED Duyuru Sistemi](https://eced-duyuru.csb.gov.tr/eced-prod/duyurular.xhtml) (Arama kaydı: `Seyrantepe-Alibeyköy Cep Otogarı Raylı Sistem Hattı` Proje Tanıtım Dosyası / ÇED süreci; doğrudan statik PDF bağlantısı sunmadığından portal üzerinden sorgulanır.)
+- [Bloomberg HT (29 Kasım 2017): Seyrantepe-Alibeyköy Cep Otogarı Raylı Sistem Hattı ÇED özeti](https://www.bloomberght.com/istanbul-a-yeni-metro-hatti-geliyor-2074101) (6,8 km güzergah, Cendere viyadüğü, Alibeyköy Cep Otogarı yüzey geçişi ve Çırçır 42 m tasarım derinliği.)
+- [Yeni Şafak (29 Kasım 2017): ÇED güzergahı, NATO/BOTAŞ koruma bantları ve Büyük İstanbul Tüneli rezerv alanı notu](https://www.yenisafak.com/ekonomi/istanbula-yeni-metro-hatti-geliyor-2853528)
+- [Emlakta Son Dakika (1 Aralık 2017): Seyrantepe-Alibeyköy Cep Otogarı ÇED/PTD teknik özeti](https://www.emlaktasondakika.com/guncel/seyrantepe-alibeykoy-cep-otogari-arasi-metro-geliyor-130316.html)
+- [İBB Uygulamaya Esas Kesin Proje Hizmetleri İhale Kaydı (2016/148831)](https://www.protokol.org.tr/ihaleler/2016/148831)
+- [Metro İstanbul: İstanbul Raylı Sistemler 2030 Vizyon Haritası (PDF)](https://www.metro.istanbul/Content/assets/uploaded/%C4%B0stanbul%20Rayl%C4%B1%20Sistemler%202030%20Vizyon%20Haritas%C4%B1.pdf)
+- [İBB 2017 Faaliyet Raporu (PDF)](https://uploads.ibb.istanbul/uploads/faaliyet_raporu_2017_e229e2ac7e.pdf) ve [İBB 2024 Faaliyet Raporu (PDF)](https://uploads.ibb.istanbul/uploads/2024_Faaliyet_Raporu_070c1cd7ad.pdf)
+
+### İstasyon yapıları ve mevcut hat verileri
+
+- [Raylı Sistemler Açık Veri Tablosu (raylisistem.github.io)](https://raylisistem.github.io/) (M7 Çırçır 29 m yapısal derinlik, genişlik ve alan verileri.)
+- Vikipedi istasyon ve hat teknik tabloları: [M2 (İstanbul Metrosu)](https://tr.wikipedia.org/wiki/M2_(%C4%B0stanbul_Metrosu)), [M3 (İstanbul Metrosu)](https://tr.wikipedia.org/wiki/M3_(%C4%B0stanbul_Metrosu)) (Kirazlı M3 22 m derinlik), [M7 (İstanbul Metrosu)](https://tr.wikipedia.org/wiki/M7_(%C4%B0stanbul_Metrosu)) (Çırçır M7 29 m derinlik) ve [İstanbul'da proje aşamasındaki raylı sistem hatları](https://tr.wikipedia.org/wiki/%C4%B0stanbul%27da_proje_a%C5%9Famas%C4%B1ndaki_rayl%C4%B1_sistem_hatlar%C4%B1)
+
+### 14 Ekim 2026 taşkın ve hidrolik raporları
+
+- [Datagrafya: Su, Unutulan Yolunu Hatırladı (14 Ekim 2026 İstanbul Sağanağı)](https://datagrafya.org/calismalar/istanbul-sel-2026) (Copernicus DEM, D8 drenaj ağı, gömülü dere yatakları ve Ayazağa/Cendere +3 m HAND taşkın senaryosu.)
+- [Bianet (21 Ekim 2026): İklim kriziyle birlikte İstanbul'da sel riski büyüyor](https://bianet.org/haber/iklim-kriziyle-birlikte-istanbul-da-sel-riski-buyuyor-324647) (İBB AKOM 277,1 kg/m² yağış verisi, Valilik hasar bilançosu ve İTÜ Prof. Dr. Barış Önol değerlendirmesi.)
+- [TRT Haber (15 Ekim 2026): 14 Ekim İstanbul sağanağı ve Kağıthane Deresi taşkın raporu](https://www.trthaber.com/haber/turkiye/istanbulu-saganak-vurdu-yollar-gole-dondu-araclar-suya-gomuldu-960146.html)
+- [Sentinel Asia (14 Ekim 2026): Flood in Istanbul, Turkey uydu izleme kaydı](https://sentinel-asia.org/EO/2026/article20261014TR.html)
+
+### Harita ve yükseklik verileri
+
+- Mevcut raylı sistem hatları ve istasyon konumları: [OpenStreetMap](https://www.openstreetmap.org/) katkıda bulunanları (Overpass API)
+- Zemin yükseklik profili: [Open-Meteo Copernicus DEM](https://open-meteo.com/en/docs/elevation-api) ve [EU-DEM 25 m (OpenTopoData)](https://www.opentopodata.org/datasets/eudem/)
 - Harita altlıkları: OpenStreetMap, Esri World Imagery
 
 ## Lisans
