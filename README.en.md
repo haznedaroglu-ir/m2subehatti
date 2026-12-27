@@ -36,7 +36,7 @@ For network context, existing M1B, M2 mainline, M3, M7 (Mecidiyeköy - Mahmutbey
 | 13 | Bağcılar Çiftlik | Vision | Underground | 41 m | +16 m | -25 m | - |
 | 14 | Kirazlı | Vision | Underground | 40 m | +13 m | -27 m | M1B, M3 |
 
-_* Atlas Üniversitesi-Vadi was not a station in the original 2017 İBB project because Atlas University was founded in 2018. It is included as a station here to reflect current corridor demand (the viaduct crossing itself is already in the ÇED report). To keep the viaduct clear of Yönder Schools Vadistanbul Campus and the Namlı Vadi building on the opposite side of the stream, the alignment must pass through [Point 1](https://maps.app.goo.gl/RXC7D3EWtToAMJtW6) and [Point 2](https://maps.app.goo.gl/P5m87sc3uzuhWBxF7), with the platform centered on Point 2._
+_* Atlas Üniversitesi-Vadi was not a station in the original 2017 İBB project because Atlas University was founded in 2018. It is included as a station here to reflect current corridor demand (the viaduct crossing itself is already in the ÇED report). To keep the viaduct clear of Yönder Okulları Vadistanbul Kampüsü school and the Namlı Vadi building on the opposite side of the stream, the alignment must pass through [Point 1](https://maps.app.goo.gl/RXC7D3EWtToAMJtW6) and [Point 2](https://maps.app.goo.gl/P5m87sc3uzuhWBxF7), with the platform centered on Point 2._
 
 _** Sular İdaresi-Osmanpaşa is a population-density revision of the İSKİ Arıtma (also referred to as Çobançeşme in some sources) station from the İBB project._
 
