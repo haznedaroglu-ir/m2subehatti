@@ -92,3 +92,7 @@ Ardından tarayıcıda `http://localhost:4173` adresini açın.
 - Mevcut raylı sistem hatları ve istasyon konumları: OpenStreetMap katkıda bulunanları (Overpass API)
 - Zemin yükseklik profili: Open-Meteo Copernicus DEM ve EU-DEM 25 m
 - Harita altlıkları: OpenStreetMap, Esri World Imagery
+
+## Lisans
+
+Bu depo [MIT + No Capture License (MITNC-1.1)](LICENSE) (`LicenseRef-MITNC-1.1`) ile lisanslanmıştır. Üçüncü taraf harita verileri ve logolar kendi lisans ve kullanım koşullarına tabidir.
