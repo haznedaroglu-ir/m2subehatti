@@ -35,7 +35,6 @@ Mevcut ağ bağlamı için M1B, M2 ana hattı, M3, M7 (Mecidiyeköy - Mahmutbey)
 
 _* Atlas Üniversitesi-Vadi istasyonu, İBB projesinde bir istasyon değildi. Çünkü proje 2017 tarihli ve Atlas Üniversitesi 2018'de kuruldu. Günümüzün arzı doğrultusunda bu projede istasyon haline getirildi. (O kısmın viyadük oluşu zaten ÇED raporunda var.) Veyahut, viyadüğün Yönder Okulları Vadistanbul Kampüsü ve derenin karşı tarafındaki Namlı Vadi binasına dokunmaması için [Nokta 1](https://maps.app.goo.gl/RXC7D3EWtToAMJtW6) ve [Nokta 2](https://maps.app.goo.gl/P5m87sc3uzuhWBxF7) koordinatlarından geçirilmesi zorunludur. Peron alanı Nokta 2 merkez alınacak bir biçimde tasarlanır._
 
-
 _** Sular İdaresi-Osmanpaşa istasyonu, İBB projesindeki İSKİ Arıtma (bazı kaynaklarda Çobançeşme diye geçer) istasyonunun nüfus yoğunluğuna göre revize edilmiş halidir._
 
 _*** Alibeyköy Cep Otogarı istasyonu, ÇED raporunda Viyadük olması planlanan bir istasyon. Ama bu gösterim/vizyon için yeraltına alınmıştır. (Bir tık daha fizibil.)_
