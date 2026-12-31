@@ -1,76 +1,129 @@
-# Station Structures and Design Rationale (Phase 1/3)
+# Station Structures and Design Rationale (14 / 14 · Phase 2/3)
 
 [Türkçe](istasyon-yapilari-tr.md) | **English** | [Main README](../README.en.md)
 
-This folder documents the Phase 1/3 structural cross-sections along the M2 Sanayi Mahallesi - Çırçır (+ Kirazlı Vision) corridor and explains the engineering reasons behind each layout.
-
-## Why these 6 stations first?
-
-Phase 1/3 covers only the **already operating stations** (`Sanayi Mahallesi`, `Seyrantepe`) and the **existing rail interchange hubs** (`Alibeyköy Cep Otogarı`, `Çırçır`, `Bosna Çukurçeşme`, `Kirazlı`). New intermediate stations with no existing rail structure (`Atlas Üniversitesi-Vadi`, `Hamidiye`, `Sular İdaresi-Osmanpaşa`, `Vialand`, `Gaziosmanpaşa`, `15 Temmuz Mahallesi - Adapark`, `Esenler Belediye`, `Bağcılar Çiftlik`) are scheduled for Phases 2/3 and 3/3.
-
-The practical reason is boundary constraints: existing underground caverns, concourses, and at-grade tram stops fix the vertical profile and transfer corridors first. Once the built M2, M3, M1B, M7, T4, T5, and F3 structures are locked in, the depth and transfer layout of every new M2 platform follows directly from grade limits and clearance rules.
+This folder documents structural cross-sections for **all 14 stations** along the M2 Sanayi Mahallesi - Çırçır (+ Kirazlı Vision) corridor (6 existing/interchange hubs + 8 fictional concept designs) and explains the engineering reasoning behind each layout. All 14 stations are also geo-positioned and aligned to real track bearings inside the web app's interactive **3D Map (WebGL + Underground X-Ray)** view.
 
 ## Drawing conventions and data transparency
 
 - **Solid outlines** represent existing built structures; **dashed green outlines** represent proposed İBB project or personal Vision Extension M2 structures.
+- **Concept labeling:** The 8 intermediate stations with no existing rail structure (`Atlas Üniversitesi-Vadi`, `Hamidiye`, `Sular İdaresi-Osmanpaşa`, `Vialand`, `Gaziosmanpaşa`, `15 Temmuz Mahallesi - Adapark`, `Esenler Belediye`, `Bağcılar Çiftlik`) are **fictional conceptual engineering designs** grounded in modern Istanbul Metro (M7/M8/M9/M11) practice and explicitly marked `CONCEPT` (`KONSEPT`) across both the UI and drawings.
 - **Verified depths** are stated plainly: `M7 Çırçır (29 m)`, `M3 Kirazlı (22 m)`, `T4 Bosna Çukurçeşme (0 m)`, `T5 Alibeyköy Cep Otogarı (0 m)`.
-- **Unpublished existing depths** are explicitly flagged with `~` alongside their verified floor level: `Sanayi M2 (B3 · ~28 m)`, `Seyrantepe M2 (B3 · ~27 m)`, `Kirazlı M1B (B3 · ~28 m)`. Because official İBB / Metro İstanbul as-built meter drawings are not public for those three caverns, exact meters are not fabricated.
-- The embedded SVGs are standalone copies of the cross-sections shown in the web app's `Structure` (`Yapı`) tab. Labels inside the SVGs are in Turkish to match the shared diagram files.
+- **Unpublished existing depths** are explicitly flagged with `~` alongside their verified floor level: `Sanayi M2 (B3 · ~28 m)`, `Seyrantepe M2 (B3 · ~27 m)`, `Kirazlı M1B (B3 · ~28 m)`.
 
-| Station | Existing Line | M2 Phase | Verified / Design Depth | File |
-|---|---|---|---|---|
-| 01. Sanayi Mahallesi | M2 (Mainline + Branch) | Existing | `B3 · ~28 m` (M2 range 15-45 m) | [`sanayi.svg`](sanayi.svg) |
-| 02. Seyrantepe | M2 + F3 | Existing | `B3 · ~27 m` (M2) · `B5` O-2 underpass | [`seyrantepe.svg`](seyrantepe.svg) |
-| 06. Alibeyköy Cep Otogarı | T5 | İBB Project | `T5: 0 m` · `M2: -29 m` (`-14 m` rail) | [`alibeykoy-otogar.svg`](alibeykoy-otogar.svg) |
-| 07. Çırçır | M7 | İBB Project | `M7: 29 m` (B4) · `M2: -62 m` (`+22 m` rail) | [`circir.svg`](circir.svg) |
-| 10. Bosna Çukurçeşme | T4 | Vision | `T4: 0 m` · `M2: -43 m` (`+72 m` rail) | [`bosna-cukurcesme.svg`](bosna-cukurcesme.svg) |
-| 14. Kirazlı | M3 + M1B | Vision | `M3: 22 m` · `M1B: B3 ~28 m` · `M2: -27 m` | [`kirazli.svg`](kirazli.svg) |
+| Seq | Station | Type | Phase | Depth / Elev. | File |
+|---|---|---|---|---|---|
+| 01 | Sanayi Mahallesi | Existing (M2 Mainline + Branch) | Operating | `B3 · ~28 m` | [`sanayi.svg`](sanayi.svg) |
+| 02 | Seyrantepe | Existing (M2 + F3) | Operating | `B3 · ~27 m` · `B5` O-2 underpass | [`seyrantepe.svg`](seyrantepe.svg) |
+| 03 | Atlas Üniversitesi-Vadi | Concept (Clear-span viaduct) | İBB Project | `+17 m` (`+36 m` rail) | [`atlas-vadi.svg`](atlas-vadi.svg) |
+| 04 | Hamidiye | Concept (Elliptical deep shaft) | İBB Project | `-51 m` (`+58 m` rail) | [`hamidiye.svg`](hamidiye.svg) |
+| 05 | Sular İdaresi-Osmanpaşa | Concept (Twin 4+4 deep shafts) | İBB Project | `-54 m` (`+32 m` rail) | [`sular-idaresi.svg`](sular-idaresi.svg) |
+| 06 | Alibeyköy Cep Otogarı | Existing T5 + Project M2 (Diaphragm) | İBB Project | `T5: 0 m` · `M2: -29 m` | [`alibeykoy-otogar.svg`](alibeykoy-otogar.svg) |
+| 07 | Çırçır | Existing M7 + Project M2 (Deep TBM) | İBB Project | `M7: 29 m` · `M2: -62 m` | [`circir.svg`](circir.svg) |
+| 08 | Vialand | Concept (Dual-level + valley adit) | Vision | `-71 m` (valley `-19 m`) | [`vialand.svg`](vialand.svg) |
+| 09 | Gaziosmanpaşa | Concept (İETT hub + 5+5 towers) | Vision | `-69 m` (`+50 m` rail) | [`gaziosmanpasa.svg`](gaziosmanpasa.svg) |
+| 10 | Bosna Çukurçeşme | Existing T4 + Vision M2 | Vision | `T4: 0 m` · `M2: -43 m` | [`bosna-cukurcesme.svg`](bosna-cukurcesme.svg) |
+| 11 | 15 Temmuz Mahallesi - Adapark | Concept (Sunken park atrium) | Vision | `-42 m` (`+73 m` rail) | [`adapark.svg`](adapark.svg) |
+| 12 | Esenler Belediye | Concept (Wide 3-level cut-and-cover) | Vision | `-30 m` (`+40 m` rail) | [`esenler-belediye.svg`](esenler-belediye.svg) |
+| 13 | Bağcılar Çiftlik | Concept (Shallow box + flood curbs) | Vision | `-25 m` (`+16 m` rail) | [`bagcilar-ciftlik.svg`](bagcilar-ciftlik.svg) |
+| 14 | Kirazlı | Existing M3/M1B + Vision M2 (Lateral) | Vision | `M3: 22 m` · `M1B: ~28 m` · `M2: -27 m` | [`kirazli.svg`](kirazli.svg) |
 
 ---
 
-## 1. Sanayi Mahallesi
+## 01. Sanayi Mahallesi
 
 ![Sanayi Mahallesi M2 station cross-section](sanayi.svg)
 
-- **Existing structure:** Cut-and-cover upper ticket hall (`B1`) and transfer mezzanine (`B2`), above three-track NATM tunnel platforms (`B3`). The Yenikapı - Hacıosman mainline uses a 2-track island platform, while the Seyrantepe (extended to Çırçır - Kirazlı) branch uses an adjacent 1-track side platform.
-- **Why it is modeled this way:** Sanayi Mahallesi requires no new cavern excavation; the branch already splits here. The cutaway highlights the `B2` mezzanine because 20 of the station's 26 escalators (6 street + 20 platform) and 3 of its 4 lifts sit directly between `B2` and `B3` to absorb heavy mainline-to-branch transfer volumes.
-- **Data note:** Official meter depths for the 2009 M2 northern extension stations have not been published. The `~28 m` marker reflects the three underground levels (`B1-B3`) and the documented 15-45 m M2 station range.
+- **Existing structure:** Cut-and-cover `B1` ticket hall and `B2` transfer mezzanine over three-track `B3` NATM platforms (2-track mainline island + 1-track branch side).
+- **Design rationale:** No new excavation is needed; the branch splits here already. The `B2` mezzanine carries 20 of the station's 26 escalators and 3 of 4 lifts to handle heavy mainline-to-branch transfers. Exact depth is unpublished (`~28 m`).
 
-## 2. Seyrantepe
+## 02. Seyrantepe
 
 ![Seyrantepe M2 and F3 station cross-section](seyrantepe.svg)
 
-- **Existing structure:** Upper cut-and-cover street entries (`B1/B2`) on the Seyrantepe hillside (`+87 m`), an NATM island platform with platform screen doors (`PSDs`, 2 tracks) at `B3`, followed two levels *below* the platform by a lower mezzanine (`B4`) and lower ticket hall (`B5`). Across the TEM (O-2) motorway sit the viaduct `F3` Vadistanbul funicular and Ali Sami Yen Stadium.
-- **Why it is modeled this way:** Seyrantepe breaks the standard "concourse above, platform below" template because of steep hillside topography. Crossing the TEM O-2 motorway at grade on match days is not viable, so the Stadium and F3 connection exits from the `B5` hall two floors below the `B3` M2 platform and runs ~7 m beneath the motorway through three ~150 m pedestrian tunnels. The cross-section explicitly draws all five underground levels (`B1-B5`) and the slope down to O-2.
-- **Data note:** Exact M2 depth is unpublished and marked `B3 · ~27 m`; the 14 escalators (`7+7`), 5 lifts (`3+2`), and ~150 m O-2 pedestrian underpass geometry come from public technical records.
+- **Existing structure:** Upper hillside entries (`+87 m`, `B1/B2`), `B3` NATM island platform with PSDs (`~27 m`), `B4/B5` lower concourse two floors *below* the platform, and three ~150 m pedestrian tunnels ~7 m beneath TEM (O-2) linking to the elevated `F3` funicular and stadium.
+- **Design rationale:** Steep topography and the TEM O-2 motorway invert the usual vertical stack; both the 2D cutaway and 3D model show the full 5-level shaft and underpass link.
 
-## 3. Alibeyköy Cep Otogarı
+## 03. Atlas Üniversitesi-Vadi (Concept)
+
+![Atlas Üniversitesi-Vadi viaduct station concept cross-section](atlas-vadi.svg)
+
+- **Concept architecture:** Modern arched glass-and-steel M2 island platform canopy resting directly on the 553 m Cendere Metro Viaduct deck (`+36 m` rail, `27 m` clear above `+9 m` Kağıthane Stream).
+- **Why designed this way:** Following the October 14, 2026 Cendere flood where debris piled against in-stream piers, the active channel uses a single clear-span box girder with **zero in-stream piers**; deep bored-pile piers stand strictly on the `+19 m` and `+28 m` valley shoulders. The ticket hall moves up to the `+19 m` west slope, while Cendere Street (`+11-12 m`) riders access the station via a flood-safe `~+15 m` raised concrete podium and 6 high-capacity glass lifts.
+
+## 04. Hamidiye (Concept)
+
+![Hamidiye deep shaft station concept cross-section](hamidiye.svg)
+
+- **Concept architecture:** Cut-and-cover `B1` ticket hall with glass street canopies on Girne St. and Hamidiye Mh., plunging via an elliptical deep shaft (`-51 m`) with dual express lift cores (`6` lifts) into an NATM island platform (`+58 m` rail).
+- **Why designed this way:** Climbing out of the Cendere Viaduct west portal (`+38 m`) under the `+109 m` Hamidiye ridge puts the platform past 50 m depth. Following modern Istanbul M8/M11 practice, express lift cores cut vertical travel time and minimize surface excavation footprint compared to multi-flight escalator cascades.
+
+## 05. Sular İdaresi-Osmanpaşa (Concept)
+
+![Sular İdaresi-Osmanpaşa deep shaft station concept cross-section](sular-idaresi.svg)
+
+- **Concept architecture:** Dual-entrance `B1` concourse linking Kağıthane Merkez and Nurtepe slopes, twin `4+4` express lift shafts, and a `-54 m` NATM island cavern (`+32 m` rail).
+- **Why designed this way:** Holding the platform at `-54 m` limits the `71 m` terrain drop toward Alibeyköy (`+15 m` ground) to `-3.15%`. Twin `4+4` high-speed lift cores absorb peak commuter load from Kağıthane Merkez (`~30k/km²`) and Nurtepe (`~34k/km²`).
+
+## 06. Alibeyköy Cep Otogarı
 
 ![Alibeyköy Cep Otogarı T5 and planned M2 cross-section](alibeykoy-otogar.svg)
 
-- **Existing structure + project decision:** The at-grade `T5` tram stop sits on the `+7 m` Alibeyköy Stream floodplain right beside the `+4 m` stream bed. Although the 2017 ÇED (EIA) report envisioned a viaduct / surface crossing here, this corridor keeps M2 completely underground (`-29 m` depth, `-14 m` rail elevation, `-15 m` beneath the stream with `19 m` overburden).
-- **Why underground and anchored on the east hill:** Two hard engineering constraints drove this design:
-  1. **Grade balancing:** The previous station, `Sular İdaresi-Osmanpaşa`, sits at `+86 m` ground elevation. To bridge the `71 m` terrain drop below the `4.0%` heavy-rail grade limit, Sular İdaresi is placed in a `-54 m` deep shaft (`+32 m` rail) and Alibeyköy at `-29 m` (`-14 m` rail), capping the peak descent at `-3.15%` while keeping `19 m` of cover below Alibeyköy Stream.
-  2. **Post-October 14, 2026 flood resilience:** During the October 14, 2026 cloudburst, Alibeyköy Stream overflowed and inundated the `T5` tracks and bus terminal flat. Because `-14/-15 m` is the lowest point on the entire 18.84 km line, keeping floodwater out of the tunnels is critical. The watertight diaphragm-wall station box, all ventilation shafts, emergency exits, and backup generators are therefore placed outside the `+7 m` floodplain on the `+15 m` east hillside. Transfer to `T5` uses a passive elevated skybridge (`+14-15 m`) clearing the flood surge line, backed by a redundant high-capacity sump pump cavern at `-15 m`.
+- **Existing T5 + project M2 decision:** At-grade `T5` (`+7 m`) remains untouched; M2 moves underground (`-29 m` / `-14 m` rail, `-15 m` under stream) inside a watertight diaphragm-wall box anchored on the `+15 m` east hillside.
+- **Design rationale:** Balances the `71 m` Sular İdaresi drop within the `4.0%` grade limit while keeping floodwater out of the corridor's lowest point (`-15 m`) after the Oct 14, 2026 flood. All shafts, vents, and generators sit on the `+15 m` east slope, linking to `T5` across a passive `+14-15 m` skybridge.
 
-## 4. Çırçır
+## 07. Çırçır
 
-![Çırçır M7 and planned M2 cross-section](circir.svg)
+![Çırçır M7 and planned M2 station cross-section](circir.svg)
 
-- **Existing structure + project decision:** The operating `M7` station (`2020`, `12,464 m²`) sits under `+84 m` terrain with a cut-and-cover `B1` ticket hall (`14` escalators, `9` lifts arranged asymmetrically as `2x2` at Exits 1-2 and `3` at Exit 3) and a verified `29 m` deep (`B4`) tunnel island platform with PSDs (İBB Open Data).
-- **Why -62 m instead of the 2017 ÇED's 42 m:** Moving Alibeyköy Cep Otogarı underground to `-14 m` rail means the TBM tunnel climbs out from `-15 m` beneath Alibeyköy Stream toward the `+84 m` Çırçır ridge. Holding the climb to `+3.69%` (inside the `4.0%` limit) places the M2 rail at `+22 m`, which is `-62 m` below surface.
-- **Transfer layout:** Placing the M2 cavern `33 m` below the existing `M7` platform eliminates any structural conflict with the operating M7 tunnel envelope. A dedicated high-speed lift core ties M2 directly into M7's `B1/B2` concourse levels so all three existing street exits (Sports Hall, Fire Station, Atatürk Blvd.) serve both lines.
+- **Existing M7 + project M2 decision:** Verified `29 m` deep `M7` island platform (`B4`, `12,464 m²`, 14 escalators, 9 lifts in `2x2 + 3` cores) remains intact; planned `M2` sits `33 m` deeper (`-62 m`, `+22 m` rail).
+- **Why -62 m instead of the 2017 ÇED's 42 m:** Climbing from `-15 m` beneath Alibeyköy Stream to the `+84 m` Çırçır ridge at `+3.69%` fixes the rail at `+22 m`, clearing the operating M7 tunnel envelope cleanly via a dedicated high-speed transfer lift shaft to `B1/B2`.
 
-## 5. Bosna Çukurçeşme
+## 08. Vialand (Concept)
+
+![Vialand dual-level deep station concept cross-section](vialand.svg)
+
+- **Concept architecture:** Dual-elevation hub featuring an upper `-71 m` shaft (`8` express lifts) on the `+85 m` Vialand Mall / Yeşilpınar plateau AND a direct **lower valley-floor adit gallery** entering from `+33 m` Vialand Valley floor (`+1 m` flood curb, only `19 m` vertical drop to platform).
+- **Why designed this way:** Vialand is the deepest station on the corridor (`-71 m`, `+14 m` rail) so tunnels clear the `+33 m` valley with `19 m` overburden. Adding a valley-floor inclined adit lets valley residents board directly without climbing 52 vertical meters up to the plateau.
+
+## 09. Gaziosmanpaşa (Concept)
+
+![Gaziosmanpaşa Square and İETT hub concept cross-section](gaziosmanpasa.svg)
+
+- **Concept architecture:** Wide `B1` district hub concourse tied directly into Gaziosmanpaşa Square and a covered İETT bus terminal canopy, feeding twin `5+5` (`10`) express lift towers down `-69 m` to a wide NATM island platform (`+50 m` rail).
+- **Why designed this way:** Sized for a `400,000+` district (including `69k/km²` Şemsipaşa) and major İETT feeder flows while keeping the climb out of Vialand Valley at `+3.65%`.
+
+## 10. Bosna Çukurçeşme
 
 ![Bosna Çukurçeşme T4 and Vision M2 cross-section](bosna-cukurcesme.svg)
 
-- **Existing structure + vision decision:** The at-grade `T4` median tram stop on Eski Edirne Asfaltı (`+115 m` ground, `0 m` depth, 1 island platform, 2 tracks) remains untouched. The Vision Extension M2 station sits below it as a `-43 m` deep tunnel-and-shaft cavern (`+72 m` rail).
-- **Why -43 m depth and a B1 transfer underpass:** The preceding `Gaziosmanpaşa` station must sit in a `-69 m` deep shaft (`+50 m` rail) so the climb out of the `+33 m` Vialand valley stays at `+3.65%`. Setting Bosna Çukurçeşme at `+72 m` rail (`-43 m`) provides a steady climb from Gaziosmanpaşa and transitions almost level onto the `15 Temmuz Mahallesi - Adapark` plateau (`+73 m` rail). A new `B1` pedestrian underpass concourse links both sidewalks (`Eski Edirne Asfaltı` and `Cengiz Topel Cd.`) with the median `T4` turnstiles without disrupting surface tram operations.
+- **Existing T4 + vision M2 decision:** At-grade median `T4` tram stop (`0 m`) stays active; `-43 m` (`+72 m` rail) M2 Vision cavern links to both sidewalks and median turnstiles via a new `B1` pedestrian underpass concourse.
+- **Design rationale:** Smooth climb from Gaziosmanpaşa (`+50 m` rail) and nearly flat run onto the Adapark plateau (`+73 m` rail) with zero disruption to T4 surface service.
 
-## 6. Kirazlı
+## 11. 15 Temmuz Mahallesi - Adapark (Concept)
+
+![15 Temmuz Mahallesi - Adapark station concept cross-section](adapark.svg)
+
+- **Concept architecture:** Landscaped sunken daylight atrium on the Adapark side opening directly into `B1`, paired with a 15 Temmuz street headhouse, a 3-flight escalator + 4-lift `B2/B3` mezzanine, and a `B4` (`-42 m`, `+73 m` rail) NATM platform.
+- **Why designed this way:** Adjacent parkland allows natural daylight into the concourse while `-42 m` depth supports comfortable escalator circulation without requiring an express-lift-only shaft.
+
+## 12. Esenler Belediye (Concept)
+
+![Esenler Belediye cut-and-cover station concept cross-section](esenler-belediye.svg)
+
+- **Concept architecture:** Three-level diaphragm-wall cut-and-cover civic hub (`-30 m`, `+40 m` rail) with twin daylight canopies, 3 street entries, `16` escalators (`8+8`), `4` lifts, and a wide `B3` island platform.
+- **Why designed this way:** Serves one of Istanbul's densest clusters (`~71k/km²` Turgut Reis, `53k/km²` Atışalanı, `42k/km²` Birlik); moderate `-30 m` depth enables high-throughput escalator banks across a cut-and-cover box.
+
+## 13. Bağcılar Çiftlik (Concept)
+
+![Bağcılar Çiftlik valley-floor station concept cross-section](bagcilar-ciftlik.svg)
+
+- **Concept architecture:** Shallow 2-level watertight cut-and-cover station (`B1` concourse + `B2` `-25 m` / `+16 m` rail island platform, `12` escalators + `4` lifts) with **`+0.8-1.0 m` raised flood-curb entrance plazas and full-width trench drains**.
+- **Why designed this way:** Serves five high-density valley-floor neighborhoods (`42k-60k/km²`) with fast 2-level vertical access while directly addressing surface-runoff flood exposure at every street entrance.
+
+## 14. Kirazlı
 
 ![Kirazlı M3, M1B and Vision M2 hub cross-section](kirazli.svg)
 
-- **Existing structure + vision decision:** Kirazlı is an existing two-level cut-and-cover transfer hub. Its shared northern `B1` concourse features two daylight skylights (*galeri boşluğu*) and serves all 5 street exits (`M3`: 12 escalators + 3 lifts; `M1B`: 12 escalators + 2 lifts). The verified `22 m` `M3` island platform occupies `B2`, while the `M1B` island platform sits one level lower at `B3` (`~28 m`, exact meters unpublished).
-- **Why laterally adjacent at B3 instead of stacked under M1B:** Because `M3` (`B2`) and `M1B` (`B3`) are already stacked vertically, pushing M2 Vision underneath `M1B` into a `B4` cavern (`-38/-40 m`) would break the gentle descent from `Bağcılar Çiftlik` (`+16 m` rail) and force passengers through an unnecessary four-level transfer. Placing M2 Vision (`-27 m`, `+13 m` rail, 1 island platform) **laterally adjacent** to `M1B` at the `B3` horizon avoids structural interference with `M1B` while connecting cleanly into the shared `B1` concourse and `B2` transfer corridor.
+- **Existing M3/M1B + vision M2 decision:** Shared northern `B1` concourse (with two daylight skylights), verified `22 m` `M3` (`B2`), and underlying `M1B` (`B3`, `~28 m`) remain intact; `M2` Vision (`-27 m`, `+13 m` rail) sits **laterally adjacent** to `M1B` at the `B3` horizon.
+- **Design rationale:** Avoids burying M2 into a deep `B4` cavern beneath `M1B`, preserving the gentle `-0.22%` descent from Bağcılar Çiftlik and short transfers via `B1/B2`.

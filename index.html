@@ -34,6 +34,7 @@
 
     <div class="topbar-actions" role="toolbar" aria-label="Harita araçları">
       <button type="button" id="btn-fit-route" class="btn btn--dark" data-i18n="fitRoute">Hattı Ortala</button>
+      <button type="button" id="btn-toggle-3d" class="btn btn--3d" aria-pressed="false" data-i18n="map3dBtn">3D Harita</button>
       <button type="button" id="btn-elev-graph" class="btn btn--elev" aria-expanded="false" aria-controls="elevation-dock" data-i18n="elevGraphBtn">Yükseklik Grafiği</button>
       <button type="button" id="btn-viaduct-focus" class="btn btn--viaduct" data-i18n="viaductFocus">Cendere Viyadüğü</button>
       <button type="button" id="btn-export-svg" class="btn btn--dark">
@@ -46,6 +47,28 @@
 
   <main class="workspace" id="main-content">
     <div id="map" class="map-canvas" role="application" aria-label="M2 Sanayi Mahallesi - Çırçır - Kirazlı OpenStreetMap haritası"></div>
+
+    <!-- Interactive 3D WebGL Map View (lazy-loaded on demand) -->
+    <div id="map-3d-wrap" class="map-3d-wrap" hidden>
+      <div id="map-3d" class="map-3d-canvas" role="application" aria-label="3D istasyon yapıları ve yeraltı X-Ray haritası"></div>
+
+      <div id="map-3d-loading" class="status-banner status-banner--loading" role="status" aria-live="polite" hidden>
+        <span class="loading-bar" aria-hidden="true"></span>
+        <span data-i18n="map3dLoading">3D WebGL harita ve 14 istasyon modeli yükleniyor...</span>
+      </div>
+
+      <div id="map-3d-error" class="status-banner status-banner--error" role="alert" hidden>
+        <span id="map-3d-error-text" data-i18n="map3dError">3D WebGL görünümü başlatılamadı. 2D haritadan devam edebilirsiniz.</span>
+        <button type="button" id="btn-exit-3d-error" class="btn btn--small btn--error-action" data-i18n="map3dBack">2D Haritaya Dön</button>
+      </div>
+
+      <div id="map-3d-hud" class="map-3d-hud" role="toolbar" aria-label="3D harita denetimleri">
+        <button type="button" id="btn-3d-xray" class="btn btn--small btn--3d-hud is-active" aria-pressed="true" data-i18n="map3dXray">Yeraltı X-Ray</button>
+        <button type="button" id="btn-3d-orbit" class="btn btn--small btn--3d-hud" aria-pressed="false" data-i18n="map3dOrbit">Döndür</button>
+        <button type="button" id="btn-3d-corridor" class="btn btn--small btn--3d-hud" data-i18n="map3dCorridor">Koridor 3D</button>
+        <button type="button" id="btn-3d-back-2d" class="btn btn--small btn--3d-hud" data-i18n="map2dBtn">2D Harita</button>
+      </div>
+    </div>
 
     <!-- Loading & Error states (R-27) -->
     <div id="map-loading" class="status-banner status-banner--loading" role="status" aria-live="polite">

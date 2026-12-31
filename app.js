@@ -1,6 +1,7 @@
 import { UI_TEXT, BRANCH_STATIONS, CONTEXT_STATIONS } from './data/stations.js';
 import { exportMapSVG, layoutExportLabels } from './export.js';
 import { STRUCTURE_STATION_IDS, STATION_STRUCTURES, buildStationStructureSvg } from './structures.js';
+import { Corridor3DController } from './map3d.js';
 
 const BASEMAPS = {
   osm: {
@@ -29,6 +30,8 @@ const state = {
   profileMode: 'sular',
   elevDockOpen: false,
   structureModalStationId: null,
+  is3DMode: false,
+  xray3D: true,
   showContext: true,
   showViaduct: true,
   showLabels: true,
@@ -36,6 +39,7 @@ const state = {
 };
 
 let map = null;
+let controller3D = null;
 let geometry = null;
 let tileLayer = null;
 const layers = {
@@ -162,6 +166,7 @@ function setBasemap(key) {
   state.basemap = key;
   state.tileErrors = 0;
   document.getElementById('map-error').hidden = true;
+  if (controller3D) controller3D.setBasemap(key);
 
   if (tileLayer) map.removeLayer(tileLayer);
 
@@ -458,6 +463,7 @@ function syncLayerVisibility() {
   } else {
     map.removeLayer(layers.labels);
   }
+  if (controller3D) controller3D.syncLayers();
 }
 
 function getCumulativeDistances() {
@@ -784,17 +790,28 @@ function renderStructurePanel() {
       ${buildStructureQuickChipsHtml(null, Boolean(st))}
     `;
   } else {
+    const conceptBadgeHtml = spec.isConcept
+      ? `<span class="struct-concept-badge">${txt.structConceptBadge}</span>`
+      : '';
     container.innerHTML = `
       <div class="structure-header">
         <div>
           <h2 class="structure-title">${st.name}</h2>
           <p class="structure-sub">M2 · ${st.seq} / ${BRANCH_STATIONS.length} · ${st.district[state.lang]}</p>
+          ${conceptBadgeHtml}
         </div>
-        <button type="button" id="btn-expand-structure" class="btn btn--secondary btn--small">${txt.structExpand}</button>
+        <div class="structure-actions">
+          <button type="button" id="btn-inspect-3d" class="btn btn--primary btn--small">${txt.structInspect3d}</button>
+          <button type="button" id="btn-expand-structure" class="btn btn--secondary btn--small">${txt.structExpand}</button>
+        </div>
       </div>
       ${buildStructureDetailsHtml(st.id)}
       ${buildStructureQuickChipsHtml(st.id)}
     `;
+
+    document.getElementById('btn-inspect-3d')?.addEventListener('click', () => {
+      set3DMode(true, st.id);
+    });
 
     document.getElementById('btn-expand-structure')?.addEventListener('click', () => {
       openStructureModal(st.id);
@@ -1266,7 +1283,69 @@ function setElevDockOpen(isOpen) {
   dock.hidden = !isOpen;
   btn.setAttribute('aria-expanded', String(isOpen));
   if (isOpen) renderFullElevationDock();
-  setTimeout(() => map && map.invalidateSize(), 40);
+  setTimeout(() => {
+    if (map) map.invalidateSize();
+    if (controller3D && state.is3DMode) controller3D.resize();
+  }, 40);
+}
+
+async function set3DMode(enabled, focusStationId = null) {
+  const wrap = document.getElementById('map-3d-wrap');
+  const btn = document.getElementById('btn-toggle-3d');
+  const loading = document.getElementById('map-3d-loading');
+  const errEl = document.getElementById('map-3d-error');
+  const txt = t();
+
+  state.is3DMode = enabled;
+  btn.setAttribute('aria-pressed', String(enabled));
+  btn.classList.toggle('is-active', enabled);
+  btn.textContent = enabled ? txt.map2dBtn : txt.map3dBtn;
+
+  if (!enabled) {
+    if (controller3D) controller3D.stopOrbit();
+    wrap.hidden = true;
+    errEl.hidden = true;
+    loading.hidden = true;
+    setTimeout(() => map && map.invalidateSize(), 40);
+    return;
+  }
+
+  wrap.hidden = false;
+  errEl.hidden = true;
+
+  if (!controller3D) {
+    loading.hidden = false;
+    controller3D = new Corridor3DController({
+      container: document.getElementById('map-3d'),
+      geometry,
+      stations: BRANCH_STATIONS,
+      onSelectStation: (id) => selectStation(id, true),
+      getLang: () => state.lang,
+      getState: () => state
+    });
+    try {
+      await controller3D.init();
+    } catch (err) {
+      loading.hidden = true;
+      document.getElementById('map-3d-error-text').textContent = `${txt.map3dError} (${err.message})`;
+      errEl.hidden = false;
+      controller3D = null;
+      return;
+    }
+    loading.hidden = true;
+  }
+
+  controller3D.resize();
+  controller3D.setBasemap(state.basemap);
+  controller3D.setXrayEnabled(state.xray3D);
+  controller3D.syncLayers();
+
+  const targetId = focusStationId || state.selectedStationId;
+  if (targetId) {
+    controller3D.selectStation(targetId, true);
+  } else {
+    controller3D.fitCorridor();
+  }
 }
 
 function setDrawerOpen(isOpen) {
@@ -1319,7 +1398,13 @@ function selectStation(stationId, flyTo = true, targetTab = null) {
 
   renderMapStationLabels();
 
-  if (flyTo) {
+  if (controller3D && state.is3DMode) {
+    controller3D.selectStation(stationId, flyTo);
+  } else if (controller3D) {
+    controller3D.selectStation(stationId, false);
+  }
+
+  if (flyTo && !state.is3DMode) {
     const st = BRANCH_STATIONS.find((s) => s.id === stationId);
     if (st) {
       const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
@@ -1333,12 +1418,20 @@ function selectStation(stationId, flyTo = true, targetTab = null) {
 }
 
 function focusViaductOnMap() {
+  if (state.is3DMode && controller3D) {
+    controller3D.selectStation('atlas-vadi', true);
+    return;
+  }
   const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
   const bounds = L.latLngBounds(geometry.tracks.m2ExtViaduct);
   map.fitBounds(bounds.pad(0.45), { animate: !reduceMotion, maxZoom: 16 });
 }
 
 function focusSularAlibeykoyOnMap() {
+  if (state.is3DMode && controller3D) {
+    controller3D.selectStation('alibeykoy-otogar', true);
+    return;
+  }
   const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
   const bounds = L.latLngBounds([
     [41.086126, 28.967900],
@@ -1355,6 +1448,10 @@ function focusSularAlibeykoyOnMap() {
 }
 
 function focusVisionOnMap() {
+  if (state.is3DMode && controller3D) {
+    controller3D.fitCorridor();
+    return;
+  }
   const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
   const bounds = L.latLngBounds(geometry.tracks.m2VisionExt);
   const isDesktop = window.innerWidth > 960;
@@ -1379,6 +1476,10 @@ function openProfile(mode = 'cendere', zoomMap = true) {
 }
 
 function fitEntireRoute() {
+  if (state.is3DMode && controller3D) {
+    controller3D.fitCorridor();
+    return;
+  }
   const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
   const bounds = L.latLngBounds([
     ...geometry.tracks.m2BranchExisting,
@@ -1406,6 +1507,12 @@ function applyTranslations() {
   });
 
   document.getElementById('btn-lang').textContent = txt.langSwitch;
+  document.getElementById('btn-toggle-3d').textContent = state.is3DMode ? txt.map2dBtn : txt.map3dBtn;
+  const orbitBtn = document.getElementById('btn-3d-orbit');
+  if (orbitBtn) {
+    const isOrbit = orbitBtn.getAttribute('aria-pressed') === 'true';
+    orbitBtn.textContent = isOrbit ? txt.map3dPauseOrbit : txt.map3dOrbit;
+  }
   document.getElementById('btn-close-drawer').setAttribute('aria-label', txt.closePanel);
   document.getElementById('btn-close-elev').setAttribute('aria-label', txt.elevDockClose);
   document.getElementById('btn-close-structure-modal').setAttribute('aria-label', txt.structCloseModal);
@@ -1434,6 +1541,31 @@ function applyTranslations() {
 
 function wireEvents() {
   document.getElementById('btn-fit-route').addEventListener('click', fitEntireRoute);
+  document.getElementById('btn-toggle-3d').addEventListener('click', () => set3DMode(!state.is3DMode));
+  document.getElementById('btn-3d-back-2d').addEventListener('click', () => set3DMode(false));
+  document.getElementById('btn-exit-3d-error').addEventListener('click', () => set3DMode(false));
+
+  document.getElementById('btn-3d-xray').addEventListener('click', (e) => {
+    state.xray3D = !state.xray3D;
+    const btn = e.currentTarget;
+    btn.classList.toggle('is-active', state.xray3D);
+    btn.setAttribute('aria-pressed', String(state.xray3D));
+    if (controller3D) controller3D.setXrayEnabled(state.xray3D);
+  });
+
+  document.getElementById('btn-3d-orbit').addEventListener('click', (e) => {
+    if (!controller3D) return;
+    const active = controller3D.toggleOrbit();
+    const btn = e.currentTarget;
+    btn.classList.toggle('is-active', active);
+    btn.setAttribute('aria-pressed', String(active));
+    btn.textContent = active ? t().map3dPauseOrbit : t().map3dOrbit;
+  });
+
+  document.getElementById('btn-3d-corridor').addEventListener('click', () => {
+    if (controller3D) controller3D.fitCorridor();
+  });
+
   document.getElementById('btn-elev-graph').addEventListener('click', () => setElevDockOpen(!state.elevDockOpen));
   document.getElementById('btn-close-elev').addEventListener('click', () => setElevDockOpen(false));
   document.getElementById('btn-viaduct-focus').addEventListener('click', () => openProfile('cendere', true));
@@ -1561,7 +1693,10 @@ async function init() {
   let resizeLabelTimer = null;
   window.addEventListener('resize', () => {
     clearTimeout(resizeLabelTimer);
-    resizeLabelTimer = setTimeout(() => renderMapStationLabels(), 120);
+    resizeLabelTimer = setTimeout(() => {
+      renderMapStationLabels();
+      if (controller3D && state.is3DMode) controller3D.resize();
+    }, 120);
   });
 
   setBasemap('osm');

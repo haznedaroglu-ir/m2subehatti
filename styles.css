@@ -1834,6 +1834,196 @@ button:disabled,
   padding: 10px;
 }
 
+/* Station Structure Actions & Concept Badge */
+.structure-actions {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  flex-shrink: 0;
+}
+
+.struct-concept-badge {
+  display: inline-flex;
+  align-items: center;
+  margin-top: 4px;
+  padding: 2px 7px;
+  border-radius: 3px;
+  font-size: 0.7rem;
+  font-weight: 700;
+  color: var(--m2-badge);
+  background: #F0FDF4;
+  border: 1px dashed var(--m2-badge);
+}
+
+/* 3D Map Toggle Button & Full-Corridor 3D WebGL Overlay */
+.btn--3d {
+  background: #0F3D2E;
+  color: #FFFFFF;
+  border-color: #1A5C44;
+}
+
+.btn--3d:hover {
+  background: #14523E;
+}
+
+.btn--3d.is-active,
+.btn--3d[aria-pressed="true"] {
+  background: var(--m2-badge);
+  color: #FFFFFF;
+  border-color: #34D399;
+}
+
+.map-3d-wrap {
+  position: absolute;
+  inset: 0;
+  z-index: 420;
+  background: #E2E8F0;
+}
+
+.map-3d-wrap[hidden] {
+  display: none;
+}
+
+.map-3d-canvas {
+  width: 100%;
+  height: 100%;
+}
+
+.map-3d-hud {
+  position: absolute;
+  left: 50%;
+  bottom: 14px;
+  transform: translateX(-50%);
+  z-index: 620;
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 6px 8px;
+  background: var(--surface);
+  border: 1.5px solid var(--navy);
+  border-radius: var(--radius-md);
+  box-shadow: var(--shadow-panel);
+}
+
+.btn--3d-hud {
+  background: var(--surface-muted);
+  color: var(--ink);
+  border-color: var(--border-strong);
+  font-weight: 600;
+}
+
+.btn--3d-hud:hover {
+  background: #E2E8F0;
+}
+
+.btn--3d-hud.is-active,
+.btn--3d-hud[aria-pressed="true"] {
+  background: var(--navy);
+  color: #FFFFFF;
+  border-color: var(--navy);
+}
+
+.map3d-pin {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  padding: 3px 7px 3px 4px;
+  background: #FFFFFF;
+  color: var(--ink);
+  border: 1.5px solid var(--navy);
+  border-radius: 4px;
+  box-shadow: 0 2px 7px rgba(14, 30, 54, 0.24);
+  font-family: var(--font-sans);
+  font-size: 11px;
+  font-weight: 700;
+  white-space: nowrap;
+  cursor: pointer;
+}
+
+.map3d-pin:hover {
+  border-color: var(--m2-badge);
+  transform: translateY(-1px);
+  z-index: 4;
+}
+
+.map3d-pin.is-compact {
+  padding: 2px;
+  gap: 0;
+  border-radius: 4px;
+}
+
+.map3d-pin.is-compact .map3d-pin-name,
+.map3d-pin.is-compact .map3d-pin-depth {
+  display: none;
+}
+
+.map3d-pin.is-compact:hover,
+.map3d-pin.is-compact:focus-visible {
+  padding: 3px 7px 3px 4px;
+  gap: 5px;
+}
+
+.map3d-pin.is-compact:hover .map3d-pin-name,
+.map3d-pin.is-compact:hover .map3d-pin-depth,
+.map3d-pin.is-compact:focus-visible .map3d-pin-name,
+.map3d-pin.is-compact:focus-visible .map3d-pin-depth {
+  display: inline;
+}
+
+.map3d-pin.is-selected {
+  background: var(--navy);
+  color: #FFFFFF;
+  border-color: var(--m2-line);
+  box-shadow: 0 0 0 3px rgba(5, 154, 77, 0.35), 0 4px 10px rgba(14, 30, 54, 0.32);
+}
+
+.map3d-pin--viaduct {
+  border-color: #92400E;
+  background: #FFFBEB;
+  color: #78350F;
+}
+
+.map3d-pin--viaduct.is-selected {
+  background: #78350F;
+  color: #FFFFFF;
+}
+
+.map3d-pin--vision {
+  border-style: dashed;
+  border-color: var(--m2-badge);
+}
+
+.map3d-pin-seq {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-width: 18px;
+  height: 16px;
+  padding: 0 3px;
+  border-radius: 3px;
+  background: var(--m2-badge);
+  color: #FFFFFF;
+  font-family: var(--font-mono);
+  font-size: 9.5px;
+  font-weight: 700;
+}
+
+.map3d-pin-depth {
+  font-family: var(--font-mono);
+  font-size: 9.5px;
+  font-weight: 600;
+  color: var(--ink-secondary);
+}
+
+.map3d-pin.is-selected .map3d-pin-depth {
+  color: #CBD5E1;
+}
+
+.maplibregl-ctrl-bottom-left {
+  left: 10px;
+  bottom: 14px;
+}
+
 /* Reduced Motion (R-39) */
 @media (prefers-reduced-motion: reduce) {
   *, *::before, *::after {
@@ -1904,6 +2094,19 @@ button:disabled,
     width: 44px;
     height: 44px;
   }
+
+  .map-3d-hud {
+    max-width: calc(100vw - 20px);
+    overflow-x: auto;
+    bottom: 10px;
+    padding: 5px 6px;
+  }
+
+  .btn--3d-hud {
+    min-height: 40px;
+    padding: 6px 10px;
+    white-space: nowrap;
+  }
 }
 
 @media (max-width: 600px) {
@@ -1955,5 +2158,18 @@ button:disabled,
 
   .structure-modal-body {
     padding: 10px;
+  }
+
+  .map3d-pin {
+    font-size: 10px;
+    padding: 2px 5px 2px 3px;
+  }
+
+  .map-3d-hud {
+    top: 60px;
+    bottom: auto;
+    left: 10px;
+    transform: none;
+    max-width: calc(100vw - 20px);
   }
 }

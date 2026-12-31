@@ -1,8 +1,8 @@
 # M2 Sanayi Mahallesi - Çırçır (+ Kirazlı Vision, M15) Map
 
-[Türkçe](README.md) | **English** | [Station Structures (Phase 1/3)](istasyonyapilari/istasyon-yapilari-en.md)
+[Türkçe](README.md) | **English** | [Station Structures (14 / 14)](istasyonyapilari/istasyon-yapilari-en.md)
 
-## STATUS: STATION STRUCTURES BEING DESIGNED / COMPILED (1/3)
+## STATUS: STATION STRUCTURES & 3D MAP COMPLETED (2/3 · 14/14)
 
 ![M2 Sanayi Mahallesi - Çırçır (+ Kirazlı Vision) 14-station linear strip diagram](assets/hat-semasi-en.svg)
 
@@ -89,9 +89,10 @@ During the October 14, 2026 Istanbul cloudburst (reaching 264-277 kg/m² in 24 h
 ## What is in the app
 
 - OSM and Satellite (Esri World Imagery) basemap switcher with independent toggles for transfer lines, viaduct/grade callouts, and station labels.
-- Bottom 14-station Metro İstanbul linear strip diagram (solid for İBB section, dashed for Vision Extension) synchronized with map focus.
+- One-click **3D Map (MapLibre GL JS + Three.js)** mode from the top bar: renders geo-positioned, bearing-aligned 3D surface architecture (street headhouses, 553 m Cendere Metro Viaduct, Alibeyköy passive skybridge) alongside an **Underground X-Ray** toggle revealing subterranean shafts, multi-level concourses, line-colored platform caverns, and TBM tunnels for all 14 stations.
+- Bottom 14-station Metro İstanbul linear strip diagram (solid for İBB section, dashed for Vision Extension) synchronized with both 2D and 3D map focus.
 - Toggleable full-width 18.84 km elevation graph from the top bar (solid İBB section, dotted Vision Extension; clicking any station focuses the map on it).
-- Right inspector drawer with station detail cards (segment/cumulative distances, DEM and rail elevations, transfers, copyable WGS84 coordinates), a `Structure` (`Yapı`) tab displaying Phase 1/3 vertical cutaway diagrams with an expandable lightbox modal (see [station design rationale](istasyonyapilari/istasyon-yapilari-en.md)), and three zoomed longitudinal profiles (Sular - Alibeyköy, Vialand - Kirazlı, Cendere).
+- Right inspector drawer with station detail cards (segment/cumulative distances, DEM and rail elevations, transfers, copyable WGS84 coordinates), a `Structure` (`Yapı`) tab displaying vertical cutaway diagrams for all 14 stations (6 existing/interchange + 8 concepts) with a direct 3D jump button and expandable lightbox modal (see [station design rationale](istasyonyapilari/istasyon-yapilari-en.md)), and three zoomed longitudinal profiles (Sular - Alibeyköy, Vialand - Kirazlı, Cendere).
 - Turkish / English language switcher and corridor-fitted vector SVG map export with OSM background and collision-free label placement.
 
 ## Running locally
@@ -108,14 +109,15 @@ Then open `http://localhost:4173` in a browser.
 
 | File | Role |
 |---|---|
-| `index.html` | Page layout, top toolbar, layer/inspector panels, structure modal, elevation dock, and bottom strip diagram |
-| `styles.css` | Metro İstanbul color tokens, WCAG AA contrast rules, and responsive mobile layout |
-| `app.js` | Leaflet map controller, viaduct piers and portals, interactive elevation graph, structure tab/modal, and zoomed profiles |
-| `structures.js` | Phase 1/3 vertical structural cutaway SVG generators and station specs for the 6 existing/interchange hubs |
+| `index.html` | Page layout, top toolbar, 2D/3D map containers, layer/inspector panels, structure modal, elevation dock, and bottom strip diagram |
+| `styles.css` | Metro İstanbul color tokens, WCAG AA contrast rules, 3D HUD styles, and responsive mobile layout |
+| `app.js` | Leaflet 2D map controller, 2D/3D state synchronization, interactive elevation graph, structure tab/modal, and zoomed profiles |
+| `map3d.js` | Lazy-loaded MapLibre GL JS + Three.js 3D WebGL corridor, viaduct, and underground X-ray station visualizer |
+| `structures.js` | Vertical structural cutaway SVG generators and specs for all 14 stations (6 existing/interchange + 8 concepts) |
 | `export.js` | Corridor-fitted vector SVG map export with OSM tile backdrop and collision-free label placement |
 | `data/stations.js` | 14 branch/vision stations, context transfer stations, and TR/EN interface copy |
 | `data/geometry.json` | OpenStreetMap rail geometries, curved corridor coordinates, and Copernicus / EU-DEM elevation profile |
-| `istasyonyapilari/` | Standalone exported station cutaway SVGs (Phase 1/3) plus Turkish and English design rationale documents |
+| `istasyonyapilari/` | Standalone exported station cutaway SVGs (14 / 14) plus Turkish and English design rationale documents |
 
 ## Sources
 

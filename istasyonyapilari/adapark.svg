@@ -1,0 +1,89 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" style="font-family: Inter, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;" viewBox="0 0 460 314" width="460" height="314" role="img" aria-label="15 Temmuz Mahallesi - Adapark istasyonu konsept kesiti">
+    <rect x="0" y="0" width="460" height="60" fill="#F8FAFC"/>
+    <rect x="0" y="60" width="460" height="254" fill="#EDF2F7"/>
+    <line x1="0" y1="60" x2="460" y2="60" stroke="#64748B" stroke-width="2"/>
+    <g>
+    <rect x="374" y="8" width="74" height="16" rx="3" fill="#F0FDF4" stroke="#04783B" stroke-width="1" stroke-dasharray="3 2"/>
+    <text x="411" y="19" text-anchor="middle" font-size="8" font-weight="700" fill="#04783B">KONSEPT</text>
+  </g>
+
+    <g>
+    <line x1="58" y1="60" x2="446" y2="60" stroke="#CBD5E1" stroke-width="0.9" stroke-dasharray="3 3"/>
+    <text x="52" y="56" text-anchor="end" font-size="9.5" font-weight="700" fill="#0E1E36" font-family="IBM Plex Mono, monospace">Z</text>
+    <text x="52" y="71" text-anchor="end" font-size="7.8" fill="#475569" font-family="IBM Plex Mono, monospace">+115m</text>
+  </g>
+    <g>
+    <line x1="58" y1="106" x2="446" y2="106" stroke="#CBD5E1" stroke-width="0.9" stroke-dasharray="3 3"/>
+    <text x="52" y="109" text-anchor="end" font-size="9.5" font-weight="700" fill="#0E1E36" font-family="IBM Plex Mono, monospace">B1</text>
+    
+  </g>
+    <g>
+    <line x1="58" y1="164" x2="446" y2="164" stroke="#CBD5E1" stroke-width="0.9" stroke-dasharray="3 3"/>
+    <text x="52" y="167" text-anchor="end" font-size="9.5" font-weight="700" fill="#0E1E36" font-family="IBM Plex Mono, monospace">B2/B3</text>
+    
+  </g>
+    <g>
+    <line x1="58" y1="252" x2="446" y2="252" stroke="#CBD5E1" stroke-width="0.9" stroke-dasharray="3 3"/>
+    <text x="52" y="255" text-anchor="end" font-size="9.5" font-weight="700" fill="#0E1E36" font-family="IBM Plex Mono, monospace">B4</text>
+    <text x="52" y="265" text-anchor="end" font-size="7.8" fill="#475569" font-family="IBM Plex Mono, monospace">-42m</text>
+  </g>
+
+    <!-- Sunken Daylight Park Plaza on Adapark side -->
+    <polygon points="104,60 198,60 184,88 118,88" fill="#DCFCE7" stroke="#04783B" stroke-width="1.3" stroke-dasharray="3 2"/>
+    <text x="151" y="48" text-anchor="middle" font-size="8.4" font-weight="700" fill="#04783B">Adapark Batık Meydan</text>
+    <text x="151" y="76" text-anchor="middle" font-size="7.3" fill="#04783B">Gün ışığı avlusu</text>
+
+    <g>
+    <rect x="316" y="49" width="20" height="11" rx="2" fill="#0E1E36"/>
+    <path d="M323,53 L326,57 L329,53" fill="none" stroke="#FFFFFF" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/>
+    <text x="326" y="44" text-anchor="middle" font-size="8.8" font-weight="700" fill="#0E1E36">15 Temmuz Mh.</text>
+  </g>
+
+    <!-- B1 Concourse -->
+    <rect x="88" y="88" width="286" height="34" rx="4" fill="#FFFFFF" stroke="#04783B" stroke-width="1.6" stroke-dasharray="5 3"/>
+    <text x="231" y="103" text-anchor="middle" font-size="9.2" font-weight="700" fill="#0E1E36">B1 Bilet Holü &amp; Gün Işığı Galerisi</text>
+    <text x="231" y="115" text-anchor="middle" font-size="7.7" fill="#475569">Park girişi + cadde bağlantısı</text>
+    <g>
+    <line x1="326" y1="60" x2="326" y2="88" stroke="#334155" stroke-width="1.5" stroke-dasharray="2.5 2"/>
+    <circle cx="326" cy="60" r="2.2" fill="#334155"/>
+    <circle cx="326" cy="88" r="2.2" fill="#334155"/>
+  </g>
+
+    <!-- B2/B3 Escalator &amp; Lift Core -->
+    <rect x="116" y="144" width="230" height="34" rx="4" fill="#FFFFFF" stroke="#04783B" stroke-width="1.3" stroke-dasharray="4 2"/>
+    <text x="231" y="160" text-anchor="middle" font-size="8.6" font-weight="600" fill="#0E1E36">B2/B3 Yürüyen Merdiven &amp; Asansör Arakatı</text>
+    <text x="231" y="172" text-anchor="middle" font-size="7.5" fill="#475569">12 yürüyen merdiven (3 kademe) · 4 asansör</text>
+
+    <g>
+    <line x1="164" y1="122" x2="164" y2="144" stroke="#334155" stroke-width="1.5" stroke-dasharray="2.5 2"/>
+    <circle cx="164" cy="122" r="2.2" fill="#334155"/>
+    <circle cx="164" cy="144" r="2.2" fill="#334155"/>
+  </g>
+    <g>
+    <line x1="298" y1="122" x2="298" y2="144" stroke="#04783B" stroke-width="2.2" />
+    <circle cx="298" cy="122" r="2.2" fill="#04783B"/>
+    <circle cx="298" cy="144" r="2.2" fill="#04783B"/>
+  </g>
+    <g>
+    <line x1="164" y1="178" x2="164" y2="224" stroke="#334155" stroke-width="1.5" stroke-dasharray="2.5 2"/>
+    <circle cx="164" cy="178" r="2.2" fill="#334155"/>
+    <circle cx="164" cy="224" r="2.2" fill="#334155"/>
+  </g>
+    <g>
+    <line x1="298" y1="178" x2="298" y2="224" stroke="#04783B" stroke-width="2.2" />
+    <circle cx="298" cy="178" r="2.2" fill="#04783B"/>
+    <circle cx="298" cy="224" r="2.2" fill="#04783B"/>
+  </g>
+
+    <!-- B4 NATM Cavern (-42m / +73m rail) -->
+    <rect x="92" y="224" width="278" height="52" rx="14" fill="#E8F5EE" stroke="#04783B" stroke-width="2.2" stroke-dasharray="5 3"/>
+    <g>
+    <rect x="104" y="232" width="32" height="15" rx="3" fill="#04783B"/>
+    <text x="120" y="243" text-anchor="middle" font-size="9.2" font-weight="700" fill="#FFFFFF">M2</text>
+  </g>
+    <text x="144" y="243" font-size="9.4" font-weight="700" fill="#0E1E36">Vizyon NATM Peron · -42 m</text>
+    <text x="231" y="260" text-anchor="middle" font-size="8" fill="#475569">+73 m ray (plato zirvesi) · 1 Ada · 2 Ray · PAKS</text>
+
+    <text x="230" y="302" text-anchor="middle" font-size="7.9" fill="#475569">Konsept tasarım · Adapark gün ışığı avlusu + 3 kademeli yürüyen merdiven çekirdeği</text>
+  </svg>

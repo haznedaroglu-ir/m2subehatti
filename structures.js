@@ -1,15 +1,24 @@
-/* Station Structural Cross-Sections (Part 1/3: 6 Existing & Interchange Hubs)
- * Verified data: Turkish Wikipedia station tables, İBB Open Data / raylisistem.github.io,
+/* Station Structural Cross-Sections (14 / 14 Complete: 6 Existing/Interchange + 8 Fictional Concepts)
+ * Verified existing data: Turkish Wikipedia station tables, İBB Open Data / raylisistem.github.io,
  * OSM Overpass exit nodes, and Oct 14, 2026 flood elevations from geometry.json.
  * Unpublished built depths (Sanayi M2, Seyrantepe M2, Kirazlı M1B) are explicitly marked with ~.
+ * All 8 new intermediate station designs are explicitly marked as Concept (isConcept: true).
  */
 
 export const STRUCTURE_STATION_IDS = [
   'sanayi',
   'seyrantepe',
+  'atlas-vadi',
+  'hamidiye',
+  'sular-idaresi',
   'alibeykoy-otogar',
   'circir',
+  'vialand',
+  'gaziosmanpasa',
   'bosna-cukurcesme',
+  'adapark',
+  'esenler-belediye',
+  'bagcilar-ciftlik',
   'kirazli'
 ];
 
@@ -174,6 +183,230 @@ export const STATION_STRUCTURES = {
     note: {
       tr: 'Kuzeyde iki galeri boşluğu (gün ışığı) barındıran ortak B1 bilet holü 5 girişi birbirine bağlar. M3 (22 m) üstte, M1B bir kat altta (B3) yer alır; M2 Vizyon (-27 m) M1B ile çakışmamak için B3 kotunda yanal bitişik konumlanıp B1/B2 koridoruna bağlanır.',
       en: 'A shared northern B1 concourse with two daylight skylights links all 5 exits. M3 (22 m) sits above M1B (B3); M2 Vision (-27 m) sits laterally adjacent at B3 to clear M1B and connects into the B1/B2 transfer hall.'
+    }
+  },
+  'atlas-vadi': {
+    id: 'atlas-vadi',
+    isConcept: true,
+    method: {
+      tr: 'Konsept: Dere içi ayaksız tek açıklıklı kutu kesitli viyadük + çelik/cam peron kanopisi',
+      en: 'Concept: Clear-span box-girder viaduct (no in-stream piers) + steel/glass canopy'
+    },
+    platforms: {
+      tr: '1 ada peronu (+36 m ray kotu, 2 ray, PAKS) · Viyadük tabliyesi üstünde',
+      en: '1 island platform (+36 m rail, 2 tracks, PSDs) · Directly on viaduct deck'
+    },
+    vertical: {
+      tr: 'Yükseltilmiş +15 m taşkın podyumundan 6 yüksek kapasiteli cam asansör + 4 yürüyen merdiven',
+      en: '6 high-capacity glass lifts + 4 escalators from raised +15 m flood podium'
+    },
+    depthSummary: {
+      tr: '+17 m (viyadük üstü · +36 m ray, +9 m Kağıthane Deresi üstünde 27 m açıklık)',
+      en: '+17 m (above ground · +36 m rail, 27 m clearance over +9 m Kağıthane Stream)'
+    },
+    exits: {
+      tr: ['Atlas Üniversitesi / Batı Yamacı Bilet Holü (+19 m)', 'Cendere Cd. Yükseltilmiş Taşkın Podyumu (~+15 m) & Üst Geçit', 'Vadistanbul / Doğu Omuz Bağlantısı'],
+      en: ['Atlas University / West Slope Ticket Hall (+19 m)', 'Cendere St. Raised Flood Podium (~+15 m) & Overpass', 'Vadistanbul / East Shoulder Link']
+    },
+    note: {
+      tr: 'Öneri/konsept tasarım: 14 Ekim 2026 Cendere taşkını sonrası aktif dere yatağına ayak konulmaz; taşıyıcı ayaklar yalnızca +19 m ve +28 m yamaç omuzlarındaki derin fore kazıklara oturur. Bilet holü ve teknik hacimler +11-12 m cadde tabanından yukarı alınır.',
+      en: 'Conceptual design: After the Oct 14, 2026 Cendere flood, no piers stand in the active streambed; piers anchor on deep bored piles on the +19 m and +28 m shoulders. Ticket hall and plant rooms sit clear of the +11-12 m roadbed.'
+    }
+  },
+  hamidiye: {
+    id: 'hamidiye',
+    isConcept: true,
+    method: {
+      tr: 'Konsept: Aç-Kapa B1 bilet holü + eliptik derin şaft + NATM kaverna',
+      en: 'Concept: Cut-and-cover B1 concourse + elliptical deep shaft + NATM cavern'
+    },
+    platforms: {
+      tr: '1 ada peronu (2 ray, PAKS) · NATM derin tünel kavernası',
+      en: '1 island platform (2 tracks, PSDs) · NATM deep tunnel cavern'
+    },
+    vertical: {
+      tr: '6 yüksek hızlı asansör (çift çekirdek) + acil kaçış merdivenleri (konsept)',
+      en: '6 high-speed lifts (dual cores) + pressurized emergency stairs (concept)'
+    },
+    depthSummary: {
+      tr: '-51 m (+58 m ray · +109 m Hamidiye sırtı)',
+      en: '-51 m (+58 m rail · +109 m Hamidiye ridge)'
+    },
+    exits: {
+      tr: ['Girne Cd. Ana Giriş Kanopisi (Z)', 'Hamidiye Mh. / Anadolu Cd. Girişi (Z)'],
+      en: ['Girne St. Main Glass Headhouse (Z)', 'Hamidiye Mh. / Anadolu St. Entry (Z)']
+    },
+    note: {
+      tr: 'Öneri/konsept tasarım: Cendere Viyadüğü batı tünel portalından (+38 m) sonra tırmanan hat, +109 m kotundaki Hamidiye sırtında derin şaftlı ve yüksek hızlı asansör odaklı M8/M11 tipi modern istasyonla yüzeye bağlanır.',
+      en: 'Conceptual design: Climbing from the Cendere Viaduct west portal (+38 m), the line serves the +109 m Hamidiye ridge via a modern M8/M11-style elliptical shaft station with dual high-speed lift cores.'
+    }
+  },
+  'sular-idaresi': {
+    id: 'sular-idaresi',
+    isConcept: true,
+    method: {
+      tr: 'Konsept: İki yamaç girişli Aç-Kapa B1 holü + ikiz derin şaft + NATM kaverna',
+      en: 'Concept: Dual-slope cut-and-cover B1 hall + twin deep shafts + NATM cavern'
+    },
+    platforms: {
+      tr: '1 ada peronu (2 ray, PAKS) · NATM derin kaverna',
+      en: '1 island platform (2 tracks, PSDs) · Deep NATM cavern'
+    },
+    vertical: {
+      tr: '8 yüksek hızlı asansör (4+4 çekirdek) + B1-B2 aktarma yürüyen merdivenleri (konsept)',
+      en: '8 high-speed lifts (4+4 cores) + B1-B2 concourse escalators (concept)'
+    },
+    depthSummary: {
+      tr: '-54 m (+32 m ray · +86 m zemin; Alibeyköy eğim dengeleme kotu)',
+      en: '-54 m (+32 m rail · +86 m ground; grade-balanced toward Alibeyköy)'
+    },
+    exits: {
+      tr: ['Kağıthane Merkez / Sular İdaresi Girişi (Z)', 'Nurtepe / Osmanpaşa Yamaç Girişi (Z)'],
+      en: ['Kağıthane Merkez / Sular İdaresi Entry (Z)', 'Nurtepe / Osmanpaşa Hillside Entry (Z)']
+    },
+    note: {
+      tr: 'Öneri/konsept tasarım: Alibeyköy Cep Otogarı yönündeki 71 m zemin düşüşünü -3,15% eğimde tutmak için peron -54 m kotunda konumlanır. Yüksek yoğunluklu Kağıthane Merkez ve Nurtepe akışı ikiz 4+4 yüksek hızlı asansör çekirdekleriyle dağıtılır.',
+      en: 'Conceptual design: Held at -54 m depth so the 71 m terrain drop toward Alibeyköy stays at -3.15%. Heavy passenger flow from Kağıthane Merkez and Nurtepe is handled by twin 4+4 high-speed lift banks.'
+    }
+  },
+  vialand: {
+    id: 'vialand',
+    isConcept: true,
+    method: {
+      tr: 'Konsept: İki kotlu istasyon (Üst +85 m derin şaft + Alt +33 m vadi giriş galerisi + NATM)',
+      en: 'Concept: Dual-elevation hub (Upper +85 m deep shaft + Lower +33 m valley adit + NATM)'
+    },
+    platforms: {
+      tr: '1 ada peronu (2 ray, PAKS) · +14 m ray kotunda derin NATM kaverna',
+      en: '1 island platform (2 tracks, PSDs) · Deep NATM cavern at +14 m rail'
+    },
+    vertical: {
+      tr: 'Üst şaft: 8 ekspres asansör (-71 m) · Vadi galerisi: 4 eğimli yürüyen merdiven + 2 asansör (-19 m)',
+      en: 'Upper shaft: 8 express lifts (-71 m) · Valley adit: 4 inclined escalators + 2 lifts (-19 m)'
+    },
+    depthSummary: {
+      tr: '-71 m (+85 m üst plato · +33 m vadi tabanından yalnızca -19 m örtü)',
+      en: '-71 m (+85 m upper plateau · only -19 m below +33 m valley floor)'
+    },
+    exits: {
+      tr: ['Vialand AVM / Yeşilpınar Üst Girişi (+85 m, Z+)', 'Vialand Vadisi Tabanı Alt Giriş Galerisi (+33 m, +1 m taşkın eşikli)'],
+      en: ['Vialand Mall / Yeşilpınar Upper Entry (+85 m, Z+)', 'Vialand Valley Floor Lower Adit Entry (+33 m, +1 m flood curb)']
+    },
+    note: {
+      tr: 'Öneri/konsept tasarım: Koridorun en derin istasyonu (-71 m) olmasına rağmen güneydeki Vialand Vadisi tabanından (+33 m) açılan eğimli galeri, vadi yolcularını yalnızca 19 m inişle doğrudan perona ulaştırır.',
+      en: 'Conceptual design: Despite being the deepest station on the line (-71 m from the plateau), an inclined valley-floor adit at +33 m gives valley riders direct access with only a 19 m vertical drop.'
+    }
+  },
+  gaziosmanpasa: {
+    id: 'gaziosmanpasa',
+    isConcept: true,
+    method: {
+      tr: 'Konsept: Geniş Aç-Kapa İETT aktarma holü + ikiz yüksek hızlı şaft + NATM kaverna',
+      en: 'Concept: Wide cut-and-cover İETT transfer concourse + twin express shafts + NATM cavern'
+    },
+    platforms: {
+      tr: '1 geniş ada peronu (2 ray, PAKS) · Yüksek hacimli ilçe merkezi kavernası',
+      en: '1 wide island platform (2 tracks, PSDs) · High-capacity district hub cavern'
+    },
+    vertical: {
+      tr: '10 yüksek hızlı ekspres asansör (5+5 ikiz kule) + 8 B1/B2 yürüyen merdiven (konsept)',
+      en: '10 high-speed express lifts (5+5 twin towers) + 8 B1/B2 escalators (concept)'
+    },
+    depthSummary: {
+      tr: '-69 m (+50 m ray · +119 m Gaziosmanpaşa Meydan sırtı)',
+      en: '-69 m (+50 m rail · +119 m Gaziosmanpaşa Square ridge)'
+    },
+    exits: {
+      tr: ['Gaziosmanpaşa Meydanı Ana Giriş (Z)', 'İETT Otobüs Peronları Kapalı Aktarma Kanopisi (Z)', 'Şemsipaşa / Sarıgöl Yaya Altgeçidi (B1)'],
+      en: ['Gaziosmanpaşa Square Main Plaza Entry (Z)', 'İETT Bus Terminal Covered Transfer Canopy (Z)', 'Şemsipaşa / Sarıgöl Pedestrian Underpass (B1)']
+    },
+    note: {
+      tr: 'Öneri/konsept tasarım: 400 bini aşan ilçe nüfusu ve büyük İETT peronunu karşılamak için geniş bir B1 aktarma katı ile ikiz 5+5 ekspres asansör kulesi öngörülür; -69 m kotu Vialand vadisinden +3,65% tırmanışı korur.',
+      en: 'Conceptual design: Sized for a 400,000+ district and major İETT bus hub with a wide B1 transfer hall and twin 5+5 express lift banks; the -69 m depth keeps the climb out of Vialand Valley at +3.65%.'
+    }
+  },
+  adapark: {
+    id: 'adapark',
+    isConcept: true,
+    method: {
+      tr: 'Konsept: Park yönlü batık gün ışığı avlusu (B1) + Aç-Kapa çekirdek + NATM kaverna',
+      en: 'Concept: Park-facing sunken daylight court (B1) + cut-and-cover core + NATM cavern'
+    },
+    platforms: {
+      tr: '1 ada peronu (2 ray, PAKS) · +73 m plato kotunda NATM kaverna',
+      en: '1 island platform (2 tracks, PSDs) · NATM cavern at +73 m plateau'
+    },
+    vertical: {
+      tr: '12 yürüyen merdiven (3 kademe) + 4 panoramik/hızlı asansör (konsept)',
+      en: '12 escalators (3 flights) + 4 lifts (concept)'
+    },
+    depthSummary: {
+      tr: '-42 m (+73 m ray · +115 m 15 Temmuz platosu)',
+      en: '-42 m (+73 m rail · +115 m 15 Temmuz plateau)'
+    },
+    exits: {
+      tr: ['Adapark Batık Meydan & Gün Işığı Girişi (Z/B1)', '15 Temmuz Mahallesi Cadde Girişi (Z)'],
+      en: ['Adapark Sunken Plaza & Daylight Atrium (Z/B1)', '15 Temmuz Neighborhood Street Entry (Z)']
+    },
+    note: {
+      tr: 'Öneri/konsept tasarım: Adapark tarafında doğal ışık alan batık bir avluyla B1 bilet holü ferahlatılır; -42 m derinlik Bosna Çukurçeşme (+72 m) ile neredeyse düz plato geçişi (+73 m) sağlar.',
+      en: 'Conceptual design: A landscaped sunken daylight court on the Adapark side brings natural light into the B1 concourse, while -42 m depth maintains a nearly level plateau run from Bosna Çukurçeşme (+72 m to +73 m).'
+    }
+  },
+  'esenler-belediye': {
+    id: 'esenler-belediye',
+    isConcept: true,
+    method: {
+      tr: 'Konsept: Geniş Aç-Kapa (diyafram duvarlı) 3 katlı kent meydanı istasyonu',
+      en: 'Concept: Wide diaphragm-wall cut-and-cover 3-level civic hub station'
+    },
+    platforms: {
+      tr: '1 geniş ada peronu (2 ray, PAKS) · Aç-Kapa B3 kutu kesit',
+      en: '1 wide island platform (2 tracks, PSDs) · Cut-and-cover B3 box'
+    },
+    vertical: {
+      tr: '16 yürüyen merdiven (8+8) + 4 asansör (yüksek yoğunluklu dağılım, konsept)',
+      en: '16 escalators (8+8) + 4 lifts (high-density distribution, concept)'
+    },
+    depthSummary: {
+      tr: '-30 m (+40 m ray · +70 m Esenler zemin kotu)',
+      en: '-30 m (+40 m rail · +70 m Esenler ground level)'
+    },
+    exits: {
+      tr: ['Esenler Belediyesi / Meydan Kanopisi (Z)', 'Birlik - Atışalanı Girişi (Z)', 'Turgut Reis - Tuna Yaya Altgeçidi (B1)'],
+      en: ['Esenler Municipality / Civic Plaza Canopy (Z)', 'Birlik - Atışalanı Entry (Z)', 'Turgut Reis - Tuna Underpass (B1)']
+    },
+    note: {
+      tr: 'Öneri/konsept tasarım: km² başına 71 bine yaklaşan Turgut Reis ve çevre mahalle yoğunluğunu karşılamak üzere orta derinlikte (-30 m), bol yürüyen merdivenli ve çift gün ışığı kanopili aç-kapa düzen seçilmiştir.',
+      en: 'Conceptual design: Built to absorb extreme neighborhood densities (up to ~71k/km² in Turgut Reis) with a mid-depth (-30 m) cut-and-cover box, twin daylight canopies, and high-throughput escalator banks.'
+    }
+  },
+  'bagcilar-ciftlik': {
+    id: 'bagcilar-ciftlik',
+    isConcept: true,
+    method: {
+      tr: 'Konsept: Vadi tabanı Aç-Kapa (su geçirimsiz diyafram) + yükseltilmiş taşkın eşikli girişler',
+      en: 'Concept: Valley-floor watertight cut-and-cover + raised flood-curb entrances'
+    },
+    platforms: {
+      tr: '1 ada peronu (2 ray, PAKS) · Sığ Aç-Kapa B2 peron katı',
+      en: '1 island platform (2 tracks, PSDs) · Shallow cut-and-cover B2 platform'
+    },
+    vertical: {
+      tr: '12 yürüyen merdiven (6+6) + 4 asansör · Hızlı 2 katlı erişim (konsept)',
+      en: '12 escalators (6+6) + 4 lifts · Fast 2-level access (concept)'
+    },
+    depthSummary: {
+      tr: '-25 m (+16 m ray · +41 m vadi tabanı; +0,8-1,0 m giriş eşiği)',
+      en: '-25 m (+16 m rail · +41 m valley floor; +0.8-1.0 m raised entry curbs)'
+    },
+    exits: {
+      tr: ['Çiftlik Meydanı Yükseltilmiş Girişi (+0,9 m eşik & drenaj ızgarası)', 'Kemalpaşa / Fatih Cd. Yükseltilmiş Girişi (+0,9 m eşik)', 'Sancaktepe / Yavuz Selim Altgeçidi (B1)'],
+      en: ['Çiftlik Square Raised Entry (+0.9 m curb & trench drain)', 'Kemalpaşa / Fatih St. Raised Entry (+0.9 m curb)', 'Sancaktepe / Yavuz Selim Underpass (B1)']
+    },
+    note: {
+      tr: 'Öneri/konsept tasarım: Beş yoğun mahalleye hizmet eden vadi tabanı istasyonu -25 m derinlikte sığ aç-kapa olarak çözülür; yüzey akışı riskine karşı tüm cadde girişleri +0,8-1,0 m yükseltilmiş eşik ve tam kesit drenaj ızgarasıyla korunur.',
+      en: 'Conceptual design: Serving five high-density valley-floor neighborhoods, this shallow -25 m cut-and-cover station shields all street portals with +0.8-1.0 m raised flood curbs and full-width trench drains.'
     }
   }
 };
@@ -595,18 +828,426 @@ function buildKirazliSvg(lang) {
   </svg>`;
 }
 
+function conceptBadge(lang, x = 374, y = 10) {
+  const tr = lang === 'tr';
+  return `<g>
+    <rect x="${x}" y="${y}" width="74" height="16" rx="3" fill="#F0FDF4" stroke="#04783B" stroke-width="1" stroke-dasharray="3 2"/>
+    <text x="${x + 37}" y="${y + 11}" text-anchor="middle" font-size="8" font-weight="700" fill="#04783B">${tr ? 'KONSEPT' : 'CONCEPT'}</text>
+  </g>`;
+}
+
+function buildAtlasVadiSvg(lang) {
+  const tr = lang === 'tr';
+  return `<svg viewBox="0 0 460 326" width="460" height="326" role="img" aria-label="${tr ? 'Atlas Üniversitesi-Vadi viyadük istasyonu konsept kesiti' : 'Atlas Üniversitesi-Vadi viaduct station concept cross-section'}">
+    <rect x="0" y="0" width="460" height="326" fill="#F8FAFC"/>
+    ${conceptBadge(lang, 374, 8)}
+
+    <!-- Cendere Valley terrain: West slope (+19m), Cendere St (+12m), Kağıthane Stream (+9m), East shoulder (+28m) -->
+    <path d="M0,192 L134,192 L162,226 L216,226 L232,248 L286,248 L302,220 L348,154 L460,154 L460,326 L0,326 Z" fill="#EDF2F7"/>
+    <!-- Normal stream water -->
+    <path d="M224,236 L294,236 L286,248 L232,248 Z" fill="#93C5FD"/>
+    <!-- Oct 14, 2026 flood surge zone covering roadbed (+12-13m) -->
+    <rect x="150" y="210" width="160" height="16" fill="#BFDBFE" opacity="0.52"/>
+    <line x1="150" y1="210" x2="310" y2="210" stroke="#DC2626" stroke-width="1.3" stroke-dasharray="4 2.5"/>
+    <text x="230" y="205" text-anchor="middle" font-size="7.5" font-weight="700" fill="#991B1B">${tr ? '14 Ekim 2026 sel kotu (Cendere Cd.)' : 'Oct 14, 2026 flood level (Cendere St.)'}</text>
+    <path d="M0,192 L134,192 L162,226 L216,226 L232,248 L286,248 L302,220 L348,154 L460,154" fill="none" stroke="#64748B" stroke-width="2"/>
+
+    ${levelGuide(96, 'P', '+36m', 50, 446)}
+    ${levelGuide(154, 'Z+', '+28m', 50, 446)}
+    ${levelGuide(192, 'Z', '+19m', 50, 152)}
+    ${levelGuide(248, 'D', '+9m', 50, 316)}
+
+    <!-- Deep bored-pile piers strictly on valley shoulders (ZERO in-stream piers) -->
+    <rect x="108" y="106" width="18" height="148" rx="2" fill="#94A3B8" stroke="#475569" stroke-width="1.2"/>
+    <rect x="358" y="106" width="18" height="132" rx="2" fill="#94A3B8" stroke="#475569" stroke-width="1.2"/>
+    <text x="117" y="268" text-anchor="middle" font-size="7.2" font-weight="600" fill="#475569">${tr ? 'Fore kazık (+19m)' : 'Bored piles (+19m)'}</text>
+    <text x="367" y="252" text-anchor="middle" font-size="7.2" font-weight="600" fill="#475569">${tr ? 'Fore kazık (+28m)' : 'Bored piles (+28m)'}</text>
+
+    <!-- Single Clear-Span Box Girder Viaduct Deck (+36m rail) -->
+    <rect x="54" y="96" width="388" height="14" rx="2" fill="#FEF3C7" stroke="#92400E" stroke-width="2"/>
+    <line x1="54" y1="103" x2="442" y2="103" stroke="#059A4D" stroke-width="3.5"/>
+
+    <!-- Glass & Steel M2 Station Canopy on Viaduct Deck -->
+    <path d="M126,96 L142,46 Q240,30 338,46 L354,96 Z" fill="#E8F5EE" fill-opacity="0.88" stroke="#04783B" stroke-width="2" stroke-dasharray="5 3"/>
+    ${linePill(154, 54, 'M2', '#04783B')}
+    <text x="194" y="65" font-size="9.2" font-weight="700" fill="#0E1E36">${tr ? 'Viyadük Ada Peronu (+36m)' : 'Viaduct Island Platform (+36m)'}</text>
+    <text x="242" y="81" text-anchor="middle" font-size="7.5" fill="#475569">${tr ? 'Çelik/cam kanopi · 2 Ray · PAKS · Tek açıklık' : 'Steel/glass canopy · 2 Tracks · PSDs · Clear-span'}</text>
+
+    <!-- Flood-Safe West Slope Ticket Hall (+19m) & Raised +15m Podium -->
+    <rect x="64" y="156" width="84" height="34" rx="4" fill="#FFFFFF" stroke="#04783B" stroke-width="1.5" stroke-dasharray="4 2"/>
+    <text x="106" y="171" text-anchor="middle" font-size="8.2" font-weight="700" fill="#0E1E36">${tr ? 'Bilet Holü (+19m)' : 'Ticket Hall (+19m)'}</text>
+    <text x="106" y="182" text-anchor="middle" font-size="7.2" fill="#475569">${tr ? 'Atlas Üni. yamacı' : 'Atlas Uni. slope'}</text>
+
+    <!-- Glass Lift Core from Raised Podium (+15m) up to Viaduct -->
+    <rect x="158" y="110" width="38" height="72" rx="3" fill="#F0FDF4" stroke="#04783B" stroke-width="1.4" stroke-dasharray="4 2"/>
+    <text x="177" y="142" text-anchor="middle" font-size="7.4" font-weight="700" fill="#04783B">${tr ? '6 As.' : '6 Lifts'}</text>
+    <text x="177" y="153" text-anchor="middle" font-size="7.1" fill="#475569">${tr ? '4 YM' : '4 Esc.'}</text>
+
+    <rect x="148" y="182" width="64" height="14" rx="2" fill="#0E1E36"/>
+    <text x="180" y="191.5" text-anchor="middle" font-size="7.1" font-weight="700" fill="#FFFFFF">${tr ? 'Podyum (+15m)' : 'Podium (+15m)'}</text>
+
+    <!-- Stream & Clear-Span Callout -->
+    <text x="259" y="262" text-anchor="middle" font-size="7.9" font-weight="700" fill="#1D4ED8">${tr ? 'Kağıthane Deresi (+9m)' : 'Kağıthane Stream (+9m)'}</text>
+    <text x="278" y="130" text-anchor="middle" font-size="7.6" font-weight="700" fill="#92400E">${tr ? '27 m açıklık · dere içi ayak yok' : '27 m clearance · zero in-stream piers'}</text>
+
+    <text x="230" y="314" text-anchor="middle" font-size="7.9" fill="#475569">${tr ? 'Konsept tasarım · 553 m Cendere Metro Viyadüğü + taşkın korumalı yamaç girişi' : 'Conceptual design · 553 m Cendere Metro Viaduct + flood-safe slope concourse'}</text>
+  </svg>`;
+}
+
+function buildHamidiyeSvg(lang) {
+  const tr = lang === 'tr';
+  return `<svg viewBox="0 0 460 318" width="460" height="318" role="img" aria-label="${tr ? 'Hamidiye derin şaft istasyonu konsept kesiti' : 'Hamidiye deep shaft station concept cross-section'}">
+    <rect x="0" y="0" width="460" height="60" fill="#F8FAFC"/>
+    <rect x="0" y="60" width="460" height="258" fill="#EDF2F7"/>
+    <line x1="0" y1="60" x2="460" y2="60" stroke="#64748B" stroke-width="2"/>
+    ${conceptBadge(lang, 374, 8)}
+
+    ${levelGuide(60, 'Z', '+109m')}
+    ${levelGuide(102, 'B1', '')}
+    ${levelGuide(172, 'B2/B3', '')}
+    ${levelGuide(258, 'M2', '-51m')}
+
+    ${exitPortal(142, 60, tr ? 'Girne Cd.' : 'Girne St.')}
+    ${exitPortal(302, 60, tr ? 'Hamidiye Mh.' : 'Hamidiye Mh.')}
+
+    <!-- B1 Cut-and-Cover Ticket Hall -->
+    <rect x="96" y="84" width="256" height="34" rx="4" fill="#FFFFFF" stroke="#04783B" stroke-width="1.6" stroke-dasharray="5 3"/>
+    <text x="224" y="99" text-anchor="middle" font-size="9.2" font-weight="700" fill="#0E1E36">${tr ? 'B1 Bilet Holü (Aç-Kapa · Cam Kanopi)' : 'B1 Ticket Hall (Cut-and-cover · Glass Canopy)'}</text>
+    <text x="224" y="111" text-anchor="middle" font-size="7.7" fill="#475569">${tr ? 'Girne Cd. &amp; Anadolu Cd. bağlantı holü' : 'Girne St. &amp; Anadolu St. link concourse'}</text>
+
+    ${shaftConnector(142, 60, 84, 'esc')}
+    ${shaftConnector(302, 60, 84, 'esc')}
+
+    <!-- Elliptical Deep Shaft with Dual High-Speed Lift Cores -->
+    <rect x="132" y="118" width="184" height="114" rx="12" fill="#F0FDF4" stroke="#04783B" stroke-width="1.6" stroke-dasharray="5 3"/>
+    <rect x="150" y="132" width="54" height="86" rx="4" fill="#FFFFFF" stroke="#04783B" stroke-width="1.2"/>
+    <text x="177" y="170" text-anchor="middle" font-size="8" font-weight="700" fill="#04783B">${tr ? '3 Hızlı' : '3 Express'}</text>
+    <text x="177" y="182" text-anchor="middle" font-size="7.6" fill="#475569">${tr ? 'Asansör' : 'Lifts'}</text>
+
+    <rect x="244" y="132" width="54" height="86" rx="4" fill="#FFFFFF" stroke="#04783B" stroke-width="1.2"/>
+    <text x="271" y="170" text-anchor="middle" font-size="8" font-weight="700" fill="#04783B">${tr ? '3 Hızlı' : '3 Express'}</text>
+    <text x="271" y="182" text-anchor="middle" font-size="7.6" fill="#475569">${tr ? 'Asansör' : 'Lifts'}</text>
+
+    <text x="224" y="168" text-anchor="middle" font-size="7.4" font-weight="600" fill="#475569">${tr ? 'Eliptik' : 'Elliptical'}</text>
+    <text x="224" y="179" text-anchor="middle" font-size="7.4" font-weight="600" fill="#475569">${tr ? 'Şaft' : 'Shaft'}</text>
+    <text x="224" y="191" text-anchor="middle" font-size="7.2" fill="#475569">-51 m</text>
+
+    <!-- Deep NATM Cavern (-51m / +58m rail) -->
+    <rect x="92" y="232" width="268" height="52" rx="14" fill="#E8F5EE" stroke="#04783B" stroke-width="2.2" stroke-dasharray="5 3"/>
+    ${linePill(104, 240, 'M2', '#04783B')}
+    <text x="144" y="251" font-size="9.4" font-weight="700" fill="#0E1E36">${tr ? 'NATM Ada Peronu · -51 m' : 'NATM Island Platform · -51 m'}</text>
+    <text x="226" y="268" text-anchor="middle" font-size="8" fill="#475569">${tr ? '+58 m ray · 2 Ray · PAKS · Cendere tırmanış devamı' : '+58 m rail · 2 Tracks · PSDs · Post-Cendere climb'}</text>
+
+    <text x="230" y="306" text-anchor="middle" font-size="7.9" fill="#475569">${tr ? 'Konsept tasarım (M8/M11 tipi derin şaft) · 6 ekspres asansör + acil merdiven çekirdeği' : 'Conceptual design (M8/M11-style deep shaft) · 6 express lifts + emergency stair core'}</text>
+  </svg>`;
+}
+
+function buildSularIdaresiSvg(lang) {
+  const tr = lang === 'tr';
+  return `<svg viewBox="0 0 460 318" width="460" height="318" role="img" aria-label="${tr ? 'Sular İdaresi-Osmanpaşa derin şaft istasyonu konsept kesiti' : 'Sular İdaresi-Osmanpaşa deep shaft station concept cross-section'}">
+    <rect x="0" y="0" width="460" height="60" fill="#F8FAFC"/>
+    <rect x="0" y="60" width="460" height="258" fill="#EDF2F7"/>
+    <line x1="0" y1="60" x2="460" y2="60" stroke="#64748B" stroke-width="2"/>
+    ${conceptBadge(lang, 374, 8)}
+
+    ${levelGuide(60, 'Z', '+86m')}
+    ${levelGuide(102, 'B1', '')}
+    ${levelGuide(174, 'B2-B4', '')}
+    ${levelGuide(258, 'M2', '-54m')}
+
+    ${exitPortal(126, 60, tr ? 'Kağıthane Mrk.' : 'Kağıthane Ctr.')}
+    ${exitPortal(316, 60, tr ? 'Nurtepe / Osmanpaşa' : 'Nurtepe / Osmanpaşa')}
+
+    <rect x="86" y="84" width="284" height="34" rx="4" fill="#FFFFFF" stroke="#04783B" stroke-width="1.6" stroke-dasharray="5 3"/>
+    <text x="228" y="99" text-anchor="middle" font-size="9.2" font-weight="700" fill="#0E1E36">${tr ? 'B1 Ortak Bilet Holü (Yüksek Yoğunluk Dağıtım)' : 'B1 Shared Ticket Hall (High-Density Distribution)'}</text>
+    <text x="228" y="111" text-anchor="middle" font-size="7.7" fill="#475569">${tr ? 'Kağıthane Merkez (~30k/km²) &amp; Nurtepe (~34k/km²)' : 'Kağıthane Merkez (~30k/km²) &amp; Nurtepe (~34k/km²)'}</text>
+
+    ${shaftConnector(126, 60, 84, 'esc')}
+    ${shaftConnector(316, 60, 84, 'esc')}
+
+    <!-- Twin 4+4 High-Speed Lift Shafts -->
+    <rect x="116" y="118" width="90" height="114" rx="6" fill="#F0FDF4" stroke="#04783B" stroke-width="1.5" stroke-dasharray="4 2.5"/>
+    <text x="161" y="170" text-anchor="middle" font-size="8.2" font-weight="700" fill="#04783B">${tr ? '4 Hızlı Asansör' : '4 Express Lifts'}</text>
+    <text x="161" y="183" text-anchor="middle" font-size="7.4" fill="#475569">${tr ? 'Kuzey Çekirdek' : 'North Core'}</text>
+
+    <rect x="250" y="118" width="90" height="114" rx="6" fill="#F0FDF4" stroke="#04783B" stroke-width="1.5" stroke-dasharray="4 2.5"/>
+    <text x="295" y="170" text-anchor="middle" font-size="8.2" font-weight="700" fill="#04783B">${tr ? '4 Hızlı Asansör' : '4 Express Lifts'}</text>
+    <text x="295" y="183" text-anchor="middle" font-size="7.4" fill="#475569">${tr ? 'Güney Çekirdek' : 'South Core'}</text>
+
+    <!-- NATM Cavern (-54m / +32m rail) -->
+    <rect x="86" y="232" width="286" height="52" rx="14" fill="#E8F5EE" stroke="#04783B" stroke-width="2.2" stroke-dasharray="5 3"/>
+    ${linePill(98, 240, 'M2', '#04783B')}
+    <text x="138" y="251" font-size="9.4" font-weight="700" fill="#0E1E36">${tr ? 'NATM Ada Peronu · -54 m' : 'NATM Island Platform · -54 m'}</text>
+    <text x="229" y="268" text-anchor="middle" font-size="8" fill="#475569">${tr ? '+32 m ray · Alibeyköy (-14 m) inişini -3,15% eğimde dengeler' : '+32 m rail · Caps drop to Alibeyköy (-14 m) at -3.15%'}</text>
+
+    <text x="230" y="306" text-anchor="middle" font-size="7.9" fill="#475569">${tr ? 'Konsept tasarım · İkiz 4+4 ekspres asansör şaftı · Alibeyköy 71 m düşüş dengeleme kotu' : 'Conceptual design · Twin 4+4 express lift shafts · Grade-balanced for 71 m Alibeyköy drop'}</text>
+  </svg>`;
+}
+
+function buildVialandSvg(lang) {
+  const tr = lang === 'tr';
+  return `<svg viewBox="0 0 460 332" width="460" height="332" role="img" aria-label="${tr ? 'Vialand iki kotlu derin istasyon konsept kesiti' : 'Vialand dual-level deep station concept cross-section'}">
+    <rect x="0" y="0" width="460" height="332" fill="#F8FAFC"/>
+    ${conceptBadge(lang, 374, 8)}
+
+    <!-- Sloping terrain: +85m Vialand plateau (left) dropping to +33m Vialand Valley floor (right) -->
+    <path d="M0,62 L238,62 L296,178 L460,178 L460,332 L0,332 Z" fill="#EDF2F7"/>
+    <path d="M0,62 L238,62 L296,178 L460,178" fill="none" stroke="#64748B" stroke-width="2"/>
+
+    ${levelGuide(62, 'Z+', '+85m', 50, 242)}
+    ${levelGuide(104, 'B1', '', 50, 242)}
+    ${levelGuide(178, 'Z', '+33m', 50, 446)}
+    ${levelGuide(268, 'M2', '-71m', 50, 446)}
+
+    <!-- Upper plateau entry (+85m) -->
+    ${exitPortal(142, 62, tr ? 'Vialand AVM / Yeşilpınar' : 'Vialand Mall / Yeşilpınar')}
+
+    <rect x="78" y="84" width="136" height="32" rx="4" fill="#FFFFFF" stroke="#04783B" stroke-width="1.5" stroke-dasharray="5 3"/>
+    <text x="146" y="99" text-anchor="middle" font-size="8.6" font-weight="700" fill="#0E1E36">${tr ? 'Üst B1 Bilet Holü' : 'Upper B1 Hall'}</text>
+    <text x="146" y="110" text-anchor="middle" font-size="7.4" fill="#475569">${tr ? '+85 m plato girişi' : '+85 m plateau entry'}</text>
+    ${shaftConnector(142, 62, 84, 'esc')}
+
+    <!-- Deep -71m Express Lift Shaft -->
+    <rect x="108" y="116" width="76" height="128" rx="6" fill="#F0FDF4" stroke="#04783B" stroke-width="1.6" stroke-dasharray="4 2.5"/>
+    <text x="146" y="172" text-anchor="middle" font-size="8" font-weight="700" fill="#04783B">${tr ? '8 Ekspres' : '8 Express'}</text>
+    <text x="146" y="184" text-anchor="middle" font-size="7.6" fill="#475569">${tr ? 'Asansör' : 'Lifts'}</text>
+    <text x="146" y="197" text-anchor="middle" font-size="7.4" font-weight="700" fill="#0E1E36">-71 m</text>
+
+    <!-- Lower Valley-Floor Entrance (+33m with +1m flood curb) -->
+    ${exitPortal(382, 178, tr ? 'Vialand Vadisi (+33m)' : 'Vialand Valley (+33m)')}
+    <rect x="336" y="186" width="96" height="28" rx="4" fill="#FFFFFF" stroke="#04783B" stroke-width="1.5" stroke-dasharray="4 2"/>
+    <text x="384" y="199" text-anchor="middle" font-size="8" font-weight="700" fill="#0E1E36">${tr ? 'Vadi Bilet Holü' : 'Valley Ticket Hall'}</text>
+    <text x="384" y="209" text-anchor="middle" font-size="7.1" fill="#475569">${tr ? '+1 m taşkın eşiği' : '+1 m flood curb'}</text>
+
+    <!-- Inclined Escalator Adit Gallery (-19m overburden!) -->
+    <path d="M352,214 L274,254 L274,274 L366,226 Z" fill="#F0FDF4" stroke="#04783B" stroke-width="1.5" stroke-dasharray="4 2"/>
+    <text x="358" y="268" text-anchor="middle" font-size="7.4" font-weight="700" fill="#04783B">${tr ? 'Vadi Galerisi (-19m)' : 'Valley Adit (-19m)'}</text>
+
+    <!-- Deepest NATM Cavern (-71m plateau / -19m valley floor / +14m rail) -->
+    <rect x="78" y="244" width="212" height="50" rx="14" fill="#E8F5EE" stroke="#04783B" stroke-width="2.2" stroke-dasharray="5 3"/>
+    ${linePill(90, 252, 'M2', '#04783B')}
+    <text x="130" y="263" font-size="9.2" font-weight="700" fill="#0E1E36">${tr ? 'Vizyon · -71 m (+14m)' : 'Vision · -71 m (+14m)'}</text>
+    <text x="184" y="280" text-anchor="middle" font-size="7.8" fill="#475569">${tr ? '1 Ada · 2 Ray · Vadi altında 19 m örtü' : '1 Island · 2 Tracks · 19 m valley cover'}</text>
+
+    <text x="230" y="320" text-anchor="middle" font-size="7.8" fill="#475569">${tr ? 'Konsept tasarım · Koridorun en derin kavernası (-71 m) + Vialand Vadisi tabanından doğrudan giriş' : 'Conceptual design · Deepest cavern (-71 m) + direct lower adit from Vialand Valley floor'}</text>
+  </svg>`;
+}
+
+function buildGaziosmanpasaSvg(lang) {
+  const tr = lang === 'tr';
+  return `<svg viewBox="0 0 460 326" width="460" height="326" role="img" aria-label="${tr ? 'Gaziosmanpaşa Meydanı ve İETT aktarma merkezi konsept kesiti' : 'Gaziosmanpaşa Square and İETT hub concept cross-section'}">
+    <rect x="0" y="0" width="460" height="62" fill="#F8FAFC"/>
+    <rect x="0" y="62" width="460" height="264" fill="#EDF2F7"/>
+    <line x1="0" y1="62" x2="460" y2="62" stroke="#64748B" stroke-width="2"/>
+    ${conceptBadge(lang, 374, 8)}
+
+    ${levelGuide(62, 'Z', '+119m')}
+    ${levelGuide(104, 'B1', '')}
+    ${levelGuide(180, 'Şaft', '')}
+    ${levelGuide(266, 'M2', '-69m')}
+
+    ${exitPortal(108, 62, tr ? 'GOP Meydanı' : 'GOP Square')}
+    <!-- Surface İETT Bus Terminal Canopy -->
+    <rect x="176" y="42" width="126" height="20" rx="3" fill="#FEF3C7" stroke="#92400E" stroke-width="1.5"/>
+    <text x="239" y="55" text-anchor="middle" font-size="8.2" font-weight="700" fill="#78350F">${tr ? 'İETT Otobüs Peronları' : 'İETT Bus Terminal'}</text>
+    ${exitPortal(368, 62, tr ? 'Şemsipaşa / Sarıgöl' : 'Şemsipaşa / Sarıgöl')}
+
+    <!-- Large District Hub B1 Concourse -->
+    <rect x="76" y="84" width="328" height="38" rx="4" fill="#FFFFFF" stroke="#04783B" stroke-width="1.6" stroke-dasharray="5 3"/>
+    <text x="240" y="100" text-anchor="middle" font-size="9.2" font-weight="700" fill="#0E1E36">${tr ? 'B1 İlçe Merkezi &amp; İETT Aktarma Holü' : 'B1 District Hub &amp; İETT Transfer Hall'}</text>
+    <text x="240" y="113" text-anchor="middle" font-size="7.7" fill="#475569">${tr ? '400.000+ ilçe nüfusu · 8 YM dağıtım koridoru' : '400,000+ district · 8 concourse escalators'}</text>
+
+    ${shaftConnector(108, 62, 84, 'esc')}
+    ${shaftConnector(239, 62, 84, 'esc')}
+    ${shaftConnector(368, 62, 84, 'esc')}
+
+    <!-- Twin 5+5 Express Lift Towers (-69m) -->
+    <rect x="112" y="122" width="102" height="118" rx="6" fill="#F0FDF4" stroke="#04783B" stroke-width="1.6" stroke-dasharray="4 2.5"/>
+    <text x="163" y="176" text-anchor="middle" font-size="8.4" font-weight="700" fill="#04783B">${tr ? '5 Ekspres Asansör' : '5 Express Lifts'}</text>
+    <text x="163" y="189" text-anchor="middle" font-size="7.4" fill="#475569">${tr ? 'Batı Kule (-69m)' : 'West Tower (-69m)'}</text>
+
+    <rect x="266" y="122" width="102" height="118" rx="6" fill="#F0FDF4" stroke="#04783B" stroke-width="1.6" stroke-dasharray="4 2.5"/>
+    <text x="317" y="176" text-anchor="middle" font-size="8.4" font-weight="700" fill="#04783B">${tr ? '5 Ekspres Asansör' : '5 Express Lifts'}</text>
+    <text x="317" y="189" text-anchor="middle" font-size="7.4" fill="#475569">${tr ? 'Doğu Kule (-69m)' : 'East Tower (-69m)'}</text>
+
+    <!-- Wide High-Capacity NATM Cavern (-69m / +50m rail) -->
+    <rect x="82" y="240" width="316" height="52" rx="14" fill="#E8F5EE" stroke="#04783B" stroke-width="2.2" stroke-dasharray="5 3"/>
+    ${linePill(94, 248, 'M2', '#04783B')}
+    <text x="134" y="259" font-size="9.4" font-weight="700" fill="#0E1E36">${tr ? 'Vizyon Geniş Ada Peronu · -69 m' : 'Vision Wide Island Platform · -69 m'}</text>
+    <text x="240" y="276" text-anchor="middle" font-size="8" fill="#475569">${tr ? '+50 m ray · 2 Ray · PAKS · Vialand tırmanışı +3,65%' : '+50 m rail · 2 Tracks · PSDs · +3.65% climb from Vialand'}</text>
+
+    <text x="230" y="314" text-anchor="middle" font-size="7.9" fill="#475569">${tr ? 'Konsept tasarım · 10 ekspres asansörlü (5+5) yüksek hacimli ilçe merkezi düğümü' : 'Conceptual design · 10 express lifts (5+5) high-capacity district transit hub'}</text>
+  </svg>`;
+}
+
+function buildAdaparkSvg(lang) {
+  const tr = lang === 'tr';
+  return `<svg viewBox="0 0 460 314" width="460" height="314" role="img" aria-label="${tr ? '15 Temmuz Mahallesi - Adapark istasyonu konsept kesiti' : '15 Temmuz Mahallesi - Adapark station concept cross-section'}">
+    <rect x="0" y="0" width="460" height="60" fill="#F8FAFC"/>
+    <rect x="0" y="60" width="460" height="254" fill="#EDF2F7"/>
+    <line x1="0" y1="60" x2="460" y2="60" stroke="#64748B" stroke-width="2"/>
+    ${conceptBadge(lang, 374, 8)}
+
+    ${levelGuide(60, 'Z', '+115m')}
+    ${levelGuide(106, 'B1', '')}
+    ${levelGuide(164, 'B2/B3', '')}
+    ${levelGuide(252, 'B4', '-42m')}
+
+    <!-- Sunken Daylight Park Plaza on Adapark side -->
+    <polygon points="104,60 198,60 184,88 118,88" fill="#DCFCE7" stroke="#04783B" stroke-width="1.3" stroke-dasharray="3 2"/>
+    <text x="151" y="48" text-anchor="middle" font-size="8.4" font-weight="700" fill="#04783B">${tr ? 'Adapark Batık Meydan' : 'Adapark Sunken Plaza'}</text>
+    <text x="151" y="76" text-anchor="middle" font-size="7.3" fill="#04783B">${tr ? 'Gün ışığı avlusu' : 'Daylight atrium'}</text>
+
+    ${exitPortal(326, 60, tr ? '15 Temmuz Mh.' : '15 Temmuz Mh.')}
+
+    <!-- B1 Concourse -->
+    <rect x="88" y="88" width="286" height="34" rx="4" fill="#FFFFFF" stroke="#04783B" stroke-width="1.6" stroke-dasharray="5 3"/>
+    <text x="231" y="103" text-anchor="middle" font-size="9.2" font-weight="700" fill="#0E1E36">${tr ? 'B1 Bilet Holü &amp; Gün Işığı Galerisi' : 'B1 Ticket Hall &amp; Daylight Gallery'}</text>
+    <text x="231" y="115" text-anchor="middle" font-size="7.7" fill="#475569">${tr ? 'Park girişi + cadde bağlantısı' : 'Park entry + street link'}</text>
+    ${shaftConnector(326, 60, 88, 'esc')}
+
+    <!-- B2/B3 Escalator & Lift Core -->
+    <rect x="116" y="144" width="230" height="34" rx="4" fill="#FFFFFF" stroke="#04783B" stroke-width="1.3" stroke-dasharray="4 2"/>
+    <text x="231" y="160" text-anchor="middle" font-size="8.6" font-weight="600" fill="#0E1E36">${tr ? 'B2/B3 Yürüyen Merdiven &amp; Asansör Arakatı' : 'B2/B3 Escalator &amp; Lift Mezzanine'}</text>
+    <text x="231" y="172" text-anchor="middle" font-size="7.5" fill="#475569">${tr ? '12 yürüyen merdiven (3 kademe) · 4 asansör' : '12 escalators (3 flights) · 4 lifts'}</text>
+
+    ${shaftConnector(164, 122, 144, 'esc')}
+    ${shaftConnector(298, 122, 144, 'lift')}
+    ${shaftConnector(164, 178, 224, 'esc')}
+    ${shaftConnector(298, 178, 224, 'lift')}
+
+    <!-- B4 NATM Cavern (-42m / +73m rail) -->
+    <rect x="92" y="224" width="278" height="52" rx="14" fill="#E8F5EE" stroke="#04783B" stroke-width="2.2" stroke-dasharray="5 3"/>
+    ${linePill(104, 232, 'M2', '#04783B')}
+    <text x="144" y="243" font-size="9.4" font-weight="700" fill="#0E1E36">${tr ? 'Vizyon NATM Peron · -42 m' : 'Vision NATM Platform · -42 m'}</text>
+    <text x="231" y="260" text-anchor="middle" font-size="8" fill="#475569">${tr ? '+73 m ray (plato zirvesi) · 1 Ada · 2 Ray · PAKS' : '+73 m rail (plateau crest) · 1 Island · 2 Tracks · PSDs'}</text>
+
+    <text x="230" y="302" text-anchor="middle" font-size="7.9" fill="#475569">${tr ? 'Konsept tasarım · Adapark gün ışığı avlusu + 3 kademeli yürüyen merdiven çekirdeği' : 'Conceptual design · Adapark daylight court + 3-flight escalator core'}</text>
+  </svg>`;
+}
+
+function buildEsenlerBelediyeSvg(lang) {
+  const tr = lang === 'tr';
+  return `<svg viewBox="0 0 460 310" width="460" height="310" role="img" aria-label="${tr ? 'Esenler Belediye aç-kapa istasyonu konsept kesiti' : 'Esenler Belediye cut-and-cover station concept cross-section'}">
+    <rect x="0" y="0" width="460" height="60" fill="#F8FAFC"/>
+    <rect x="0" y="60" width="460" height="250" fill="#EDF2F7"/>
+    <line x1="0" y1="60" x2="460" y2="60" stroke="#64748B" stroke-width="2"/>
+    ${conceptBadge(lang, 374, 8)}
+
+    ${levelGuide(60, 'Z', '+70m')}
+    ${levelGuide(102, 'B1', '')}
+    ${levelGuide(164, 'B2', '')}
+    ${levelGuide(244, 'B3', '-30m')}
+
+    ${exitPortal(104, 60, tr ? 'Birlik / Atışalanı' : 'Birlik / Atışalanı')}
+    ${exitPortal(226, 60, tr ? 'Esenler Bld. Meydan' : 'Esenler Civic Plaza')}
+    ${exitPortal(346, 60, tr ? 'Turgut Reis' : 'Turgut Reis')}
+
+    <!-- Twin Skylights -->
+    <polygon points="154,60 172,60 178,84 148,84" fill="#FEF9C3" opacity="0.75"/>
+    <polygon points="274,60 292,60 298,84 268,84" fill="#FEF9C3" opacity="0.75"/>
+
+    <!-- Wide Diaphragm-Wall Cut-and-Cover Box -->
+    <rect x="74" y="84" width="328" height="190" rx="6" fill="#F0FDF4" fill-opacity="0.55" stroke="#04783B" stroke-width="1.5" stroke-dasharray="5 3"/>
+
+    <rect x="86" y="88" width="304" height="32" rx="4" fill="#FFFFFF" stroke="#04783B" stroke-width="1.4" stroke-dasharray="4 2"/>
+    <text x="238" y="102" text-anchor="middle" font-size="9" font-weight="700" fill="#0E1E36">${tr ? 'B1 Geniş Kent Meydanı Bilet Holü' : 'B1 Wide Civic Plaza Concourse'}</text>
+    <text x="238" y="114" text-anchor="middle" font-size="7.6" fill="#475569">${tr ? '3 giriş · Çift gün ışığı kanopisi · 71k/km² Turgut Reis erişimi' : '3 exits · Twin daylight canopies · ~71k/km² Turgut Reis catchment'}</text>
+
+    <rect x="98" y="146" width="280" height="32" rx="4" fill="#FFFFFF" stroke="#04783B" stroke-width="1.3" stroke-dasharray="4 2"/>
+    <text x="238" y="161" text-anchor="middle" font-size="8.6" font-weight="600" fill="#0E1E36">${tr ? 'B2 Dağıtım Arakatı' : 'B2 Distribution Mezzanine'}</text>
+    <text x="238" y="172" text-anchor="middle" font-size="7.5" fill="#475569">${tr ? '16 yürüyen merdiven (8+8) · 4 asansör' : '16 escalators (8+8) · 4 lifts'}</text>
+
+    ${shaftConnector(104, 60, 88, 'esc')}
+    ${shaftConnector(226, 60, 88, 'esc')}
+    ${shaftConnector(346, 60, 88, 'esc')}
+    ${shaftConnector(154, 120, 146, 'esc')}
+    ${shaftConnector(320, 120, 146, 'esc')}
+    ${shaftConnector(154, 178, 214, 'esc')}
+    ${shaftConnector(238, 178, 214, 'lift')}
+    ${shaftConnector(320, 178, 214, 'esc')}
+
+    <!-- B3 Cut-and-Cover Platform (-30m / +40m rail) -->
+    <rect x="90" y="214" width="296" height="50" rx="10" fill="#E8F5EE" stroke="#04783B" stroke-width="2.2" stroke-dasharray="5 3"/>
+    ${linePill(102, 222, 'M2', '#04783B')}
+    <text x="142" y="233" font-size="9.4" font-weight="700" fill="#0E1E36">${tr ? 'Vizyon Aç-Kapa Peron · -30 m' : 'Vision Cut-and-cover · -30 m'}</text>
+    <text x="238" y="250" text-anchor="middle" font-size="8" fill="#475569">${tr ? '+40 m ray · Geniş 1 Ada Peronu · 2 Ray · PAKS' : '+40 m rail · Wide 1 Island Platform · 2 Tracks · PSDs'}</text>
+
+    <text x="230" y="298" text-anchor="middle" font-size="7.9" fill="#475569">${tr ? 'Konsept tasarım · Yüksek yolcu yoğunluğuna göre ölçeklenmiş 3 katlı aç-kapa kutu' : 'Conceptual design · 3-level cut-and-cover box sized for ultra-dense catchment'}</text>
+  </svg>`;
+}
+
+function buildBagcilarCiftlikSvg(lang) {
+  const tr = lang === 'tr';
+  return `<svg viewBox="0 0 460 300" width="460" height="300" role="img" aria-label="${tr ? 'Bağcılar Çiftlik vadi tabanı istasyonu konsept kesiti' : 'Bağcılar Çiftlik valley-floor station concept cross-section'}">
+    <rect x="0" y="0" width="460" height="64" fill="#F8FAFC"/>
+    <rect x="0" y="64" width="460" height="236" fill="#EDF2F7"/>
+    <line x1="0" y1="64" x2="460" y2="64" stroke="#64748B" stroke-width="2"/>
+    ${conceptBadge(lang, 374, 8)}
+
+    ${levelGuide(64, 'Z', '+41m')}
+    ${levelGuide(122, 'B1', '')}
+    ${levelGuide(224, 'B2', '-25m')}
+
+    <!-- Raised +0.9m Flood-Curb Entry Plazas -->
+    <rect x="92" y="57" width="84" height="7" rx="1.5" fill="#0E1E36"/>
+    <rect x="268" y="57" width="84" height="7" rx="1.5" fill="#0E1E36"/>
+    ${exitPortal(134, 57, tr ? 'Çiftlik Meydanı' : 'Çiftlik Square')}
+    ${exitPortal(310, 57, tr ? 'Kemalpaşa / Fatih' : 'Kemalpaşa / Fatih')}
+    <text x="222" y="54" text-anchor="middle" font-size="7.4" font-weight="700" fill="#991B1B">${tr ? '+0,9 m sel eşiği &amp; ızgara' : '+0.9 m flood curb &amp; drain'}</text>
+
+    <!-- Watertight Shallow Cut-and-Cover Box -->
+    <rect x="78" y="88" width="318" height="176" rx="6" fill="#F0FDF4" fill-opacity="0.6" stroke="#04783B" stroke-width="1.6" stroke-dasharray="5 3"/>
+
+    <!-- B1 Concourse -->
+    <rect x="92" y="98" width="290" height="38" rx="4" fill="#FFFFFF" stroke="#04783B" stroke-width="1.5" stroke-dasharray="4 2"/>
+    <text x="237" y="114" text-anchor="middle" font-size="9.2" font-weight="700" fill="#0E1E36">${tr ? 'B1 Vadi Tabanı Bilet Holü &amp; Altgeçit' : 'B1 Valley-Floor Concourse &amp; Underpass'}</text>
+    <text x="237" y="126" text-anchor="middle" font-size="7.6" fill="#475569">${tr ? '5 yoğun mahalleye hizmet (42k-60k/km²) · 12 YM, 4 As.' : 'Serves 5 dense neighborhoods (42k-60k/km²) · 12 esc., 4 lifts'}</text>
+
+    ${shaftConnector(134, 64, 98, 'esc')}
+    ${shaftConnector(310, 64, 98, 'esc')}
+    ${shaftConnector(154, 136, 196, 'esc')}
+    ${shaftConnector(237, 136, 196, 'lift')}
+    ${shaftConnector(318, 136, 196, 'esc')}
+
+    <!-- B2 Shallow Cut-and-Cover Platform (-25m / +16m rail) -->
+    <rect x="92" y="196" width="290" height="54" rx="10" fill="#E8F5EE" stroke="#04783B" stroke-width="2.2" stroke-dasharray="5 3"/>
+    ${linePill(104, 205, 'M2', '#04783B')}
+    <text x="144" y="216" font-size="9.4" font-weight="700" fill="#0E1E36">${tr ? 'Vizyon Sığ Aç-Kapa · -25 m' : 'Vision Shallow Cut-and-cover · -25 m'}</text>
+    <text x="237" y="233" text-anchor="middle" font-size="8" fill="#475569">${tr ? '+16 m ray · 1 Ada Peronu · 2 Ray · PAKS · Hızlı 2 katlı erişim' : '+16 m rail · 1 Island · 2 Tracks · PSDs · Fast 2-level access'}</text>
+
+    <text x="230" y="288" text-anchor="middle" font-size="7.9" fill="#475569">${tr ? 'Konsept tasarım · Su geçirimsiz diyafram kutusu + yükseltilmiş yüzey akışı koruması' : 'Conceptual design · Watertight diaphragm box + raised surface-runoff protection'}</text>
+  </svg>`;
+}
+
 export function buildStationStructureSvg(stationId, lang = 'tr') {
   switch (stationId) {
     case 'sanayi':
       return buildSanayiSvg(lang);
     case 'seyrantepe':
       return buildSeyrantepeSvg(lang);
+    case 'atlas-vadi':
+      return buildAtlasVadiSvg(lang);
+    case 'hamidiye':
+      return buildHamidiyeSvg(lang);
+    case 'sular-idaresi':
+      return buildSularIdaresiSvg(lang);
     case 'alibeykoy-otogar':
       return buildAlibeykoySvg(lang);
     case 'circir':
       return buildCircirSvg(lang);
+    case 'vialand':
+      return buildVialandSvg(lang);
+    case 'gaziosmanpasa':
+      return buildGaziosmanpasaSvg(lang);
     case 'bosna-cukurcesme':
       return buildBosnaSvg(lang);
+    case 'adapark':
+      return buildAdaparkSvg(lang);
+    case 'esenler-belediye':
+      return buildEsenlerBelediyeSvg(lang);
+    case 'bagcilar-ciftlik':
+      return buildBagcilarCiftlikSvg(lang);
     case 'kirazli':
       return buildKirazliSvg(lang);
     default:
