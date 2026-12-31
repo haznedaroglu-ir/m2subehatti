@@ -151,3 +151,7 @@ Ardından tarayıcıda `http://localhost:4173` adresini açın.
 ## Lisans
 
 Bu depo [MIT + No Capture License (MITNC-1.1)](LICENSE) (`LicenseRef-MITNC-1.1`) ile lisanslanmıştır. Üçüncü taraf harita verileri ve logolar kendi lisans ve kullanım koşullarına tabidir.
+
+## İletişim
+
+[İletişim](mailto:ibrahimrhaznedaroglu@outlook.com.tr)
