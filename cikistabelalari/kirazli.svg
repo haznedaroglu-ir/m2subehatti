@@ -1,9 +1,9 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 420 420" width="420" height="420" style="font-family: 'IBM Plex Sans', Inter, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;" role="img" aria-label="Kirazlı - M2 Çıkış Tabelası">
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 420 401" width="420" height="401" style="font-family: 'IBM Plex Sans', Inter, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;" role="img" aria-label="Kirazlı - M2 Çıkış Tabelası">
   <defs>
-    <clipPath id="sign-clip-kirazli"><rect x="1" y="1" width="418" height="418" rx="4" ry="4"/></clipPath>
+    <clipPath id="sign-clip-kirazli"><rect x="1" y="1" width="418" height="399" rx="4" ry="4"/></clipPath>
   </defs>
-  <rect x="1" y="1" width="418" height="418" rx="4" ry="4" fill="#F8F8F6"/>
+  <rect x="1" y="1" width="418" height="399" rx="4" ry="4" fill="#F8F8F6"/>
   <g clip-path="url(#sign-clip-kirazli)">
     <!-- Official M2 Green top strip -->
     <rect x="0" y="0" width="420" height="16" fill="#059A4D"/>
@@ -40,26 +40,25 @@
     <text x="383.0" y="222.5" text-anchor="middle" font-size="12.5" font-weight="800" fill="#0E1E36">M3</text>
     <text x="58" y="224" font-size="15.5" font-weight="600" fill="#111827">-</text>
     <text x="70" y="224" font-size="15.5" font-weight="600" fill="#111827">Ahmet Yesevi Caddesi</text>
-    <text x="70" y="246" font-size="11.5" font-weight="500" fill="#475569">(M2 girişi M3 B2 katında / M2 entry on M3 level)</text>
-    <line x1="0" y1="264" x2="420" y2="264" stroke="#111827" stroke-width="1.1"/>
-    <rect x="18" y="276" width="26" height="26" fill="none" stroke="#111827" stroke-width="1.8"/>
-    <text x="31" y="295" text-anchor="middle" font-size="16.5" font-weight="700" fill="#111827">4</text>
-    <text x="58" y="295" font-size="15.5" font-weight="600" fill="#111827">-</text>
-    <text x="70" y="295" font-size="15.5" font-weight="600" fill="#111827">Mevlana Caddesi</text>
-    <text x="58" y="319" font-size="15.5" font-weight="600" fill="#111827">-</text>
-    <text x="70" y="319" font-size="15.5" font-weight="600" fill="#111827">Mevlana Parkı</text>
-    <line x1="0" y1="338" x2="420" y2="338" stroke="#111827" stroke-width="1.1"/>
-    <rect x="18" y="350" width="26" height="26" fill="none" stroke="#111827" stroke-width="1.8"/>
-    <text x="31" y="369" text-anchor="middle" font-size="16.5" font-weight="700" fill="#111827">5</text>
-    <text x="58" y="369" font-size="15.5" font-weight="600" fill="#111827">-</text>
-    <text x="70" y="369" font-size="15.5" font-weight="600" fill="#111827">Kazım Karabekir Mahallesi</text>
+    <line x1="0" y1="245" x2="420" y2="245" stroke="#111827" stroke-width="1.1"/>
+    <rect x="18" y="257" width="26" height="26" fill="none" stroke="#111827" stroke-width="1.8"/>
+    <text x="31" y="276" text-anchor="middle" font-size="16.5" font-weight="700" fill="#111827">4</text>
+    <text x="58" y="276" font-size="15.5" font-weight="600" fill="#111827">-</text>
+    <text x="70" y="276" font-size="15.5" font-weight="600" fill="#111827">Mevlana Caddesi</text>
+    <text x="58" y="300" font-size="15.5" font-weight="600" fill="#111827">-</text>
+    <text x="70" y="300" font-size="15.5" font-weight="600" fill="#111827">Mevlana Parkı</text>
+    <line x1="0" y1="319" x2="420" y2="319" stroke="#111827" stroke-width="1.1"/>
+    <rect x="18" y="331" width="26" height="26" fill="none" stroke="#111827" stroke-width="1.8"/>
+    <text x="31" y="350" text-anchor="middle" font-size="16.5" font-weight="700" fill="#111827">5</text>
+    <text x="58" y="350" font-size="15.5" font-weight="600" fill="#111827">-</text>
+    <text x="70" y="350" font-size="15.5" font-weight="600" fill="#111827">Kazım Karabekir Mahallesi</text>
     <!-- Self-identifying station footer -->
-    <rect x="0" y="390" width="420" height="30" fill="#F1F5F9"/>
-    <line x1="0" y1="390" x2="420" y2="390" stroke="#CBD5E1" stroke-width="1"/>
-    <rect x="18" y="397" width="24" height="16" rx="3" fill="#04783B"/>
-    <text x="30" y="408.5" text-anchor="middle" font-size="9.5" font-weight="800" fill="#FFFFFF">M2</text>
-    <text x="48" y="409" font-size="11.5" font-weight="600" fill="#334155">Kirazlı</text>
-    <text x="402" y="409" text-anchor="end" font-size="10.5" font-weight="500" fill="#475569">Metro İstanbul</text>
+    <rect x="0" y="371" width="420" height="30" fill="#F1F5F9"/>
+    <line x1="0" y1="371" x2="420" y2="371" stroke="#CBD5E1" stroke-width="1"/>
+    <rect x="18" y="378" width="24" height="16" rx="3" fill="#04783B"/>
+    <text x="30" y="389.5" text-anchor="middle" font-size="9.5" font-weight="800" fill="#FFFFFF">M2</text>
+    <text x="48" y="390" font-size="11.5" font-weight="600" fill="#334155">Kirazlı</text>
+    <text x="402" y="390" text-anchor="end" font-size="10.5" font-weight="500" fill="#475569">Metro İstanbul</text>
   </g>
-  <rect x="1" y="1" width="418" height="418" rx="4" ry="4" fill="none" stroke="#CBD5E1" stroke-width="1.5"/>
+  <rect x="1" y="1" width="418" height="399" rx="4" ry="4" fill="none" stroke="#CBD5E1" stroke-width="1.5"/>
 </svg>

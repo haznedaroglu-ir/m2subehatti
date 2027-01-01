@@ -1,9 +1,9 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 420 338" width="420" height="338" style="font-family: 'IBM Plex Sans', Inter, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;" role="img" aria-label="Hamidiye - M2 Çıkış Tabelası">
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 420 319" width="420" height="319" style="font-family: 'IBM Plex Sans', Inter, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;" role="img" aria-label="Hamidiye - M2 Çıkış Tabelası">
   <defs>
-    <clipPath id="sign-clip-hamidiye"><rect x="1" y="1" width="418" height="336" rx="4" ry="4"/></clipPath>
+    <clipPath id="sign-clip-hamidiye"><rect x="1" y="1" width="418" height="317" rx="4" ry="4"/></clipPath>
   </defs>
-  <rect x="1" y="1" width="418" height="336" rx="4" ry="4" fill="#F8F8F6"/>
+  <rect x="1" y="1" width="418" height="317" rx="4" ry="4" fill="#F8F8F6"/>
   <g clip-path="url(#sign-clip-hamidiye)">
     <!-- Official M2 Green top strip -->
     <rect x="0" y="0" width="420" height="16" fill="#059A4D"/>
@@ -36,14 +36,13 @@
     <text x="70" y="246" font-size="15.5" font-weight="600" fill="#111827">Ferman Caddesi</text>
     <text x="58" y="270" font-size="15.5" font-weight="600" fill="#111827">-</text>
     <text x="70" y="270" font-size="15.5" font-weight="600" fill="#111827">Hz. Ebubekir Camii</text>
-    <text x="70" y="290" font-size="11.5" font-weight="500" fill="#475569">(Kot farkı erişimi / Elevation-diff access)</text>
     <!-- Self-identifying station footer -->
-    <rect x="0" y="308" width="420" height="30" fill="#F1F5F9"/>
-    <line x1="0" y1="308" x2="420" y2="308" stroke="#CBD5E1" stroke-width="1"/>
-    <rect x="18" y="315" width="24" height="16" rx="3" fill="#04783B"/>
-    <text x="30" y="326.5" text-anchor="middle" font-size="9.5" font-weight="800" fill="#FFFFFF">M2</text>
-    <text x="48" y="327" font-size="11.5" font-weight="600" fill="#334155">Hamidiye</text>
-    <text x="402" y="327" text-anchor="end" font-size="10.5" font-weight="500" fill="#475569">Metro İstanbul</text>
+    <rect x="0" y="289" width="420" height="30" fill="#F1F5F9"/>
+    <line x1="0" y1="289" x2="420" y2="289" stroke="#CBD5E1" stroke-width="1"/>
+    <rect x="18" y="296" width="24" height="16" rx="3" fill="#04783B"/>
+    <text x="30" y="307.5" text-anchor="middle" font-size="9.5" font-weight="800" fill="#FFFFFF">M2</text>
+    <text x="48" y="308" font-size="11.5" font-weight="600" fill="#334155">Hamidiye</text>
+    <text x="402" y="308" text-anchor="end" font-size="10.5" font-weight="500" fill="#475569">Metro İstanbul</text>
   </g>
-  <rect x="1" y="1" width="418" height="336" rx="4" ry="4" fill="none" stroke="#CBD5E1" stroke-width="1.5"/>
+  <rect x="1" y="1" width="418" height="317" rx="4" ry="4" fill="none" stroke="#CBD5E1" stroke-width="1.5"/>
 </svg>
