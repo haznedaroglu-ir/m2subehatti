@@ -2,7 +2,7 @@
 
 [Türkçe](README.md) | **English** | [Station Structures (14 / 14)](istasyonyapilari/istasyon-yapilari-en.md)
 
-## STATUS: STATION STRUCTURES & 3D MAP COMPLETED (2/3 · 14/14)
+## STATUS: STATION STRUCTURES, 3D MAP & EXIT SIGNAGE COMPLETED (3/3 · 14/14)
 
 ![M2 Sanayi Mahallesi - Çırçır (+ Kirazlı Vision) 14-station linear strip diagram](assets/hat-semasi-en.svg)
 
@@ -88,11 +88,12 @@ During the October 14, 2026 Istanbul cloudburst (reaching 264-277 kg/m² in 24 h
 
 ## What is in the app
 
-- OSM and Satellite (Esri World Imagery) basemap switcher with independent toggles for transfer lines, viaduct/grade callouts, and station labels.
-- One-click **3D Map (MapLibre GL JS + Three.js)** mode from the top bar: renders geo-positioned, bearing-aligned 3D surface architecture (street headhouses, 553 m Cendere Metro Viaduct, Alibeyköy passive skybridge) alongside an **Underground X-Ray** toggle revealing subterranean shafts, multi-level concourses, line-colored platform caverns, and TBM tunnels for all 14 stations.
+- OSM and Satellite (Esri World Imagery) basemap switcher with independent toggles for transfer lines, viaduct/grade callouts, station labels, and **station exits**.
+- **Metro İstanbul Exit Signage (14 / 14 · M2 Green strip SVGs):** Clicking any station renders its standalone Metro İstanbul *Çıkış Tabelası* (`cikistabelalari/*.svg`) right inside the `Station` tab with an expandable lightbox and clickable numbered exit jumpers that fly directly to each exit's exact GPS pin on both 2D and 3D maps. Includes the official orange `T4` logo badge on Bosna Çukurçeşme Exit 2, the `23:00 - 09:00` closure notice on Adapark Exit 3, and indoor mall / valley-floor / elevation-difference annotations for Vialand and Hamidiye.
+- One-click **3D Map (MapLibre GL JS + Three.js)** mode from the top bar: renders geo-positioned 3D surface headhouses at every exact exit coordinate, underground pedestrian adit tunnels, the 553 m Cendere Metro Viaduct, and the Alibeyköy passive skybridge alongside an **Underground X-Ray** toggle revealing subterranean shafts, multi-level concourses (with M2 entering on M3's `B2` floor at Kirazlı and sharing M7's `B1` floor at Çırçır), line-colored platform caverns, and TBM tunnels for all 14 stations.
 - Bottom 14-station Metro İstanbul linear strip diagram (solid for İBB section, dashed for Vision Extension) synchronized with both 2D and 3D map focus.
 - Toggleable full-width 18.84 km elevation graph from the top bar (solid İBB section, dotted Vision Extension; clicking any station focuses the map on it).
-- Right inspector drawer with station detail cards (segment/cumulative distances, DEM and rail elevations, transfers, copyable WGS84 coordinates), a `Structure` (`Yapı`) tab displaying vertical cutaway diagrams for all 14 stations (6 existing/interchange + 8 concepts) with a direct 3D jump button and expandable lightbox modal (see [station design rationale](istasyonyapilari/istasyon-yapilari-en.md)), and three zoomed longitudinal profiles (Sular - Alibeyköy, Vialand - Kirazlı, Cendere).
+- Right inspector drawer with station detail cards (segment/cumulative distances, DEM and rail elevations, exit signage, transfers, copyable WGS84 coordinates), a `Structure` (`Yapı`) tab displaying vertical cutaway diagrams for all 14 stations (6 existing/interchange + 8 concepts) with a direct 3D jump button and expandable lightbox modal (see [station design rationale](istasyonyapilari/istasyon-yapilari-en.md)), and three zoomed longitudinal profiles (Sular - Alibeyköy, Vialand - Kirazlı, Cendere).
 - Turkish / English language switcher and corridor-fitted vector SVG map export with OSM background and collision-free label placement.
 
 ## Running locally
@@ -109,15 +110,17 @@ Then open `http://localhost:4173` in a browser.
 
 | File | Role |
 |---|---|
-| `index.html` | Page layout, top toolbar, 2D/3D map containers, layer/inspector panels, structure modal, elevation dock, and bottom strip diagram |
-| `styles.css` | Metro İstanbul color tokens, WCAG AA contrast rules, 3D HUD styles, and responsive mobile layout |
-| `app.js` | Leaflet 2D map controller, 2D/3D state synchronization, interactive elevation graph, structure tab/modal, and zoomed profiles |
-| `map3d.js` | Lazy-loaded MapLibre GL JS + Three.js 3D WebGL corridor, viaduct, and underground X-ray station visualizer |
+| `index.html` | Page layout, top toolbar, 2D/3D map containers, layer/inspector panels, structure/signage modal, elevation dock, and bottom strip diagram |
+| `styles.css` | Metro İstanbul color tokens, WCAG AA contrast rules, exit signage / 2D-3D exit pin styles, and responsive mobile layout |
+| `app.js` | Leaflet 2D map & exit layer controller, 2D/3D state sync, exit signage card/lightbox, interactive elevation graph, structure tab, and zoomed profiles |
+| `map3d.js` | Lazy-loaded MapLibre GL JS + Three.js 3D WebGL corridor, exact-GPS 3D exit headhouses/adits, viaduct, and underground X-ray visualizer |
 | `structures.js` | Vertical structural cutaway SVG generators and specs for all 14 stations (6 existing/interchange + 8 concepts) |
 | `export.js` | Corridor-fitted vector SVG map export with OSM tile backdrop and collision-free label placement |
 | `data/stations.js` | 14 branch/vision stations, context transfer stations, and TR/EN interface copy |
+| `data/exits.js` | Numbered WGS84 exit coordinates, destinations, line badges, and special signage notices for all 14 stations |
 | `data/geometry.json` | OpenStreetMap rail geometries, curved corridor coordinates, and Copernicus / EU-DEM elevation profile |
 | `istasyonyapilari/` | Standalone exported station cutaway SVGs (14 / 14) plus Turkish and English design rationale documents |
+| `cikistabelalari/` | Standalone Metro İstanbul exit signage SVGs (14 / 14) styled with the M2 green header strip |
 
 ## Sources
 
@@ -152,3 +155,7 @@ Then open `http://localhost:4173` in a browser.
 ## License
 
 This repository is licensed under the [MIT + No Capture License (MITNC-1.1)](LICENSE) (`LicenseRef-MITNC-1.1`). Third-party map data and logos remain subject to their respective licenses and terms of use.
+
+## Contact
+
+[Contact](mailto:ibrahimrhaznedaroglu@outlook.com.tr)

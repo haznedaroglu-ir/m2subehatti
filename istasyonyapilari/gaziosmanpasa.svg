@@ -1,5 +1,5 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<svg xmlns="http://www.w3.org/2000/svg" style="font-family: Inter, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;" viewBox="0 0 460 326" width="460" height="326" role="img" aria-label="Gaziosmanpaşa Meydanı ve İETT aktarma merkezi konsept kesiti">
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 460 326" width="460" height="326" role="img" aria-label="Gaziosmanpaşa Meydanı ve İETT aktarma merkezi konsept kesiti">
     <rect x="0" y="0" width="460" height="62" fill="#F8FAFC"/>
     <rect x="0" y="62" width="460" height="264" fill="#EDF2F7"/>
     <line x1="0" y1="62" x2="460" y2="62" stroke="#64748B" stroke-width="2"/>

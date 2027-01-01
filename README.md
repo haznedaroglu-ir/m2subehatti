@@ -2,7 +2,7 @@
 
 **Türkçe** | [English](README.en.md) | [İstasyon Yapıları (14 / 14)](istasyonyapilari/istasyon-yapilari-tr.md)
 
-## DURUM: İSTASYON YAPILARI VE 3D HARİTA TAMAMLANDI (2/3 · 14/14)
+## DURUM: İSTASYON YAPILARI, 3D HARİTA VE ÇIKIŞ TABELALARI TAMAMLANDI (3/3 · 14/14)
 
 ![M2 Sanayi Mahallesi - Çırçır (+ Kirazlı Vizyon) 14 istasyonlu hat şeması](assets/hat-semasi-tr.svg)
 
@@ -87,11 +87,12 @@ Vizyon Uzatmasında Vialand güneyindeki vadi tabanı 33 m kotuna iner ve hemen 
 
 ## Uygulamada neler var
 
-- OSM ve Uydu (Esri World Imagery) altlık geçişi ile aktarma hatları, viyadük/kot etiketleri ve istasyon isimleri için ayrı katman anahtarları.
-- Üst çubuktan tek tıkla geçilebilen **3D Harita (MapLibre GL JS + Three.js)** görünümü: tüm 14 istasyonun yüzey giriş kanopileri, 553 m Cendere Metro Viyadüğü, Alibeyköy pasif üst geçidi ve **Yeraltı X-Ray** modunda zemin altındaki derin şaftlar, çok katlı holler, hat renkli peron kavernaları ve TBM tünelleri gerçek koordinatlarına ve hat eksenine hizalı olarak 3 boyutlu incelenir.
+- OSM ve Uydu (Esri World Imagery) altlık geçişi ile aktarma hatları, viyadük/kot etiketleri, istasyon isimleri ve **istasyon çıkışları** için ayrı katman anahtarları.
+- **Metro İstanbul Çıkış Tabelaları (14 / 14 · M2 Yeşil şeritli SVG):** Haritadan herhangi bir istasyona tıklandığında `İstasyon` sekmesinde ilgili istasyonun özgün çıkış tabelası (`cikistabelalari/*.svg`), büyütme penceresi ve her çıkışın gerçek GPS koordinatına odaklanan etkileşimli çıkış düğmeleri gösterilir. Bosna Çukurçeşme 2 no'lu çıkışta turuncu `T4` logosu, Adapark 3 no'lu çıkışta `23:00 - 09:00` kapalı saat uyarısı, Vialand 1/4 ve Hamidiye 3 no'lu çıkışlarda AVM içi / vadi tabanı / kot farkı notları yer alır.
+- Üst çubuktan tek tıkla geçilebilen **3D Harita (MapLibre GL JS + Three.js)** görünümü: tüm 14 istasyonun gerçek çıkış koordinatlarına yerleştirilmiş cam giriş kanopileri, yeraltı yaya galerileri, 553 m Cendere Metro Viyadüğü, Alibeyköy pasif üst geçidi ve **Yeraltı X-Ray** modunda derin şaftlar, çok katlı holler (Kirazlı'da M2 girişi M3 `B2` katında, Çırçır'da M7 ortak `B1` katında), hat renkli peron kavernaları ve TBM tünelleri 3 boyutlu incelenir.
 - Alt şeritte 14 istasyonlu Metro İstanbul hat şeması (İBB bölümü kesintisiz, Vizyon bölümü kesikli) ve hem 2D hem 3D haritayla eşzamanlı odaklanma.
 - Üst çubuktan açılıp kapanabilen 18,84 km tam hat yükseklik grafiği (İBB proje kısmı kesintisiz, Vizyon Uzatması noktalı; grafikteki istasyonlara tıklandığında harita o istasyona gider).
-- Sağ panelde istasyon detay kartları (mesafeler, DEM ve ray kotu, aktarmalar, kopyalanabilir WGS84 koordinatları), tüm 14 istasyonun (6 mevcut/aktarma + 8 konsept) düşey yapı kesitlerini, 3D odak düğmesini ve büyütülebilir penceresini gösteren `Yapı` sekmesi (tasarım gerekçeleri için bkz. [İstasyon Yapıları](istasyonyapilari/istasyon-yapilari-tr.md)) ve üç ayrı yakınlaştırılmış boykesit görünümü (Sular - Alibeyköy, Vialand - Kirazlı, Cendere).
+- Sağ panelde istasyon detay kartları (mesafeler, DEM ve ray kotu, çıkış tabelası, aktarmalar, kopyalanabilir WGS84 koordinatları), tüm 14 istasyonun (6 mevcut/aktarma + 8 konsept) düşey yapı kesitlerini, 3D odak düğmesini ve büyütülebilir penceresini gösteren `Yapı` sekmesi (tasarım gerekçeleri için bkz. [İstasyon Yapıları](istasyonyapilari/istasyon-yapilari-tr.md)) ve üç ayrı yakınlaştırılmış boykesit görünümü (Sular - Alibeyköy, Vialand - Kirazlı, Cendere).
 - Türkçe / İngilizce dil değişimi ve koridora ölçekli OSM altlıklı, çakışmasız etiket yerleşimli vektörel SVG dışa aktarımı.
 
 ## Yerel çalıştırma
@@ -108,15 +109,17 @@ Ardından tarayıcıda `http://localhost:4173` adresini açın.
 
 | Dosya | Görevi |
 |---|---|
-| `index.html` | Sayfa iskeleti, üst araç çubuğu, 2D/3D harita katmanları, katman/detay panelleri, yapı kesit penceresi, yükseklik grafiği ve alt hat şeması |
-| `styles.css` | Metro İstanbul renk paleti, WCAG AA kontrast ayarları, 3D harita HUD stilleri ve mobil uyumlu yerleşim |
-| `app.js` | Leaflet 2D harita denetimi, 2D/3D eşzamanlı durumu, etkileşimli yükseklik grafiği, yapı sekmesi ve boykesitler |
-| `map3d.js` | İhtiyaç anında yüklenen MapLibre GL JS + Three.js 3D WebGL koridor, viyadük ve yeraltı X-Ray istasyon görselleştiricisi |
+| `index.html` | Sayfa iskeleti, üst araç çubuğu, 2D/3D harita katmanları, katman/detay panelleri, yapı ve tabela büyütme penceresi, yükseklik grafiği ve alt hat şeması |
+| `styles.css` | Metro İstanbul renk paleti, WCAG AA kontrast ayarları, çıkış tabelası / 2D-3D çıkış işaretleri ve mobil uyumlu yerleşim |
+| `app.js` | Leaflet 2D harita ve çıkış katmanı, 2D/3D eşzamanlı durumu, çıkış tabelası kartı/büyütücü, etkileşimli yükseklik grafiği, yapı sekmesi ve boykesitler |
+| `map3d.js` | İhtiyaç anında yüklenen MapLibre GL JS + Three.js 3D WebGL koridor, gerçek çıkış koordinatlı 3D giriş kanopileri/galerileri ve yeraltı X-Ray görselleştiricisi |
 | `structures.js` | Tüm 14 istasyon (6 mevcut/aktarma + 8 konsept) için düşey yapı kesiti SVG üreteçleri ve teknik veriler |
 | `export.js` | Koridora ölçekli OSM altlıklı ve çakışma önleyici etiket yerleşimli vektörel SVG dışa aktarımı |
 | `data/stations.js` | 14 şube/vizyon istasyonu, aktarma istasyonları ve TR/EN arayüz metinleri |
+| `data/exits.js` | Tüm 14 istasyonun numaralı çıkış koordinatları (WGS84), yön yer adları, hat logoları ve özel işletme/kot notları |
 | `data/geometry.json` | OpenStreetMap raylı sistem geometrileri, eğri koordinatları ve Copernicus / EU-DEM profili |
 | `istasyonyapilari/` | Tüm 14 istasyon için bağımsız dışa aktarılmış kesit SVG dosyaları ile Türkçe ve İngilizce tasarım gerekçesi belgeleri |
+| `cikistabelalari/` | Tüm 14 istasyon için M2 yeşil şeritli Metro İstanbul standartlarında bağımsız `.svg` çıkış tabelaları |
 
 ## Kaynaklar
 

@@ -5,6 +5,8 @@
  * concourses, line-colored caverns, TBM tubes) across all 14 stations.
  */
 
+import { STATION_EXITS } from './data/exits.js';
+
 const MAPLIBRE_CSS = 'https://unpkg.com/maplibre-gl@4.7.1/dist/maplibre-gl.css';
 const MAPLIBRE_JS = 'https://unpkg.com/maplibre-gl@4.7.1/dist/maplibre-gl.js';
 const THREE_ESM = 'https://unpkg.com/three@0.164.1/build/three.module.js';
@@ -146,6 +148,7 @@ export class Corridor3DController {
     this.THREE = null;
     this.maplibregl = null;
     this.markers = new Map();
+    this.exitMarkers = [];
     this.stationGroups = new Map();
     this.highlightRings = new Map();
     this.xrayEnabled = true;
@@ -345,6 +348,7 @@ export class Corridor3DController {
       sGroup.rotation.y = rotY;
 
       this._buildStation3D(THREE, st, uGroup, sGroup);
+      this._buildReal3DExits(THREE, st, pos, undergroundScene, surfaceScene, llToLocal);
 
       undergroundScene.add(uGroup);
       surfaceScene.add(sGroup);
@@ -588,8 +592,6 @@ export class Corridor3DController {
     switch (st.id) {
       case 'sanayi': {
         // Twin parallel NATM caverns (Mainline + Branch) + wide B1/B2 concourse
-        this._addHeadhouse(THREE, sGroup, -32, 0);
-        this._addHeadhouse(THREE, sGroup, 32, 0);
         this._addBoxWithEdges(THREE, uGroup, 94, 5.5, 28, 0, -9, 0, 0xffffff, 0x0e1e36, true, 0.82);
         this._addBoxWithEdges(THREE, uGroup, 86, 4.5, 34, 0, -18, 0, 0xf1f5f9, 0x0e1e36, true, 0.8);
         this._addCavern(THREE, uGroup, 134, 18, 9, 0, -28, -12, 0x059a4d, 0x0e1e36);
@@ -600,19 +602,12 @@ export class Corridor3DController {
       }
       case 'seyrantepe': {
         // 5-level B1-B5 stack + B3 M2 cavern + B5 150m stadium underpass -> F3 viaduct
-        this._addHeadhouse(THREE, sGroup, -24, 0);
-        this._addHeadhouse(THREE, sGroup, 24, 0);
-        // F3 elevated viaduct shelter offset north-east
         this._addBoxWithEdges(THREE, sGroup, 42, 7, 14, 0, 12, -88, 0x7a745a, 0x0e1e36, false, 0.94);
         this._addBoxWithEdges(THREE, sGroup, 4, 11, 4, -14, 5.5, -88, 0x64748b, null, false, 1);
         this._addBoxWithEdges(THREE, sGroup, 4, 11, 4, 14, 5.5, -88, 0x64748b, null, false, 1);
-        // B1/B2 upper concourses
         this._addBoxWithEdges(THREE, uGroup, 76, 5, 22, 0, -10, 0, 0xffffff, 0x0e1e36, true, 0.82);
-        // B3 M2 NATM cavern
         this._addCavern(THREE, uGroup, 134, 20, 9.5, 0, -27, 0, 0x059a4d, 0x0e1e36);
-        // B4/B5 lower stadium hall below platform
         this._addBoxWithEdges(THREE, uGroup, 72, 6, 22, 0, -40, 0, 0xfef3c7, 0x92400e, true, 0.85);
-        // ~150m pedestrian tunnel heading under O-2 toward F3/Stadium
         this._addBoxWithEdges(THREE, uGroup, 14, 5, 92, 0, -40, -44, 0xfde68a, 0x92400e, true, 0.84);
         this._addBoxWithEdges(THREE, uGroup, 12, 42, 12, 0, -20, -88, 0x7a745a, 0x0e1e36, true, 0.72);
         break;
@@ -625,13 +620,10 @@ export class Corridor3DController {
         const canopy = new THREE.Mesh(roofGeo, roofMat);
         canopy.position.set(0, 21.5, 0);
         sGroup.add(canopy);
-        // Viaduct platform slab + M2 green fascia
         this._addBoxWithEdges(THREE, sGroup, 132, 3.2, 22, 0, 19.5, 0, 0xfef3c7, 0x92400e, false, 1);
         this._addBoxWithEdges(THREE, sGroup, 132, 1.2, 23, 0, 21.6, 0, 0x059a4d, null, false, 1);
-        // Raised +15m flood-safe podium & glass lift tower on west shoulder
         this._addBoxWithEdges(THREE, sGroup, 26, 4.5, 18, -36, 4.5, 16, 0x0e1e36, 0x334155, false, 0.96);
         this._addBoxWithEdges(THREE, sGroup, 14, 16, 12, -36, 12, 13, 0xdbeafe, 0x04783b, false, 0.82);
-        // Deep bored-pile foundation footings underground on shoulders only
         this._addBoxWithEdges(THREE, uGroup, 14, 18, 16, -46, -9, 0, 0x94a3b8, 0x475569, true, 0.78);
         this._addBoxWithEdges(THREE, uGroup, 14, 18, 16, 46, -9, 0, 0x94a3b8, 0x475569, true, 0.78);
         break;
@@ -639,7 +631,6 @@ export class Corridor3DController {
       case 'alibeykoy-otogar': {
         // Existing at-grade T5 shelter + flood plane + elevated +15m green skybridge + east-hill diaphragm box
         this._addBoxWithEdges(THREE, sGroup, 74, 4.2, 12, 0, 2.2, -34, 0x7b72b2, 0x0e1e36, false, 0.94);
-        // Flood surge marker plane over T5 flat
         const floodPlane = new THREE.Mesh(
           new THREE.PlaneGeometry(110, 44),
           new THREE.MeshBasicMaterial({ color: 0x3b82f6, transparent: true, opacity: 0.24, side: THREE.DoubleSide })
@@ -647,52 +638,30 @@ export class Corridor3DController {
         floodPlane.rotation.x = -Math.PI / 2;
         floodPlane.position.set(0, 0.5, -34);
         sGroup.add(floodPlane);
-        // Passive Elevated Skybridge (+15m) arching over T5 to east hill M2 headhouse
         this._addBoxWithEdges(THREE, sGroup, 10, 3.4, 44, 0, 14, -12, 0x059a4d, 0x0e1e36, false, 0.95);
         this._addBoxWithEdges(THREE, sGroup, 10, 12, 6, 0, 6.5, -30, 0x04783b, 0x0e1e36, false, 0.92);
-        this._addHeadhouse(THREE, sGroup, 0, 14, 2);
-        // East-hill watertight diaphragm box (-29m) + deep sump cavern
         this._addBoxWithEdges(THREE, uGroup, 88, 28, 26, 0, -14.5, 10, 0xe8f5ee, 0x04783b, true, 0.55);
         this._addCavern(THREE, uGroup, 130, 20, 9.5, 0, -29, 10, 0x059a4d, 0x04783b, true);
         this._addBoxWithEdges(THREE, uGroup, 20, 7, 16, -24, -34, -14, 0x1d4ed8, 0x0e1e36, true, 0.78);
         break;
       }
       case 'circir': {
-        // Existing M7 pink cavern at -29m + tall vertical transfer core + planned M2 green cavern at -62m
-        this._addHeadhouse(THREE, sGroup, -30, 0);
-        this._addHeadhouse(THREE, sGroup, 28, 0);
-        this._addBoxWithEdges(THREE, uGroup, 102, 5.5, 24, 0, -9, 0, 0xffffff, 0x0e1e36, true, 0.82);
+        // Shared M7 & M2 B1 concourse + existing M7 pink cavern (-29m) + transfer core + planned M2 (-62m)
+        this._addBoxWithEdges(THREE, uGroup, 102, 5.5, 24, 0, -9, 0, 0xffffff, 0x0e1e36, true, 0.84);
         this._addCavern(THREE, uGroup, 134, 20, 9.5, 0, -29, 0, 0xf490b3, 0x9d174d);
-        // Tall 33m vertical transfer core descending to -62m M2 cavern
         this._addBoxWithEdges(THREE, uGroup, 18, 56, 16, 32, -31, 0, 0xd1fae5, 0x04783b, true, 0.78);
         this._addCavern(THREE, uGroup, 136, 20, 9.5, 0, -62, 0, 0x059a4d, 0x04783b, true);
         break;
       }
       case 'vialand': {
-        // Deepest -71m shaft + plateau headhouse + southern inclined valley-floor adit gallery!
-        this._addHeadhouse(THREE, sGroup, 0, 0);
-        this._addHeadhouse(THREE, sGroup, 18, 72, 1.0);
+        // Deepest -71m shaft + B1 concourse + cavern (valley adit & AVM indoor tunnel built from exact exit coords!)
         this._addBoxWithEdges(THREE, uGroup, 78, 5.5, 22, 0, -9, 0, 0xffffff, 0x04783b, true, 0.82);
-        // Deep -71m express lift shaft
         this._addBoxWithEdges(THREE, uGroup, 22, 66, 18, 0, -35, 0, 0xd1fae5, 0x04783b, true, 0.72);
         this._addCavern(THREE, uGroup, 134, 20, 9.5, 0, -71, 0, 0x059a4d, 0x04783b, true);
-        // Inclined valley adit gallery rising from -71m cavern straight up to the southern valley portal
-        const aditCurve = new THREE.LineCurve3(
-          new THREE.Vector3(0, -66, 0),
-          new THREE.Vector3(18, -3, 72)
-        );
-        const aditGeo = new THREE.TubeGeometry(aditCurve, 6, 4.4, 6, false);
-        const aditMat = this._registerUndergroundMat(
-          new THREE.MeshStandardMaterial({ color: 0xa7f3d0, roughness: 0.4 }),
-          0.86
-        );
-        uGroup.add(new THREE.Mesh(aditGeo, aditMat));
         break;
       }
       case 'gaziosmanpasa': {
-        // Major district hub: surface İETT bus terminal canopy + huge B1 concourse + twin 5+5 -69m lift towers
-        this._addHeadhouse(THREE, sGroup, -36, 0);
-        this._addHeadhouse(THREE, sGroup, 36, 0);
+        // District hub: surface İETT bus terminal canopy + huge B1 concourse + twin 5+5 -69m lift towers
         this._addBoxWithEdges(THREE, sGroup, 52, 4.5, 16, 0, 2.5, -18, 0xfef3c7, 0x92400e, false, 0.96);
         this._addBoxWithEdges(THREE, uGroup, 114, 6.5, 32, 0, -10, 0, 0xffffff, 0x04783b, true, 0.84);
         this._addBoxWithEdges(THREE, uGroup, 18, 62, 16, -26, -37, 0, 0xd1fae5, 0x04783b, true, 0.76);
@@ -703,8 +672,6 @@ export class Corridor3DController {
       case 'bosna-cukurcesme': {
         // At-grade orange T4 median tram stop + B1 transfer underpass + -43m M2 Vision cavern
         this._addBoxWithEdges(THREE, sGroup, 72, 4.2, 11, 0, 2.2, 0, 0xf47920, 0x0e1e36, false, 0.95);
-        this._addHeadhouse(THREE, sGroup, -34, 18);
-        this._addHeadhouse(THREE, sGroup, 34, -18);
         this._addBoxWithEdges(THREE, uGroup, 94, 5.5, 28, 0, -9, 0, 0xffffff, 0x04783b, true, 0.82);
         this._addBoxWithEdges(THREE, uGroup, 18, 36, 14, 0, -24, 0, 0xd1fae5, 0x04783b, true, 0.74);
         this._addCavern(THREE, uGroup, 132, 20, 9.5, 0, -43, 0, 0x059a4d, 0x04783b, true);
@@ -712,8 +679,6 @@ export class Corridor3DController {
       }
       case 'adapark': {
         // Sunken green daylight park atrium + 4-level escalator core + -42m cavern
-        this._addHeadhouse(THREE, sGroup, 32, 0);
-        // Sunken daylight court frame on Adapark side
         this._addBoxWithEdges(THREE, sGroup, 34, 1.4, 20, -26, 0.7, 0, 0x16a34a, 0x0e1e36, false, 0.88);
         this._addBoxWithEdges(THREE, uGroup, 30, 10, 18, -26, -5, 0, 0xdcfce7, 0x04783b, true, 0.75);
         this._addBoxWithEdges(THREE, uGroup, 96, 5.5, 24, 0, -10, 0, 0xffffff, 0x04783b, true, 0.82);
@@ -723,10 +688,7 @@ export class Corridor3DController {
         break;
       }
       case 'esenler-belediye': {
-        // Wide 3-level cut-and-cover civic hub (-30m) + twin daylight canopies
-        this._addHeadhouse(THREE, sGroup, -36, 0);
-        this._addHeadhouse(THREE, sGroup, 0, 0);
-        this._addHeadhouse(THREE, sGroup, 36, 0);
+        // Wide 3-level cut-and-cover civic hub (-30m)
         this._addBoxWithEdges(THREE, uGroup, 124, 28, 30, 0, -15, 0, 0xe8f5ee, 0x04783b, true, 0.52);
         this._addBoxWithEdges(THREE, uGroup, 112, 5, 26, 0, -9, 0, 0xffffff, 0x04783b, true, 0.82);
         this._addBoxWithEdges(THREE, uGroup, 102, 5, 24, 0, -19, 0, 0xf1f5f9, 0x04783b, true, 0.8);
@@ -734,44 +696,37 @@ export class Corridor3DController {
         break;
       }
       case 'bagcilar-ciftlik': {
-        // Shallow -25m watertight cut-and-cover + raised +0.9m flood-curb entrance plazas!
-        this._addHeadhouse(THREE, sGroup, -32, 0, 1.4);
-        this._addHeadhouse(THREE, sGroup, 32, 0, 1.4);
+        // Shallow -25m watertight cut-and-cover box
         this._addBoxWithEdges(THREE, uGroup, 116, 24, 28, 0, -12.5, 0, 0xe8f5ee, 0x04783b, true, 0.54);
         this._addBoxWithEdges(THREE, uGroup, 106, 5.5, 24, 0, -10, 0, 0xffffff, 0x04783b, true, 0.84);
         this._addCavern(THREE, uGroup, 132, 20, 9, 0, -25, 0, 0x059a4d, 0x04783b, true);
         break;
       }
       case 'kirazli': {
-        // Shared B1 concourse with 2 warm daylight skylights + M3 (B2 -22m) + M1B (B3 ~-28m) + laterally adjacent M2 (-27m)
-        this._addHeadhouse(THREE, sGroup, -42, -8);
-        this._addHeadhouse(THREE, sGroup, 42, -8);
-        // Two warm daylight skylights on surface
+        // Shared B1 concourse (2 warm skylights) + M3 (B2 -22m) + M2 Entrance Hall on SAME B2 floor as M3 + M1B (B3 ~-28m)
         this._addBoxWithEdges(THREE, sGroup, 16, 1.6, 10, -16, 0.8, -8, 0xfef08a, 0x0e1e36, false, 0.92);
         this._addBoxWithEdges(THREE, sGroup, 16, 1.6, 10, 16, 0.8, -8, 0xfef08a, 0x0e1e36, false, 0.92);
-        // Shared B1 Concourse
         this._addBoxWithEdges(THREE, uGroup, 122, 5.5, 36, 0, -9, 0, 0xffffff, 0x0e1e36, true, 0.82);
         // Existing M3 Cyan Cavern at B2 (-22m)
         this._addCavern(THREE, uGroup, 126, 18, 8.5, 0, -19, -10, 0x00a9e0, 0x0e1e36);
-        // Existing M1B Red Cavern directly below at B3 (~28m)
+        // Priority Same-Floor M2 Entry & Transfer Hall directly on M3's B2 level (-19m)!
+        this._addBoxWithEdges(THREE, uGroup, 68, 7.5, 22, 0, -19, 14, 0xd1fae5, 0x04783b, true, 0.84);
+        // Direct horizontal M3 <-> M2 bridge at B2
+        this._addBoxWithEdges(THREE, uGroup, 26, 5.5, 12, 0, -19, 2, 0x059a4d, 0x0e1e36, true, 0.88);
+        // Existing M1B Red Cavern directly below M3 at B3 (~28m)
         this._addCavern(THREE, uGroup, 130, 18, 8.5, 0, -29, -10, 0xc8102e, 0x0e1e36);
-        // Laterally Adjacent M2 Vision Green Cavern at B3 (-27m)
+        // M2 Vision Platform descending right below its B2 entry hall (-27m)
         this._addCavern(THREE, uGroup, 130, 19, 9, 0, -27, 18, 0x059a4d, 0x04783b, true);
-        // Transfer corridor linking B1/B2 to M2
-        this._addBoxWithEdges(THREE, uGroup, 24, 18, 14, 0, -18, 12, 0xd1fae5, 0x04783b, true, 0.72);
         break;
       }
       default: {
         // Hamidiye (-51m elliptical shaft) & Sular İdaresi (-54m twin shafts)
         const isTwin = st.id === 'sular-idaresi';
-        this._addHeadhouse(THREE, sGroup, -28, 0);
-        this._addHeadhouse(THREE, sGroup, 28, 0);
         this._addBoxWithEdges(THREE, uGroup, 94, 5.5, 24, 0, -9, 0, 0xffffff, 0x04783b, true, 0.82);
         if (isTwin) {
           this._addBoxWithEdges(THREE, uGroup, 16, Math.abs(d) - 10, 14, -22, d * 0.5, 0, 0xd1fae5, 0x04783b, true, 0.74);
           this._addBoxWithEdges(THREE, uGroup, 16, Math.abs(d) - 10, 14, 22, d * 0.5, 0, 0xd1fae5, 0x04783b, true, 0.74);
         } else {
-          // Elliptical shaft for Hamidiye
           const shaftGeo = new THREE.CylinderGeometry(11, 11, Math.abs(d) - 10, 18);
           const shaftMat = this._registerUndergroundMat(
             new THREE.MeshStandardMaterial({ color: 0xd1fae5, roughness: 0.4 }),
@@ -786,6 +741,75 @@ export class Corridor3DController {
         break;
       }
     }
+  }
+
+  _buildReal3DExits(THREE, st, stPos, undergroundScene, surfaceScene, llToLocal) {
+    const exits = STATION_EXITS[st.id] || [];
+    exits.forEach((ex) => {
+      const exPos = llToLocal(ex.lat, ex.lon, 0);
+      const dx = stPos.x - exPos.x;
+      const dz = stPos.z - exPos.z;
+      const horizDist = Math.hypot(dx, dz);
+      const rotY = horizDist > 1 ? Math.atan2(-dz, dx) : 0;
+
+      // Surface entrance structure at exact GPS coordinate
+      const exSurfGroup = new THREE.Group();
+      exSurfGroup.position.set(exPos.x, 0, exPos.z);
+      exSurfGroup.rotation.y = rotY;
+
+      if (ex.kind === 'indoor-avm') {
+        // Vialand Exit 1: Indoor AVM mall portal pavilion (warm amber + M2 green fascia)
+        this._addBoxWithEdges(THREE, exSurfGroup, 14, 5.2, 10, 0, 2.6, 0, 0xfef3c7, 0x92400e, false, 0.88);
+        this._addBoxWithEdges(THREE, exSurfGroup, 15.5, 0.8, 11.2, 0, 5.5, 0, 0x059a4d, 0x0e1e36, false, 1);
+      } else if (ex.badgeOnly && ex.badges.includes('T4')) {
+        // Bosna Exit 2: Direct T4 median tram transfer portal
+        this._addBoxWithEdges(THREE, exSurfGroup, 12, 3.8, 8, 0, 1.9, 0, 0xf47920, 0x0e1e36, false, 0.94);
+      } else if (ex.kind === 'skybridge') {
+        // Alibeyköy Exit 1: Elevated T5 skybridge landing tower
+        this._addBoxWithEdges(THREE, exSurfGroup, 9, 13, 7, 0, 6.5, 0, 0x04783b, 0x0e1e36, false, 0.92);
+      } else {
+        const curbH = ex.kind === 'flood-curb' ? 1.3 : (ex.kind === 'below-valley' ? 1.1 : 0);
+        this._addHeadhouse(THREE, exSurfGroup, 0, 0, curbH, true);
+      }
+      surfaceScene.add(exSurfGroup);
+
+      // Subsurface walkway / inclined adit tunnel linking real exit GPS to station concourse/cavern
+      if (st.structure === 'viaduct') {
+        // Elevated walkway bridge from Atlas exits up to +17 m viaduct deck
+        const bridgeCurve = new THREE.LineCurve3(
+          new THREE.Vector3(exPos.x, 4, exPos.z),
+          new THREE.Vector3(stPos.x, 18.5, stPos.z)
+        );
+        const bridgeGeo = new THREE.TubeGeometry(bridgeCurve, 6, 2.4, 6, false);
+        const bridgeMat = new THREE.MeshStandardMaterial({ color: 0x04783b, roughness: 0.45 });
+        surfaceScene.add(new THREE.Mesh(bridgeGeo, bridgeMat));
+      } else if (horizDist > 6) {
+        let targetY = -9;
+        let tubeColor = 0x6ee7b7;
+        let tubeRadius = 2.7;
+        if (ex.kind === 'below-valley') {
+          targetY = -65;
+          tubeColor = 0x34d399;
+          tubeRadius = 3.8;
+        } else if (ex.kind === 'elevation-diff') {
+          targetY = -22;
+          tubeColor = 0x6ee7b7;
+          tubeRadius = 3.2;
+        } else if (st.id === 'kirazli') {
+          targetY = -18;
+        }
+        const aditCurve = new THREE.LineCurve3(
+          new THREE.Vector3(exPos.x, -4, exPos.z),
+          new THREE.Vector3(stPos.x, targetY, stPos.z)
+        );
+        const aditGeo = new THREE.TubeGeometry(aditCurve, 8, tubeRadius, 6, false);
+        const aditMat = this._registerUndergroundMat(
+          new THREE.MeshStandardMaterial({ color: tubeColor, roughness: 0.4 }),
+          0.78
+        );
+        undergroundScene.add(new THREE.Mesh(aditGeo, aditMat));
+      }
+    });
   }
 
   _addStationMarkers() {
@@ -809,6 +833,49 @@ export class Corridor3DController {
     });
   }
 
+  _clear3DExitMarkers() {
+    this.exitMarkers.forEach(({ marker }) => marker.remove());
+    this.exitMarkers = [];
+  }
+
+  _render3DExitMarkers(stationId) {
+    this._clear3DExitMarkers();
+    if (!this.isReady || !stationId) return;
+    const stState = this.getState();
+    if (!stState.showExits) return;
+    const exits = STATION_EXITS[stationId] || [];
+    exits.forEach((ex) => {
+      const btn = document.createElement('button');
+      btn.type = 'button';
+      btn.className = 'map3d-exit-pin';
+      const titleText = ex.places.length ? ex.places[0] : (ex.badges[0] || `Çıkış ${ex.num}`);
+      btn.innerHTML = `<span class="map3d-exit-num">${ex.num}</span><span class="map3d-exit-label">${titleText}</span>`;
+      btn.title = `${ex.num}: ${ex.places.join(', ') || ex.badges.join(', ')}`;
+      btn.setAttribute('aria-label', `${ex.num}: ${titleText}`);
+      btn.addEventListener('click', (e) => {
+        e.stopPropagation();
+        this.flyToExit(ex.lat, ex.lon);
+      });
+      const marker = new this.maplibregl.Marker({ element: btn, anchor: 'bottom', offset: [0, -6] })
+        .setLngLat([ex.lon, ex.lat])
+        .addTo(this.map);
+      this.exitMarkers.push({ marker, btn });
+    });
+  }
+
+  flyToExit(lat, lon) {
+    if (!this.isReady) return;
+    this.stopOrbit();
+    const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    this.map.flyTo({
+      center: [lon, lat],
+      zoom: 17.6,
+      pitch: 64,
+      duration: reduceMotion ? 0 : 750,
+      essential: true
+    });
+  }
+
   setBasemap(basemap) {
     if (!this.isReady) return;
     this.map.setLayoutProperty('basemap-osm', 'visibility', basemap === 'osm' ? 'visible' : 'none');
@@ -822,6 +889,7 @@ export class Corridor3DController {
     this.markers.forEach(({ btn }) => {
       btn.hidden = !st.showLabels;
     });
+    this._render3DExitMarkers(this.selectedStationId);
   }
 
   setXrayEnabled(enabled) {
@@ -865,6 +933,7 @@ export class Corridor3DController {
       btn.classList.toggle('is-selected', id === stationId);
     });
     this._updatePinDensity();
+    this._render3DExitMarkers(stationId);
     if (!this.isReady) return;
     this.map.triggerRepaint();
 
@@ -876,8 +945,8 @@ export class Corridor3DController {
       const bearing = this.stationBearingsDeg.get(stationId) ?? -22;
       this.map.flyTo({
         center: [st.lon, st.lat],
-        zoom: 16.6,
-        pitch: 62,
+        zoom: 16.4,
+        pitch: 60,
         bearing,
         duration: reduceMotion ? 0 : 950,
         essential: true
@@ -888,6 +957,7 @@ export class Corridor3DController {
   fitCorridor() {
     if (!this.isReady) return;
     this.stopOrbit();
+    this._clear3DExitMarkers();
     const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
     const bounds = new this.maplibregl.LngLatBounds();
     this.stations.forEach((s) => bounds.extend([s.lon, s.lat]));

@@ -1,7 +1,7 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<svg xmlns="http://www.w3.org/2000/svg" style="font-family: Inter, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;" viewBox="0 0 460 326" width="460" height="326" role="img" aria-label="Seyrantepe M2 ve F3 istasyon yapı kesiti">
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 460 326" width="460" height="326" role="img" aria-label="Seyrantepe M2 ve F3 istasyon yapı kesiti">
     <rect x="0" y="0" width="460" height="326" fill="#F8FAFC"/>
-    <!-- Sloping terrain dropping from Seyrantepe hill (left) down to TEM O-2 &amp; Stadium/F3 (right) -->
+    <!-- Sloping terrain dropping from Seyrantepe hill (left) down to TEM O-2 & Stadium/F3 (right) -->
     <path d="M0,56 L220,56 L268,148 L460,148 L460,326 L0,326 Z" fill="#EDF2F7"/>
     <path d="M0,56 L220,56 L268,148 L460,148" fill="none" stroke="#64748B" stroke-width="2"/>
 
@@ -47,7 +47,7 @@
     <text x="182" y="40" text-anchor="middle" font-size="8.8" font-weight="700" fill="#0E1E36">Seyrantepe</text>
   </g>
 
-    <!-- TEM O-2 Highway deck &amp; Stadium/F3 -->
+    <!-- TEM O-2 Highway deck & Stadium/F3 -->
     <rect x="272" y="138" width="66" height="12" rx="2" fill="#334155"/>
     <text x="305" y="133" text-anchor="middle" font-size="8.4" font-weight="700" fill="#334155">TEM (O-2)</text>
 

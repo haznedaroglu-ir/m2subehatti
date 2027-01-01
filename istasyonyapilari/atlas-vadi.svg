@@ -1,5 +1,5 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<svg xmlns="http://www.w3.org/2000/svg" style="font-family: Inter, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;" viewBox="0 0 460 326" width="460" height="326" role="img" aria-label="Atlas Üniversitesi-Vadi viyadük istasyonu konsept kesiti">
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 460 326" width="460" height="326" role="img" aria-label="Atlas Üniversitesi-Vadi viyadük istasyonu konsept kesiti">
     <rect x="0" y="0" width="460" height="326" fill="#F8FAFC"/>
     <g>
     <rect x="374" y="8" width="74" height="16" rx="3" fill="#F0FDF4" stroke="#04783B" stroke-width="1" stroke-dasharray="3 2"/>
@@ -47,7 +47,7 @@
     <rect x="54" y="96" width="388" height="14" rx="2" fill="#FEF3C7" stroke="#92400E" stroke-width="2"/>
     <line x1="54" y1="103" x2="442" y2="103" stroke="#059A4D" stroke-width="3.5"/>
 
-    <!-- Glass &amp; Steel M2 Station Canopy on Viaduct Deck -->
+    <!-- Glass & Steel M2 Station Canopy on Viaduct Deck -->
     <path d="M126,96 L142,46 Q240,30 338,46 L354,96 Z" fill="#E8F5EE" fill-opacity="0.88" stroke="#04783B" stroke-width="2" stroke-dasharray="5 3"/>
     <g>
     <rect x="154" y="54" width="32" height="15" rx="3" fill="#04783B"/>
@@ -56,7 +56,7 @@
     <text x="194" y="65" font-size="9.2" font-weight="700" fill="#0E1E36">Viyadük Ada Peronu (+36m)</text>
     <text x="242" y="81" text-anchor="middle" font-size="7.5" fill="#475569">Çelik/cam kanopi · 2 Ray · PAKS · Tek açıklık</text>
 
-    <!-- Flood-Safe West Slope Ticket Hall (+19m) &amp; Raised +15m Podium -->
+    <!-- Flood-Safe West Slope Ticket Hall (+19m) & Raised +15m Podium -->
     <rect x="64" y="156" width="84" height="34" rx="4" fill="#FFFFFF" stroke="#04783B" stroke-width="1.5" stroke-dasharray="4 2"/>
     <text x="106" y="171" text-anchor="middle" font-size="8.2" font-weight="700" fill="#0E1E36">Bilet Holü (+19m)</text>
     <text x="106" y="182" text-anchor="middle" font-size="7.2" fill="#475569">Atlas Üni. yamacı</text>
@@ -69,7 +69,7 @@
     <rect x="148" y="182" width="64" height="14" rx="2" fill="#0E1E36"/>
     <text x="180" y="191.5" text-anchor="middle" font-size="7.1" font-weight="700" fill="#FFFFFF">Podyum (+15m)</text>
 
-    <!-- Stream &amp; Clear-Span Callout -->
+    <!-- Stream & Clear-Span Callout -->
     <text x="259" y="262" text-anchor="middle" font-size="7.9" font-weight="700" fill="#1D4ED8">Kağıthane Deresi (+9m)</text>
     <text x="278" y="130" text-anchor="middle" font-size="7.6" font-weight="700" fill="#92400E">27 m açıklık · dere içi ayak yok</text>
 

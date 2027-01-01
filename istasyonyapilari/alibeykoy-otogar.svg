@@ -1,5 +1,5 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<svg xmlns="http://www.w3.org/2000/svg" style="font-family: Inter, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;" viewBox="0 0 460 326" width="460" height="326" role="img" aria-label="Alibeyköy Cep Otogarı T5 ve planlanan M2 taşkın korumalı kesit">
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 460 326" width="460" height="326" role="img" aria-label="Alibeyköy Cep Otogarı T5 ve planlanan M2 taşkın korumalı kesit">
     <rect x="0" y="0" width="460" height="326" fill="#F8FAFC"/>
     <!-- Terrain: Alibeyköy Stream (+4m) on left, T5/Otogar (+7m) middle-left, East Hill (+15m) on right -->
     <path d="M0,126 L56,126 L72,142 L116,142 L130,126 L262,126 L300,82 L460,82 L460,326 L0,326 Z" fill="#EDF2F7"/>
@@ -51,7 +51,7 @@
     <rect x="206" y="60" width="102" height="14" rx="3" fill="#E8F5EE" stroke="#04783B" stroke-width="0.9"/>
     <text x="257" y="70" text-anchor="middle" font-size="7.8" font-weight="700" fill="#04783B">Pasif Üst Geçit (+15m)</text>
 
-    <!-- East Hill Main Entry &amp; Flood-Safe Shaft (+15m) -->
+    <!-- East Hill Main Entry & Flood-Safe Shaft (+15m) -->
     <g>
     <rect x="354" y="71" width="20" height="11" rx="2" fill="#0E1E36"/>
     <path d="M361,75 L364,79 L367,75" fill="none" stroke="#FFFFFF" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/>

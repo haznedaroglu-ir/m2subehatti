@@ -1,5 +1,5 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<svg xmlns="http://www.w3.org/2000/svg" style="font-family: Inter, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;" viewBox="0 0 460 328" width="460" height="328" role="img" aria-label="Çırçır M7 ve planlanan M2 istasyon yapı kesiti">
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 460 328" width="460" height="328" role="img" aria-label="Çırçır M7 ve planlanan M2 istasyon yapı kesiti">
     <rect x="0" y="0" width="460" height="58" fill="#F8FAFC"/>
     <rect x="0" y="58" width="460" height="270" fill="#EDF2F7"/>
     <line x1="0" y1="58" x2="460" y2="58" stroke="#64748B" stroke-width="2"/>
@@ -46,10 +46,10 @@
     <text x="360" y="42" text-anchor="middle" font-size="8.8" font-weight="700" fill="#0E1E36">3: Atatürk Blv.</text>
   </g>
 
-    <!-- M7 B1 Ticket Hall with asymmetric lift banks (2x2 + 3) -->
+    <!-- Shared M7 & M2 B1 Entrance & Ticket Hall (Same Floor) -->
     <rect x="82" y="82" width="322" height="34" rx="4" fill="#FFFFFF" stroke="#0E1E36" stroke-width="1.6"/>
-    <text x="243" y="97" text-anchor="middle" font-size="9.5" font-weight="700" fill="#0E1E36">M7 B1 Bilet Holü (Aç-Kapa)</text>
-    <text x="243" y="109" text-anchor="middle" font-size="7.8" fill="#475569">Giriş 1-2: 2x2 Asansör · Giriş 3: 3 Asansör · Toplam 14 YM, 9 As.</text>
+    <text x="243" y="97" text-anchor="middle" font-size="9.3" font-weight="700" fill="#0E1E36">M7 &amp; M2 Ortak B1 Giriş ve Bilet Holü (Aynı Kat)</text>
+    <text x="243" y="109" text-anchor="middle" font-size="7.7" fill="#475569">Aynı 3 çıkış · Giriş 1-2: 2x2 As. · Giriş 3: 3 As. · 14 YM, 9 As.</text>
 
     <g>
     <line x1="104" y1="58" x2="104" y2="82" stroke="#334155" stroke-width="1.5" stroke-dasharray="2.5 2"/>
@@ -67,7 +67,7 @@
     <circle cx="360" cy="82" r="2.2" fill="#334155"/>
   </g>
 
-    <!-- M7 B2 &amp; B3 Mezzanines -->
+    <!-- M7 B2 & B3 Mezzanines -->
     <rect x="98" y="130" width="234" height="24" rx="4" fill="#FFFFFF" stroke="#0E1E36" stroke-width="1.4"/>
     <text x="215" y="146" text-anchor="middle" font-size="8.6" font-weight="600" fill="#0E1E36">M7 B2 &amp; B3 Arakatlar</text>
 
@@ -101,10 +101,10 @@
     <text x="140" y="187" font-size="9.5" font-weight="700" fill="#0E1E36">Mevcut Peron · 29 m (doğrulanmış)</text>
     <text x="216" y="204" text-anchor="middle" font-size="8" fill="#475569">1 Ada Peronu · 2 Ray · PAKS · 12.464 m² (Tünel)</text>
 
-    <!-- High-Speed Transfer Core from B1/B2 down to M2 (-62 m) -->
+    <!-- High-Speed Transfer Core from shared B1 directly down to M2 (-62 m) -->
     <rect x="356" y="116" width="44" height="132" rx="4" fill="#F0FDF4" stroke="#04783B" stroke-width="1.6" stroke-dasharray="4 2.5"/>
-    <text x="378" y="176" text-anchor="middle" font-size="8" font-weight="700" fill="#04783B">Aktarma</text>
-    <text x="378" y="188" text-anchor="middle" font-size="7.6" fill="#04783B">Şaftı</text>
+    <text x="378" y="176" text-anchor="middle" font-size="8" font-weight="700" fill="#04783B">M2 Şaftı</text>
+    <text x="378" y="188" text-anchor="middle" font-size="7.5" fill="#04783B">B1 -&gt; M2</text>
     <text x="378" y="200" text-anchor="middle" font-size="7.5" fill="#475569">33 m</text>
 
     <!-- Planned M2 Cavern (-62 m / +22 m rail) -->
@@ -114,7 +114,7 @@
     <text x="144" y="267" text-anchor="middle" font-size="9.2" font-weight="700" fill="#FFFFFF">M2</text>
   </g>
     <text x="168" y="267" font-size="9.5" font-weight="700" fill="#0E1E36">Planlanan M2 Kavernası · -62 m</text>
-    <text x="262" y="284" text-anchor="middle" font-size="8" fill="#475569">+22 m ray · M7 altında 33 m düşey ayrım (2017 ÇED: 42 m)</text>
+    <text x="262" y="284" text-anchor="middle" font-size="8" fill="#475569">+22 m ray · M7 ile aynı B1 giriş katı (2017 ÇED: 42 m)</text>
 
-    <text x="230" y="317" text-anchor="middle" font-size="8" fill="#475569">Mevcut M7 (2020, İBB Açık Veri) + Planlanan M2 İBB / Vizyon geçiş noktası</text>
+    <text x="230" y="317" text-anchor="middle" font-size="8" fill="#475569">Mevcut M7 (2020, İBB Açık Veri) + Aynı B1 giriş katından planlanan M2 aktarması</text>
   </svg>

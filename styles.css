@@ -2024,6 +2024,230 @@ button:disabled,
   bottom: 14px;
 }
 
+/* Station Exit Signage (Çıkış Tabelası) & Clickable Exit Jump Controls */
+.exit-sign-section {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  padding-top: 8px;
+  border-top: 1px solid var(--border);
+}
+
+.exit-sign-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+}
+
+.exit-sign-header h3 {
+  margin: 0;
+  font-size: 0.78rem;
+  font-weight: 700;
+  color: var(--ink-secondary);
+}
+
+.exit-sign-card {
+  display: block;
+  width: 100%;
+  padding: 0;
+  border: 1px solid var(--border-strong);
+  border-radius: var(--radius-sm);
+  background: #F8F8F6;
+  overflow: hidden;
+  cursor: pointer;
+  text-align: left;
+  box-shadow: 0 2px 6px rgba(14, 30, 54, 0.08);
+}
+
+.exit-sign-card:hover {
+  border-color: var(--m2-badge);
+  box-shadow: 0 4px 12px rgba(14, 30, 54, 0.14);
+}
+
+.exit-sign-img {
+  display: block;
+  width: 100%;
+  height: auto;
+}
+
+.exit-jump-list {
+  display: flex;
+  flex-direction: column;
+  gap: 5px;
+}
+
+.exit-jump-btn {
+  display: flex;
+  align-items: flex-start;
+  gap: 8px;
+  width: 100%;
+  padding: 6px 8px;
+  border: 1px solid var(--border);
+  border-radius: var(--radius-sm);
+  background: var(--surface);
+  color: var(--ink);
+  font-family: inherit;
+  font-size: 0.78rem;
+  line-height: 1.35;
+  text-align: left;
+  cursor: pointer;
+}
+
+.exit-jump-btn:hover {
+  background: var(--m2-tint);
+  border-color: var(--m2-badge);
+}
+
+.exit-jump-num {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 20px;
+  height: 20px;
+  flex-shrink: 0;
+  border: 1.6px solid var(--navy);
+  background: #FFFFFF;
+  color: var(--navy);
+  font-family: var(--font-mono);
+  font-size: 0.74rem;
+  font-weight: 700;
+}
+
+.exit-jump-body {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 4px 6px;
+  min-width: 0;
+}
+
+.exit-jump-text {
+  font-weight: 600;
+  color: var(--ink);
+}
+
+.exit-jump-note {
+  width: 100%;
+  font-size: 0.7rem;
+  color: var(--ink-secondary);
+}
+
+.exit-jump-notice {
+  width: 100%;
+  display: inline-block;
+  padding: 2px 6px;
+  border-radius: 3px;
+  background: #FEF2F2;
+  border: 1px solid #FCA5A5;
+  color: #991B1B;
+  font-size: 0.69rem;
+  font-weight: 700;
+}
+
+.sign-modal-wrap {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 12px;
+}
+
+.sign-modal-img {
+  display: block;
+  width: min(520px, 100%);
+  height: auto;
+  border: 1px solid var(--border-strong);
+  border-radius: var(--radius-sm);
+  box-shadow: 0 6px 18px rgba(14, 30, 54, 0.14);
+}
+
+/* 2D Leaflet Numbered Exit Markers */
+.map-exit-anchor {
+  background: transparent;
+  border: 0;
+}
+
+.map-exit-btn {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 22px;
+  height: 22px;
+  padding: 0;
+  border: 2px solid #0E1E36;
+  border-top: 4px solid #059A4D;
+  border-radius: 3px;
+  background: #F8F8F6;
+  color: #0E1E36;
+  font-family: var(--font-mono);
+  font-size: 11px;
+  font-weight: 700;
+  line-height: 1;
+  box-shadow: 0 2px 5px rgba(14, 30, 54, 0.28);
+  cursor: pointer;
+}
+
+.map-exit-btn:hover,
+.map-exit-btn.is-active-station {
+  background: #FFFFFF;
+  border-color: #04783B;
+  border-top-color: #059A4D;
+  box-shadow: 0 0 0 3px rgba(5, 154, 77, 0.24), 0 2px 6px rgba(14, 30, 54, 0.3);
+}
+
+.map-exit-btn--t4 {
+  border-top-color: #F47920;
+}
+
+.map-exit-btn--avm {
+  border-top-color: #D97706;
+}
+
+/* 3D WebGL Numbered Exit Markers */
+.map3d-exit-pin {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  padding: 2px 6px 2px 3px;
+  background: #F8F8F6;
+  color: #0E1E36;
+  border: 1.5px solid #0E1E36;
+  border-top: 3px solid #059A4D;
+  border-radius: 3px;
+  box-shadow: 0 2px 6px rgba(14, 30, 54, 0.28);
+  font-family: var(--font-sans);
+  font-size: 10.5px;
+  font-weight: 700;
+  white-space: nowrap;
+  cursor: pointer;
+}
+
+.map3d-exit-pin:hover {
+  border-color: #04783B;
+  background: #FFFFFF;
+  z-index: 6;
+}
+
+.map3d-exit-num {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 17px;
+  height: 17px;
+  border: 1.4px solid #0E1E36;
+  background: #FFFFFF;
+  color: #0E1E36;
+  font-family: var(--font-mono);
+  font-size: 10px;
+  font-weight: 700;
+}
+
+.map3d-exit-label {
+  max-width: 150px;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
 /* Reduced Motion (R-39) */
 @media (prefers-reduced-motion: reduce) {
   *, *::before, *::after {
@@ -2084,6 +2308,11 @@ button:disabled,
   .structure-chip {
     min-height: 38px;
     padding: 7px 10px;
+  }
+
+  .exit-jump-btn {
+    min-height: 44px;
+    padding: 8px 10px;
   }
 
   .structure-modal {

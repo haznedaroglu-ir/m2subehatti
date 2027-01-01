@@ -1,4 +1,5 @@
 import { UI_TEXT, BRANCH_STATIONS, CONTEXT_STATIONS } from './data/stations.js';
+import { STATION_EXITS } from './data/exits.js';
 import { exportMapSVG, layoutExportLabels } from './export.js';
 import { STRUCTURE_STATION_IDS, STATION_STRUCTURES, buildStationStructureSvg } from './structures.js';
 import { Corridor3DController } from './map3d.js';
@@ -30,11 +31,13 @@ const state = {
   profileMode: 'sular',
   elevDockOpen: false,
   structureModalStationId: null,
+  signModalStationId: null,
   is3DMode: false,
   xray3D: true,
   showContext: true,
   showViaduct: true,
   showLabels: true,
+  showExits: true,
   tileErrors: 0
 };
 
@@ -47,10 +50,12 @@ const layers = {
   route: null,
   viaduct: null,
   viaductBadge: null,
+  exits: null,
   stations: null,
   labels: null
 };
 const stationMarkerMap = new Map();
+const exitMarkerMap = new Map();
 
 function t() {
   return UI_TEXT[state.lang];
@@ -346,8 +351,98 @@ function renderMapLayers() {
     stationMarkerMap.set(st.id, marker);
   });
 
+  renderMapExits();
   renderMapStationLabels();
   syncLayerVisibility();
+}
+
+function renderMapExits() {
+  if (!map || !layers.exits) return;
+  layers.exits.clearLayers();
+  exitMarkerMap.clear();
+  if (!state.showExits) return;
+
+  const zoom = map.getZoom();
+  const showAll = zoom >= 15;
+
+  BRANCH_STATIONS.forEach((st) => {
+    const isActiveStation = state.selectedStationId === st.id;
+    if (!showAll && !isActiveStation) return;
+
+    const exits = STATION_EXITS[st.id] || [];
+    exits.forEach((ex) => {
+      L.polyline(
+        [
+          [st.lat, st.lon],
+          [ex.lat, ex.lon]
+        ],
+        {
+          color: ex.kind === 'below-valley' || ex.kind === 'elevation-diff' ? '#04783B' : '#0E1E36',
+          weight: isActiveStation ? 2.6 : 1.8,
+          opacity: isActiveStation ? 0.78 : 0.45,
+          dashArray: ex.kind === 'skybridge' ? null : '4 4',
+          interactive: false
+        }
+      ).addTo(layers.exits);
+
+      let extraCls = isActiveStation ? ' is-active-station' : '';
+      if (ex.badgeOnly && ex.badges.includes('T4')) extraCls += ' map-exit-btn--t4';
+      else if (ex.kind === 'indoor-avm') extraCls += ' map-exit-btn--avm';
+
+      const destText = ex.places.length
+        ? ex.places.join(', ')
+        : ex.badges.join(' / ');
+      const noticeSuffix = ex.hoursNotice ? ` · ${ex.hoursNotice[state.lang]}` : '';
+      const tipText = `${st.name} · ${state.lang === 'tr' ? 'Çıkış' : 'Exit'} ${ex.num}: ${destText}${noticeSuffix}`;
+
+      const marker = L.marker([ex.lat, ex.lon], {
+        zIndexOffset: isActiveStation ? 640 : 420,
+        icon: L.divIcon({
+          className: 'map-exit-anchor',
+          iconSize: [22, 22],
+          iconAnchor: [11, 11],
+          html: `<button type="button" class="map-exit-btn${extraCls}" aria-label="${escapeHtml(tipText)}">${ex.num}</button>`
+        })
+      });
+
+      marker.bindTooltip(escapeHtml(tipText), {
+        direction: 'top',
+        offset: [0, -12],
+        className: 'metro-station-tooltip'
+      });
+
+      marker.on('click', () => {
+        if (state.selectedStationId !== st.id) {
+          selectStation(st.id, false, 'station');
+        }
+        focusExitOnMap(st.id, ex);
+      });
+
+      marker.addTo(layers.exits);
+      exitMarkerMap.set(`${st.id}:${ex.num}`, marker);
+    });
+  });
+}
+
+function focusExitOnMap(stationId, exitObj) {
+  if (!exitObj) return;
+  if (state.is3DMode && controller3D) {
+    controller3D.flyToExit(exitObj.lat, exitObj.lon);
+    return;
+  }
+  if (!state.showExits) {
+    state.showExits = true;
+    const chk = document.getElementById('chk-exits');
+    if (chk) chk.checked = true;
+    syncLayerVisibility();
+  }
+  const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  map.flyTo([exitObj.lat, exitObj.lon], Math.max(map.getZoom(), 17), {
+    animate: !reduceMotion,
+    duration: 0.55
+  });
+  const m = exitMarkerMap.get(`${stationId}:${exitObj.num}`);
+  if (m) m.openTooltip();
 }
 
 let labelMeasureCtx = null;
@@ -456,6 +551,13 @@ function syncLayerVisibility() {
 
   if (state.showViaduct && map.getZoom() >= 14) layers.viaductBadge.addTo(map);
   else map.removeLayer(layers.viaductBadge);
+
+  if (state.showExits) {
+    layers.exits.addTo(map);
+    renderMapExits();
+  } else {
+    map.removeLayer(layers.exits);
+  }
 
   if (state.showLabels) {
     layers.labels.addTo(map);
@@ -617,6 +719,46 @@ function renderStationPanel() {
     ? 'vision'
     : (st.id === 'sular-idaresi' || st.id === 'alibeykoy-otogar' || st.id === 'circir' ? 'sular' : (st.id === 'atlas-vadi' ? 'cendere' : null));
   const hasStructure = STRUCTURE_STATION_IDS.includes(st.id);
+  const stationExits = STATION_EXITS[st.id] || [];
+
+  const exitJumpHtml = stationExits
+    .map((ex) => {
+      const badgesHtml = (ex.badges || [])
+        .map((b) => `<span class="mini-pill mini-pill--${b.toLowerCase()}">${escapeHtml(b)}</span>`)
+        .join('');
+      const placesText = ex.places.length
+        ? `<span class="exit-jump-text">${escapeHtml(ex.places.join(', '))}</span>`
+        : '';
+      const noticeHtml = ex.hoursNotice
+        ? `<span class="exit-jump-notice">${escapeHtml(ex.hoursNotice[state.lang])}</span>`
+        : (ex.note ? `<span class="exit-jump-note">${escapeHtml(ex.note[state.lang])}</span>` : '');
+      return `
+        <button type="button" class="exit-jump-btn" data-exit-num="${ex.num}" title="${escapeHtml(txt.focusExitHint)}">
+          <span class="exit-jump-num">${ex.num}</span>
+          <span class="exit-jump-body">
+            ${badgesHtml}
+            ${placesText}
+            ${noticeHtml}
+          </span>
+        </button>
+      `;
+    })
+    .join('');
+
+  const exitSignSectionHtml = stationExits.length
+    ? `
+      <div class="exit-sign-section">
+        <div class="exit-sign-header">
+          <h3>${txt.exitsSignHeading} (${stationExits.length})</h3>
+          <button type="button" id="btn-expand-sign" class="btn btn--secondary btn--small">${txt.structExpand}</button>
+        </div>
+        <button type="button" id="btn-sign-card" class="exit-sign-card" aria-label="${escapeHtml(`${st.name} - ${txt.exitsSignHeading} (${txt.structExpand})`)}">
+          <img class="exit-sign-img" src="./cikistabelalari/${st.id}.svg" alt="${escapeHtml(`${st.name} - M2 ${txt.exitsSignHeading}`)}" loading="eager" />
+        </button>
+        <div class="exit-jump-list">${exitJumpHtml}</div>
+      </div>
+    `
+    : '';
 
   container.innerHTML = `
     <div class="station-header-band">
@@ -658,6 +800,8 @@ function renderStationPanel() {
     ${hasStructure ? `<button type="button" id="btn-station-structure" class="btn btn--primary btn--small">${txt.structViewBtn}</button>` : ''}
     ${profileActionMode ? `<button type="button" id="btn-station-profile" class="btn btn--secondary btn--small">${txt.openWideGraphBtn}</button>` : ''}
 
+    ${exitSignSectionHtml}
+
     <div class="transfers-section">
       <h3>${txt.transfersHeading}</h3>
       <div class="transfer-list">${transfersHtml}</div>
@@ -687,6 +831,22 @@ function renderStationPanel() {
       state.profileMode = profileActionMode;
       renderViaductProfilePanel();
     }
+  });
+
+  document.getElementById('btn-expand-sign')?.addEventListener('click', () => {
+    openSignModal(st.id);
+  });
+
+  document.getElementById('btn-sign-card')?.addEventListener('click', () => {
+    openSignModal(st.id);
+  });
+
+  container.querySelectorAll('[data-exit-num]').forEach((btn) => {
+    btn.addEventListener('click', () => {
+      const num = Number(btn.dataset.exitNum);
+      const exObj = stationExits.find((e) => e.num === num);
+      if (exObj) focusExitOnMap(st.id, exObj);
+    });
   });
 
   document.getElementById('btn-copy-coords')?.addEventListener('click', async (e) => {
@@ -731,7 +891,19 @@ function buildStructureDetailsHtml(stationId) {
   const spec = STATION_STRUCTURES[stationId];
   if (!spec) return '';
   const lang = state.lang;
-  const exitsHtml = spec.exits[lang].map((ex) => `<li>${ex}</li>`).join('');
+  const realExits = STATION_EXITS[stationId];
+  const exitsHtml = realExits && realExits.length
+    ? realExits
+        .map((ex) => {
+          const badgeStr = (ex.badges || []).length ? `[${ex.badges.join('/')}] ` : '';
+          const placeStr = ex.places.length ? ex.places.join(', ') : '';
+          const noteStr = ex.hoursNotice
+            ? ` (${ex.hoursNotice[lang]})`
+            : (ex.note ? ` (${ex.note[lang]})` : '');
+          return `<li><strong>${ex.num}.</strong> ${escapeHtml(`${badgeStr}${placeStr}${noteStr}`.trim())}</li>`;
+        })
+        .join('')
+    : spec.exits[lang].map((ex) => `<li>${escapeHtml(ex)}</li>`).join('');
 
   return `
     <div class="structure-svg-wrap">
@@ -830,24 +1002,54 @@ function openStructureModal(stationId) {
   const titleEl = document.getElementById('structure-modal-title');
   const subEl = document.getElementById('structure-modal-sub');
   const bodyEl = document.getElementById('structure-modal-body');
+  const closeBtn = document.getElementById('btn-close-structure-modal');
   const st = BRANCH_STATIONS.find((s) => s.id === stationId);
   if (!modal || !st || !STATION_STRUCTURES[stationId]) return;
 
+  state.signModalStationId = null;
   state.structureModalStationId = stationId;
   titleEl.textContent = st.name;
   subEl.textContent = `M2 · ${st.seq} / ${BRANCH_STATIONS.length} · ${st.district[state.lang]}`;
   bodyEl.innerHTML = buildStructureDetailsHtml(stationId);
+  if (closeBtn) closeBtn.setAttribute('aria-label', t().structCloseModal);
   modal.hidden = false;
-  document.getElementById('btn-close-structure-modal')?.focus();
+  closeBtn?.focus();
+}
+
+function openSignModal(stationId) {
+  const modal = document.getElementById('structure-modal');
+  const titleEl = document.getElementById('structure-modal-title');
+  const subEl = document.getElementById('structure-modal-sub');
+  const bodyEl = document.getElementById('structure-modal-body');
+  const closeBtn = document.getElementById('btn-close-structure-modal');
+  const st = BRANCH_STATIONS.find((s) => s.id === stationId);
+  const exits = STATION_EXITS[stationId];
+  if (!modal || !st || !exits) return;
+
+  const txt = t();
+  state.structureModalStationId = null;
+  state.signModalStationId = stationId;
+  titleEl.textContent = `${st.name} · ${txt.exitsSignHeading}`;
+  subEl.textContent = `M2 · ${st.seq} / ${BRANCH_STATIONS.length} · ${txt.signModalSub}`;
+  bodyEl.innerHTML = `
+    <div class="sign-modal-wrap">
+      <img class="sign-modal-img" src="./cikistabelalari/${st.id}.svg" alt="${escapeHtml(`${st.name} - M2 ${txt.exitsSignHeading}`)}" />
+    </div>
+  `;
+  if (closeBtn) closeBtn.setAttribute('aria-label', txt.signCloseModal);
+  modal.hidden = false;
+  closeBtn?.focus();
 }
 
 function closeStructureModal(restoreFocus = true) {
   const modal = document.getElementById('structure-modal');
   if (!modal || modal.hidden) return;
+  const wasSign = Boolean(state.signModalStationId);
   modal.hidden = true;
   state.structureModalStationId = null;
+  state.signModalStationId = null;
   if (restoreFocus) {
-    document.getElementById('btn-expand-structure')?.focus();
+    document.getElementById(wasSign ? 'btn-expand-sign' : 'btn-expand-structure')?.focus();
   }
 }
 
@@ -1396,6 +1598,7 @@ function selectStation(stationId, flyTo = true, targetTab = null) {
     }
   });
 
+  renderMapExits();
   renderMapStationLabels();
 
   if (controller3D && state.is3DMode) {
@@ -1515,7 +1718,7 @@ function applyTranslations() {
   }
   document.getElementById('btn-close-drawer').setAttribute('aria-label', txt.closePanel);
   document.getElementById('btn-close-elev').setAttribute('aria-label', txt.elevDockClose);
-  document.getElementById('btn-close-structure-modal').setAttribute('aria-label', txt.structCloseModal);
+  document.getElementById('btn-close-structure-modal').setAttribute('aria-label', state.signModalStationId ? txt.signCloseModal : txt.structCloseModal);
   document.getElementById('btn-toggle-controls').setAttribute('aria-label', txt.expandControls);
 
   const summary = document.getElementById('route-summary');
@@ -1536,6 +1739,7 @@ function applyTranslations() {
     renderViaductProfilePanel();
     if (state.elevDockOpen) renderFullElevationDock();
     if (state.structureModalStationId) openStructureModal(state.structureModalStationId);
+    if (state.signModalStationId) openSignModal(state.signModalStationId);
   }
 }
 
@@ -1598,6 +1802,11 @@ function wireEvents() {
     syncLayerVisibility();
   });
 
+  document.getElementById('chk-exits').addEventListener('change', (e) => {
+    state.showExits = e.target.checked;
+    syncLayerVisibility();
+  });
+
   document.getElementById('btn-toggle-controls').addEventListener('click', (e) => {
     const btn = e.currentTarget;
     const panel = btn.closest('.controls-panel');
@@ -1620,7 +1829,7 @@ function wireEvents() {
 
   document.addEventListener('keydown', (e) => {
     if (e.key === 'Escape') {
-      if (state.structureModalStationId) {
+      if (state.structureModalStationId || state.signModalStationId) {
         closeStructureModal(true);
       } else if (state.elevDockOpen) {
         setElevDockOpen(false);
@@ -1682,6 +1891,7 @@ async function init() {
   layers.route = L.layerGroup().addTo(map);
   layers.viaduct = L.layerGroup();
   layers.viaductBadge = L.layerGroup();
+  layers.exits = L.layerGroup();
   layers.stations = L.layerGroup().addTo(map);
   layers.labels = L.layerGroup();
 

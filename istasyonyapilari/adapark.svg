@@ -1,5 +1,5 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<svg xmlns="http://www.w3.org/2000/svg" style="font-family: Inter, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;" viewBox="0 0 460 314" width="460" height="314" role="img" aria-label="15 Temmuz Mahallesi - Adapark istasyonu konsept kesiti">
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 460 314" width="460" height="314" role="img" aria-label="15 Temmuz Mahallesi - Adapark istasyonu konsept kesiti">
     <rect x="0" y="0" width="460" height="60" fill="#F8FAFC"/>
     <rect x="0" y="60" width="460" height="254" fill="#EDF2F7"/>
     <line x1="0" y1="60" x2="460" y2="60" stroke="#64748B" stroke-width="2"/>
@@ -50,7 +50,7 @@
     <circle cx="326" cy="88" r="2.2" fill="#334155"/>
   </g>
 
-    <!-- B2/B3 Escalator &amp; Lift Core -->
+    <!-- B2/B3 Escalator & Lift Core -->
     <rect x="116" y="144" width="230" height="34" rx="4" fill="#FFFFFF" stroke="#04783B" stroke-width="1.3" stroke-dasharray="4 2"/>
     <text x="231" y="160" text-anchor="middle" font-size="8.6" font-weight="600" fill="#0E1E36">B2/B3 Yürüyen Merdiven &amp; Asansör Arakatı</text>
     <text x="231" y="172" text-anchor="middle" font-size="7.5" fill="#475569">12 yürüyen merdiven (3 kademe) · 4 asansör</text>
