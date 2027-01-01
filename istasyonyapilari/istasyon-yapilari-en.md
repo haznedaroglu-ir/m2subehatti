@@ -16,7 +16,7 @@ This folder documents structural cross-sections for **all 14 stations** along th
 |---|---|---|---|---|---|---|
 | 01 | Sanayi Mahallesi | Existing (M2 Mainline + Branch) | Operating | `B3 · ~28 m` | [`sanayi.svg`](sanayi.svg) | [`sanayi.svg`](../cikistabelalari/sanayi.svg) |
 | 02 | Seyrantepe | Existing (M2 + F3) | Operating | `B3 · ~27 m` · `B5` O-2 underpass | [`seyrantepe.svg`](seyrantepe.svg) | [`seyrantepe.svg`](../cikistabelalari/seyrantepe.svg) |
-| 03 | Atlas Üniversitesi-Vadi | Concept (Clear-span viaduct) | İBB Project | `+17 m` (`+36 m` rail) | [`atlas-vadi.svg`](atlas-vadi.svg) | [`atlas-vadi.svg`](../cikistabelalari/atlas-vadi.svg) |
+| 03 | Atlas Üniversitesi-Vadi | Concept (O-2 straddle-bent viaduct) | İBB Project | `+18 m` (`+28 m` rail) | [`atlas-vadi.svg`](atlas-vadi.svg) | [`atlas-vadi.svg`](../cikistabelalari/atlas-vadi.svg) |
 | 04 | Hamidiye | Concept (Elliptical deep shaft) | İBB Project | `-51 m` (`+58 m` rail) | [`hamidiye.svg`](hamidiye.svg) | [`hamidiye.svg`](../cikistabelalari/hamidiye.svg) |
 | 05 | Sular İdaresi-Osmanpaşa | Concept (Twin 4+4 deep shafts) | İBB Project | `-54 m` (`+32 m` rail) | [`sular-idaresi.svg`](sular-idaresi.svg) | [`sular-idaresi.svg`](../cikistabelalari/sular-idaresi.svg) |
 | 06 | Alibeyköy Cep Otogarı | Existing T5 + Project M2 (Diaphragm) | İBB Project | `T5: 0 m` · `M2: -29 m` | [`alibeykoy-otogar.svg`](alibeykoy-otogar.svg) | [`alibeykoy-otogar.svg`](../cikistabelalari/alibeykoy-otogar.svg) |
@@ -49,8 +49,8 @@ This folder documents structural cross-sections for **all 14 stations** along th
 
 ![Atlas Üniversitesi-Vadi viaduct station concept cross-section](atlas-vadi.svg)
 
-- **Concept architecture:** Modern arched glass-and-steel M2 island platform canopy resting directly on the 553 m Cendere Metro Viaduct deck (`+36 m` rail, `27 m` clear above `+9 m` Kağıthane Stream).
-- **Why designed this way:** Following the October 14, 2026 Cendere flood, the active channel uses a single clear-span box girder with **zero in-stream piers**; deep bored-pile piers sit strictly on the `+19 m` and `+28 m` valley shoulders. Exit 1 (`Cendere Caddesi, Vadistanbul`) enters via a raised `~+15 m` flood podium, while Exit 2 (`Atlas Üniversitesi, İstinye Üniversitesi Merkez Kampüs/FLED, Kağıthane Millet Bahçesi, Akşemsettin Parkı`) connects directly into the west slope.
+- **Concept architecture:** Arched glass-and-steel M2 island platform centered midway (`41.100476, 28.978987`) along a `315 m` viaduct between the east portal (`41.100605, 28.980860`) and west portal (`41.100348, 28.977115`), sandwiched between and slightly below the two flanking İstanbul Çevre Yolu (O-2) highway bridges (`+28 m` rail, `+18 m` above the `+10 m` valley floor).
+- **Why designed this way:** Revised after a real-world site visit to follow directly beneath O-2 from Seyrantepe. Because central piers cannot drop into Cendere Cd., Selçuklu Cd., or Kağıthane Stream below, the viaduct uses **straddle-bent (portal pier)** columns with outer legs placed safely outside the roadways and flood channel. Exit 1 (`Atlas Üniversitesi, Kağıthane Millet Bahçesi, Akşemsettin Parkı, Anadolu Caddesi`) and Exit 2 (`İstinye Üniversitesi, Selçuklu Caddesi`) display the Metro İstanbul university graduation cap icon and connect via flood-curbed lift towers and level pedestrian walkways directly to the platform.
 
 ## 04. Hamidiye (Concept)
 

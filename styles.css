@@ -44,7 +44,7 @@
   --font-mono: "IBM Plex Mono", ui-monospace, SFMono-Regular, Menlo, monospace;
 
   --topbar-h: 58px;
-  --strip-h: 124px;
+  --strip-h: 130px;
 }
 
 *, *::before, *::after {
@@ -2125,6 +2125,22 @@ button:disabled,
 .exit-jump-text {
   font-weight: 600;
   color: var(--ink);
+}
+
+.exit-uni-icon {
+  width: 17px;
+  height: 17px;
+  flex-shrink: 0;
+  display: inline-block;
+  vertical-align: middle;
+}
+
+.strip-uni-icon {
+  width: 18px;
+  height: 18px;
+  display: inline-block;
+  vertical-align: middle;
+  flex-shrink: 0;
 }
 
 .exit-jump-note {

@@ -189,28 +189,28 @@ export const STATION_STRUCTURES = {
     id: 'atlas-vadi',
     isConcept: true,
     method: {
-      tr: 'Konsept: Dere içi ayaksız tek açıklıklı kutu kesitli viyadük + çelik/cam peron kanopisi',
-      en: 'Concept: Clear-span box-girder viaduct (no in-stream piers) + steel/glass canopy'
+      tr: 'Konsept: İki O-2 köprüsü arasında portal ayaklı (straddle bent) kutu kesitli viyadük + çelik/cam kanopi',
+      en: 'Concept: Straddle-bent (portal pier) box-girder viaduct between O-2 bridges + steel/glass canopy'
     },
     platforms: {
-      tr: '1 ada peronu (+36 m ray kotu, 2 ray, PAKS) · Viyadük tabliyesi üstünde',
-      en: '1 island platform (+36 m rail, 2 tracks, PSDs) · Directly on viaduct deck'
+      tr: '1 ada peronu (+28 m ray kotu, 2 ray, PAKS) · 315 m viyadüğün tam ortasında',
+      en: '1 island platform (+28 m rail, 2 tracks, PSDs) · Centered on the 315 m viaduct'
     },
     vertical: {
-      tr: 'Yükseltilmiş +15 m taşkın podyumundan 6 yüksek kapasiteli cam asansör + 4 yürüyen merdiven',
-      en: '6 high-capacity glass lifts + 4 escalators from raised +15 m flood podium'
+      tr: 'Batı ve kuzey yamaç çıkışlarından yükseltilmiş yaya köprüleri + 6 asansör & 4 yürüyen merdiven',
+      en: 'Elevated walkways from southwest & north slope towers + 6 lifts & 4 escalators'
     },
     depthSummary: {
-      tr: '+17 m (viyadük üstü · +36 m ray, +9 m Kağıthane Deresi üstünde 27 m açıklık)',
-      en: '+17 m (above ground · +36 m rail, 27 m clearance over +9 m Kağıthane Stream)'
+      tr: '+18 m (+28 m ray · iki O-2 köprüsünden biraz alçakta, +9,5 m Kağıthane Deresi üstünde ~18,5 m açıklık)',
+      en: '+18 m (+28 m rail · slightly below O-2 decks, ~18.5 m clearance over +9.5 m Kağıthane Stream)'
     },
     exits: {
-      tr: ['Atlas Üniversitesi / Batı Yamacı Bilet Holü (+19 m)', 'Cendere Cd. Yükseltilmiş Taşkın Podyumu (~+15 m) & Üst Geçit', 'Vadistanbul / Doğu Omuz Bağlantısı'],
-      en: ['Atlas University / West Slope Ticket Hall (+19 m)', 'Cendere St. Raised Flood Podium (~+15 m) & Overpass', 'Vadistanbul / East Shoulder Link']
+      tr: ['1: Atlas Üniversitesi, Kağıthane Millet Bahçesi, Akşemsettin Parkı, Anadolu Caddesi', '2: İstinye Üniversitesi, Selçuklu Caddesi'],
+      en: ['1: Atlas Üniversitesi, Kağıthane Millet Bahçesi, Akşemsettin Parkı, Anadolu Caddesi', '2: İstinye Üniversitesi, Selçuklu Caddesi']
     },
     note: {
-      tr: 'Öneri/konsept tasarım: 14 Ekim 2026 Cendere taşkını sonrası aktif dere yatağına ayak konulmaz; taşıyıcı ayaklar yalnızca +19 m ve +28 m yamaç omuzlarındaki derin fore kazıklara oturur. Bilet holü ve teknik hacimler +11-12 m cadde tabanından yukarı alınır.',
-      en: 'Conceptual design: After the Oct 14, 2026 Cendere flood, no piers stand in the active streambed; piers anchor on deep bored piles on the +19 m and +28 m shoulders. Ticket hall and plant rooms sit clear of the +11-12 m roadbed.'
+      tr: 'Konsept tasarım: Hat, Seyrantepe çıkışından itibaren İstanbul Çevre Yolu (O-2) altından ilerleyip iki otoyol köprüsü arasındaki dar boşluktan yüzeye çıkar. Aktif dere ve cadde kesitine orta kolon indirilemediğinden taşıyıcı ayaklar portal (straddle bent) çerçeve şeklinde iki dış bacak ve üst başlık kirişiyle tasarlanır.',
+      en: 'Conceptual design: Continuing beneath İstanbul Çevre Yolu (O-2) from Seyrantepe, the line daylights inside the corridor between the two highway bridges. Because central columns cannot land inside the roadway or stream, piers are structured as straddle bents (portal frames) with outer legs and a heavy transverse bent cap.'
     }
   },
   hamidiye: {
@@ -842,59 +842,68 @@ function conceptBadge(lang, x = 374, y = 10) {
 
 function buildAtlasVadiSvg(lang) {
   const tr = lang === 'tr';
-  return `<svg viewBox="0 0 460 326" width="460" height="326" role="img" aria-label="${tr ? 'Atlas Üniversitesi-Vadi viyadük istasyonu konsept kesiti' : 'Atlas Üniversitesi-Vadi viaduct station concept cross-section'}">
-    <rect x="0" y="0" width="460" height="326" fill="#F8FAFC"/>
+  return `<svg viewBox="0 0 460 336" width="460" height="336" role="img" aria-label="${tr ? 'Atlas Üniversitesi-Vadi portal ayaklı viyadük istasyonu konsept kesiti' : 'Atlas Üniversitesi-Vadi straddle-bent viaduct station concept cross-section'}">
+    <rect x="0" y="0" width="460" height="336" fill="#F8FAFC"/>
     ${conceptBadge(lang, 374, 8)}
 
-    <!-- Cendere Valley terrain: West slope (+19m), Cendere St (+12m), Kağıthane Stream (+9m), East shoulder (+28m) -->
-    <path d="M0,192 L134,192 L162,226 L216,226 L232,248 L286,248 L302,220 L348,154 L460,154 L460,326 L0,326 Z" fill="#EDF2F7"/>
-    <!-- Normal stream water -->
-    <path d="M224,236 L294,236 L286,248 L232,248 Z" fill="#93C5FD"/>
-    <!-- Oct 14, 2026 flood surge zone covering roadbed (+12-13m) -->
-    <rect x="150" y="210" width="160" height="16" fill="#BFDBFE" opacity="0.52"/>
-    <line x1="150" y1="210" x2="310" y2="210" stroke="#DC2626" stroke-width="1.3" stroke-dasharray="4 2.5"/>
-    <text x="230" y="205" text-anchor="middle" font-size="7.5" font-weight="700" fill="#991B1B">${tr ? '14 Ekim 2026 sel kotu (Cendere Cd.)' : 'Oct 14, 2026 flood level (Cendere St.)'}</text>
-    <path d="M0,192 L134,192 L162,226 L216,226 L232,248 L286,248 L302,220 L348,154 L460,154" fill="none" stroke="#64748B" stroke-width="2"/>
+    <!-- Valley floor, Cendere/Selçuklu roadbeds, Kağıthane Stream & slopes -->
+    <path d="M0,214 L70,214 L92,238 L186,238 L200,258 L260,258 L274,238 L368,238 L390,214 L460,214 L460,336 L0,336 Z" fill="#EDF2F7"/>
+    <path d="M193,246 L267,246 L260,258 L200,258 Z" fill="#93C5FD"/>
+    <rect x="92" y="224" width="276" height="14" fill="#BFDBFE" opacity="0.46"/>
+    <line x1="92" y1="224" x2="368" y2="224" stroke="#DC2626" stroke-width="1.2" stroke-dasharray="4 2.5"/>
+    <text x="230" y="220" text-anchor="middle" font-size="7.2" font-weight="700" fill="#991B1B">${tr ? '14 Ekim 2026 taşkın kotu (Cendere Cd.)' : 'Oct 14, 2026 flood level (Cendere St.)'}</text>
+    <path d="M0,214 L70,214 L92,238 L186,238 L200,258 L260,258 L274,238 L368,238 L390,214 L460,214" fill="none" stroke="#64748B" stroke-width="2"/>
 
-    ${levelGuide(96, 'P', '+36m', 50, 446)}
-    ${levelGuide(154, 'Z+', '+28m', 50, 446)}
-    ${levelGuide(192, 'Z', '+19m', 50, 152)}
-    ${levelGuide(248, 'D', '+9m', 50, 316)}
+    ${levelGuide(66, 'O-2', '+36m', 46, 448)}
+    ${levelGuide(122, 'M2', '+28m', 46, 448)}
+    ${levelGuide(258, 'D', '+9.5m', 46, 300)}
 
-    <!-- Deep bored-pile piers strictly on valley shoulders (ZERO in-stream piers) -->
-    <rect x="108" y="106" width="18" height="148" rx="2" fill="#94A3B8" stroke="#475569" stroke-width="1.2"/>
-    <rect x="358" y="106" width="18" height="132" rx="2" fill="#94A3B8" stroke="#475569" stroke-width="1.2"/>
-    <text x="117" y="268" text-anchor="middle" font-size="7.2" font-weight="600" fill="#475569">${tr ? 'Fore kazık (+19m)' : 'Bored piles (+19m)'}</text>
-    <text x="367" y="252" text-anchor="middle" font-size="7.2" font-weight="600" fill="#475569">${tr ? 'Fore kazık (+28m)' : 'Bored piles (+28m)'}</text>
+    <!-- Flanking O-2 Highway Bridges (sitting slightly ABOVE the sandwiched M2 viaduct) -->
+    <!-- South: Main O-2 Dual Viaduct -->
+    <rect x="44" y="66" width="84" height="18" rx="2" fill="#CBD5E1" stroke="#475569" stroke-width="1.5"/>
+    <rect x="60" y="84" width="12" height="146" fill="#94A3B8" stroke="#475569" stroke-width="1.1"/>
+    <rect x="92" y="84" width="12" height="154" fill="#94A3B8" stroke="#475569" stroke-width="1.1"/>
+    <text x="86" y="78" text-anchor="middle" font-size="7.8" font-weight="700" fill="#0E1E36">${tr ? 'O-2 Ana Köprü' : 'Main O-2 Bridge'}</text>
 
-    <!-- Single Clear-Span Box Girder Viaduct Deck (+36m rail) -->
-    <rect x="54" y="96" width="388" height="14" rx="2" fill="#FEF3C7" stroke="#92400E" stroke-width="2"/>
-    <line x1="54" y1="103" x2="442" y2="103" stroke="#059A4D" stroke-width="3.5"/>
+    <!-- North: O-2 Collector / Ramp Bridge -->
+    <rect x="332" y="72" width="100" height="16" rx="2" fill="#CBD5E1" stroke="#475569" stroke-width="1.5"/>
+    <rect x="375" y="88" width="14" height="136" fill="#94A3B8" stroke="#475569" stroke-width="1.1"/>
+    <text x="382" y="83" text-anchor="middle" font-size="7.8" font-weight="700" fill="#0E1E36">${tr ? 'O-2 Yan Köprü' : 'O-2 Ramp Bridge'}</text>
 
-    <!-- Glass & Steel M2 Station Canopy on Viaduct Deck -->
-    <path d="M126,96 L142,46 Q240,30 338,46 L354,96 Z" fill="#E8F5EE" fill-opacity="0.88" stroke="#04783B" stroke-width="2" stroke-dasharray="5 3"/>
-    ${linePill(154, 54, 'M2', '#04783B')}
-    <text x="194" y="65" font-size="9.2" font-weight="700" fill="#0E1E36">${tr ? 'Viyadük Ada Peronu (+36m)' : 'Viaduct Island Platform (+36m)'}</text>
-    <text x="242" y="81" text-anchor="middle" font-size="7.5" fill="#475569">${tr ? 'Çelik/cam kanopi · 2 Ray · PAKS · Tek açıklık' : 'Steel/glass canopy · 2 Tracks · PSDs · Clear-span'}</text>
+    <!-- Straddle Bent (Portal Pier) straddling Cendere Cd. & Kağıthane Stream -->
+    <!-- Outer portal legs + deep bored piles -->
+    <rect x="134" y="138" width="16" height="122" rx="2" fill="#B45309" fill-opacity="0.22" stroke="#92400E" stroke-width="1.8"/>
+    <rect x="310" y="138" width="16" height="122" rx="2" fill="#B45309" fill-opacity="0.22" stroke="#92400E" stroke-width="1.8"/>
+    <!-- Heavy horizontal bent cap (portal crossbeam) -->
+    <rect x="130" y="130" width="200" height="14" rx="2" fill="#FEF3C7" stroke="#92400E" stroke-width="2"/>
+    <text x="230" y="140" text-anchor="middle" font-size="7.4" font-weight="700" fill="#78350F">${tr ? 'PORTAL AYAK BAŞLIK KİRİŞİ (STRADDLE BENT)' : 'STRADDLE BENT CAP (PORTAL PIER)'}</text>
 
-    <!-- Flood-Safe West Slope Ticket Hall (+19m) & Raised +15m Podium -->
-    <rect x="64" y="156" width="84" height="34" rx="4" fill="#FFFFFF" stroke="#04783B" stroke-width="1.5" stroke-dasharray="4 2"/>
-    <text x="106" y="171" text-anchor="middle" font-size="8.2" font-weight="700" fill="#0E1E36">${tr ? 'Bilet Holü (+19m)' : 'Ticket Hall (+19m)'}</text>
-    <text x="106" y="182" text-anchor="middle" font-size="7.2" fill="#475569">${tr ? 'Atlas Üni. yamacı' : 'Atlas Uni. slope'}</text>
+    <!-- M2 Metro Box Girder Deck (+28 m rail, sandwiched slightly below O-2) -->
+    <rect x="158" y="114" width="144" height="16" rx="2" fill="#FFFFFF" stroke="#04783B" stroke-width="2"/>
+    <line x1="162" y1="122" x2="298" y2="122" stroke="#059A4D" stroke-width="3.6"/>
 
-    <!-- Glass Lift Core from Raised Podium (+15m) up to Viaduct -->
-    <rect x="158" y="110" width="38" height="72" rx="3" fill="#F0FDF4" stroke="#04783B" stroke-width="1.4" stroke-dasharray="4 2"/>
-    <text x="177" y="142" text-anchor="middle" font-size="7.4" font-weight="700" fill="#04783B">${tr ? '6 As.' : '6 Lifts'}</text>
-    <text x="177" y="153" text-anchor="middle" font-size="7.1" fill="#475569">${tr ? '4 YM' : '4 Esc.'}</text>
+    <!-- Glass & Steel M2 Platform Canopy -->
+    <path d="M164,114 L176,76 Q230,64 284,76 L296,114 Z" fill="#E8F5EE" fill-opacity="0.92" stroke="#04783B" stroke-width="2" stroke-dasharray="5 3"/>
+    ${linePill(175, 82, 'M2', '#04783B')}
+    <text x="213" y="93" font-size="8.4" font-weight="700" fill="#0E1E36">${tr ? 'Ada Peronu (+28m)' : 'Island Platform (+28m)'}</text>
+    <text x="230" y="106" text-anchor="middle" font-size="7.2" fill="#475569">${tr ? '2 Ray · PAKS · 315 m viyadük ortası' : '2 Tracks · PSDs · Midpoint of 315 m span'}</text>
 
-    <rect x="148" y="182" width="64" height="14" rx="2" fill="#0E1E36"/>
-    <text x="180" y="191.5" text-anchor="middle" font-size="7.1" font-weight="700" fill="#FFFFFF">${tr ? 'Podyum (+15m)' : 'Podium (+15m)'}</text>
+    <!-- Exits 1 & 2 Callouts (Atlas & İstinye Universities) -->
+    <rect x="14" y="168" width="106" height="32" rx="4" fill="#FFFFFF" stroke="#04783B" stroke-width="1.3" stroke-dasharray="4 2"/>
+    <text x="67" y="181" text-anchor="middle" font-size="7.5" font-weight="700" fill="#0E1E36">${tr ? '1: Atlas Üni. / Anadolu Cd.' : '1: Atlas Uni. / Anadolu St.'}</text>
+    <text x="67" y="193" text-anchor="middle" font-size="6.9" fill="#475569">${tr ? 'Batı yaya &amp; asansör kulesi' : 'SW walkway &amp; lift core'}</text>
 
-    <!-- Stream & Clear-Span Callout -->
-    <text x="259" y="262" text-anchor="middle" font-size="7.9" font-weight="700" fill="#1D4ED8">${tr ? 'Kağıthane Deresi (+9m)' : 'Kağıthane Stream (+9m)'}</text>
-    <text x="278" y="130" text-anchor="middle" font-size="7.6" font-weight="700" fill="#92400E">${tr ? '27 m açıklık · dere içi ayak yok' : '27 m clearance · zero in-stream piers'}</text>
+    <rect x="340" y="168" width="106" height="32" rx="4" fill="#FFFFFF" stroke="#04783B" stroke-width="1.3" stroke-dasharray="4 2"/>
+    <text x="393" y="181" text-anchor="middle" font-size="7.5" font-weight="700" fill="#0E1E36">${tr ? '2: İstinye Üni. / Selçuklu' : '2: İstinye Uni. / Selçuklu'}</text>
+    <text x="393" y="193" text-anchor="middle" font-size="6.9" fill="#475569">${tr ? 'Kuzey yaya &amp; asansör kulesi' : 'North walkway &amp; lift core'}</text>
 
-    <text x="230" y="314" text-anchor="middle" font-size="7.9" fill="#475569">${tr ? 'Konsept tasarım · 553 m Cendere Metro Viyadüğü + taşkın korumalı yamaç girişi' : 'Conceptual design · 553 m Cendere Metro Viaduct + flood-safe slope concourse'}</text>
+    <!-- Clearance & Stream Annotations -->
+    <text x="230" y="166" text-anchor="middle" font-size="7.5" font-weight="700" fill="#92400E">${tr ? 'Cadde &amp; dere üstünde orta ayaksız portal açıklık' : 'Obstacle-free portal span over street &amp; stream'}</text>
+    <text x="142" y="274" text-anchor="middle" font-size="6.8" font-weight="600" fill="#78350F">${tr ? 'Fore kazık' : 'Bored piles'}</text>
+    <text x="318" y="274" text-anchor="middle" font-size="6.8" font-weight="600" fill="#78350F">${tr ? 'Fore kazık' : 'Bored piles'}</text>
+    <text x="230" y="294" text-anchor="middle" font-size="7.9" font-weight="700" fill="#1D4ED8">${tr ? 'Kağıthane Deresi (+9,5m) · ~18,5 m net açıklık' : 'Kağıthane Stream (+9.5m) · ~18.5 m clearance'}</text>
+
+    <text x="230" y="324" text-anchor="middle" font-size="7.7" fill="#475569">${tr ? 'Konsept enkesit · İki O-2 köprüsü arasında 315 m portal ayaklı (straddle bent) metro viyadüğü' : 'Conceptual cross-section · 315 m straddle-bent metro viaduct between the two O-2 highway bridges'}</text>
   </svg>`;
 }
 

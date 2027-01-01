@@ -1,77 +1,82 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 460 326" width="460" height="326" role="img" aria-label="Atlas Üniversitesi-Vadi viyadük istasyonu konsept kesiti">
-    <rect x="0" y="0" width="460" height="326" fill="#F8FAFC"/>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 460 336" width="460" height="336" role="img" aria-label="Atlas Üniversitesi-Vadi portal ayaklı viyadük istasyonu konsept kesiti">
+    <rect x="0" y="0" width="460" height="336" fill="#F8FAFC"/>
     <g>
     <rect x="374" y="8" width="74" height="16" rx="3" fill="#F0FDF4" stroke="#04783B" stroke-width="1" stroke-dasharray="3 2"/>
     <text x="411" y="19" text-anchor="middle" font-size="8" font-weight="700" fill="#04783B">KONSEPT</text>
   </g>
 
-    <!-- Cendere Valley terrain: West slope (+19m), Cendere St (+12m), Kağıthane Stream (+9m), East shoulder (+28m) -->
-    <path d="M0,192 L134,192 L162,226 L216,226 L232,248 L286,248 L302,220 L348,154 L460,154 L460,326 L0,326 Z" fill="#EDF2F7"/>
-    <!-- Normal stream water -->
-    <path d="M224,236 L294,236 L286,248 L232,248 Z" fill="#93C5FD"/>
-    <!-- Oct 14, 2026 flood surge zone covering roadbed (+12-13m) -->
-    <rect x="150" y="210" width="160" height="16" fill="#BFDBFE" opacity="0.52"/>
-    <line x1="150" y1="210" x2="310" y2="210" stroke="#DC2626" stroke-width="1.3" stroke-dasharray="4 2.5"/>
-    <text x="230" y="205" text-anchor="middle" font-size="7.5" font-weight="700" fill="#991B1B">14 Ekim 2026 sel kotu (Cendere Cd.)</text>
-    <path d="M0,192 L134,192 L162,226 L216,226 L232,248 L286,248 L302,220 L348,154 L460,154" fill="none" stroke="#64748B" stroke-width="2"/>
+    <!-- Valley floor, Cendere/Selçuklu roadbeds, Kağıthane Stream & slopes -->
+    <path d="M0,214 L70,214 L92,238 L186,238 L200,258 L260,258 L274,238 L368,238 L390,214 L460,214 L460,336 L0,336 Z" fill="#EDF2F7"/>
+    <path d="M193,246 L267,246 L260,258 L200,258 Z" fill="#93C5FD"/>
+    <rect x="92" y="224" width="276" height="14" fill="#BFDBFE" opacity="0.46"/>
+    <line x1="92" y1="224" x2="368" y2="224" stroke="#DC2626" stroke-width="1.2" stroke-dasharray="4 2.5"/>
+    <text x="230" y="220" text-anchor="middle" font-size="7.2" font-weight="700" fill="#991B1B">14 Ekim 2026 taşkın kotu (Cendere Cd.)</text>
+    <path d="M0,214 L70,214 L92,238 L186,238 L200,258 L260,258 L274,238 L368,238 L390,214 L460,214" fill="none" stroke="#64748B" stroke-width="2"/>
 
     <g>
-    <line x1="50" y1="96" x2="446" y2="96" stroke="#CBD5E1" stroke-width="0.9" stroke-dasharray="3 3"/>
-    <text x="44" y="99" text-anchor="end" font-size="9.5" font-weight="700" fill="#0E1E36" font-family="IBM Plex Mono, monospace">P</text>
-    <text x="44" y="109" text-anchor="end" font-size="7.8" fill="#475569" font-family="IBM Plex Mono, monospace">+36m</text>
+    <line x1="46" y1="66" x2="448" y2="66" stroke="#CBD5E1" stroke-width="0.9" stroke-dasharray="3 3"/>
+    <text x="40" y="69" text-anchor="end" font-size="9.5" font-weight="700" fill="#0E1E36" font-family="IBM Plex Mono, monospace">O-2</text>
+    <text x="40" y="79" text-anchor="end" font-size="7.8" fill="#475569" font-family="IBM Plex Mono, monospace">+36m</text>
   </g>
     <g>
-    <line x1="50" y1="154" x2="446" y2="154" stroke="#CBD5E1" stroke-width="0.9" stroke-dasharray="3 3"/>
-    <text x="44" y="150" text-anchor="end" font-size="9.5" font-weight="700" fill="#0E1E36" font-family="IBM Plex Mono, monospace">Z+</text>
-    <text x="44" y="165" text-anchor="end" font-size="7.8" fill="#475569" font-family="IBM Plex Mono, monospace">+28m</text>
+    <line x1="46" y1="122" x2="448" y2="122" stroke="#CBD5E1" stroke-width="0.9" stroke-dasharray="3 3"/>
+    <text x="40" y="125" text-anchor="end" font-size="9.5" font-weight="700" fill="#0E1E36" font-family="IBM Plex Mono, monospace">M2</text>
+    <text x="40" y="135" text-anchor="end" font-size="7.8" fill="#475569" font-family="IBM Plex Mono, monospace">+28m</text>
   </g>
     <g>
-    <line x1="50" y1="192" x2="152" y2="192" stroke="#CBD5E1" stroke-width="0.9" stroke-dasharray="3 3"/>
-    <text x="44" y="188" text-anchor="end" font-size="9.5" font-weight="700" fill="#0E1E36" font-family="IBM Plex Mono, monospace">Z</text>
-    <text x="44" y="203" text-anchor="end" font-size="7.8" fill="#475569" font-family="IBM Plex Mono, monospace">+19m</text>
+    <line x1="46" y1="258" x2="300" y2="258" stroke="#CBD5E1" stroke-width="0.9" stroke-dasharray="3 3"/>
+    <text x="40" y="261" text-anchor="end" font-size="9.5" font-weight="700" fill="#0E1E36" font-family="IBM Plex Mono, monospace">D</text>
+    <text x="40" y="271" text-anchor="end" font-size="7.8" fill="#475569" font-family="IBM Plex Mono, monospace">+9.5m</text>
   </g>
+
+    <!-- Flanking O-2 Highway Bridges (sitting slightly ABOVE the sandwiched M2 viaduct) -->
+    <!-- South: Main O-2 Dual Viaduct -->
+    <rect x="44" y="66" width="84" height="18" rx="2" fill="#CBD5E1" stroke="#475569" stroke-width="1.5"/>
+    <rect x="60" y="84" width="12" height="146" fill="#94A3B8" stroke="#475569" stroke-width="1.1"/>
+    <rect x="92" y="84" width="12" height="154" fill="#94A3B8" stroke="#475569" stroke-width="1.1"/>
+    <text x="86" y="78" text-anchor="middle" font-size="7.8" font-weight="700" fill="#0E1E36">O-2 Ana Köprü</text>
+
+    <!-- North: O-2 Collector / Ramp Bridge -->
+    <rect x="332" y="72" width="100" height="16" rx="2" fill="#CBD5E1" stroke="#475569" stroke-width="1.5"/>
+    <rect x="375" y="88" width="14" height="136" fill="#94A3B8" stroke="#475569" stroke-width="1.1"/>
+    <text x="382" y="83" text-anchor="middle" font-size="7.8" font-weight="700" fill="#0E1E36">O-2 Yan Köprü</text>
+
+    <!-- Straddle Bent (Portal Pier) straddling Cendere Cd. & Kağıthane Stream -->
+    <!-- Outer portal legs + deep bored piles -->
+    <rect x="134" y="138" width="16" height="122" rx="2" fill="#B45309" fill-opacity="0.22" stroke="#92400E" stroke-width="1.8"/>
+    <rect x="310" y="138" width="16" height="122" rx="2" fill="#B45309" fill-opacity="0.22" stroke="#92400E" stroke-width="1.8"/>
+    <!-- Heavy horizontal bent cap (portal crossbeam) -->
+    <rect x="130" y="130" width="200" height="14" rx="2" fill="#FEF3C7" stroke="#92400E" stroke-width="2"/>
+    <text x="230" y="140" text-anchor="middle" font-size="7.4" font-weight="700" fill="#78350F">PORTAL AYAK BAŞLIK KİRİŞİ (STRADDLE BENT)</text>
+
+    <!-- M2 Metro Box Girder Deck (+28 m rail, sandwiched slightly below O-2) -->
+    <rect x="158" y="114" width="144" height="16" rx="2" fill="#FFFFFF" stroke="#04783B" stroke-width="2"/>
+    <line x1="162" y1="122" x2="298" y2="122" stroke="#059A4D" stroke-width="3.6"/>
+
+    <!-- Glass & Steel M2 Platform Canopy -->
+    <path d="M164,114 L176,76 Q230,64 284,76 L296,114 Z" fill="#E8F5EE" fill-opacity="0.92" stroke="#04783B" stroke-width="2" stroke-dasharray="5 3"/>
     <g>
-    <line x1="50" y1="248" x2="316" y2="248" stroke="#CBD5E1" stroke-width="0.9" stroke-dasharray="3 3"/>
-    <text x="44" y="251" text-anchor="end" font-size="9.5" font-weight="700" fill="#0E1E36" font-family="IBM Plex Mono, monospace">D</text>
-    <text x="44" y="261" text-anchor="end" font-size="7.8" fill="#475569" font-family="IBM Plex Mono, monospace">+9m</text>
+    <rect x="175" y="82" width="32" height="15" rx="3" fill="#04783B"/>
+    <text x="191" y="93" text-anchor="middle" font-size="9.2" font-weight="700" fill="#FFFFFF">M2</text>
   </g>
+    <text x="213" y="93" font-size="8.4" font-weight="700" fill="#0E1E36">Ada Peronu (+28m)</text>
+    <text x="230" y="106" text-anchor="middle" font-size="7.2" fill="#475569">2 Ray · PAKS · 315 m viyadük ortası</text>
 
-    <!-- Deep bored-pile piers strictly on valley shoulders (ZERO in-stream piers) -->
-    <rect x="108" y="106" width="18" height="148" rx="2" fill="#94A3B8" stroke="#475569" stroke-width="1.2"/>
-    <rect x="358" y="106" width="18" height="132" rx="2" fill="#94A3B8" stroke="#475569" stroke-width="1.2"/>
-    <text x="117" y="268" text-anchor="middle" font-size="7.2" font-weight="600" fill="#475569">Fore kazık (+19m)</text>
-    <text x="367" y="252" text-anchor="middle" font-size="7.2" font-weight="600" fill="#475569">Fore kazık (+28m)</text>
+    <!-- Exits 1 & 2 Callouts (Atlas & İstinye Universities) -->
+    <rect x="14" y="168" width="106" height="32" rx="4" fill="#FFFFFF" stroke="#04783B" stroke-width="1.3" stroke-dasharray="4 2"/>
+    <text x="67" y="181" text-anchor="middle" font-size="7.5" font-weight="700" fill="#0E1E36">1: Atlas Üni. / Anadolu Cd.</text>
+    <text x="67" y="193" text-anchor="middle" font-size="6.9" fill="#475569">Batı yaya &amp; asansör kulesi</text>
 
-    <!-- Single Clear-Span Box Girder Viaduct Deck (+36m rail) -->
-    <rect x="54" y="96" width="388" height="14" rx="2" fill="#FEF3C7" stroke="#92400E" stroke-width="2"/>
-    <line x1="54" y1="103" x2="442" y2="103" stroke="#059A4D" stroke-width="3.5"/>
+    <rect x="340" y="168" width="106" height="32" rx="4" fill="#FFFFFF" stroke="#04783B" stroke-width="1.3" stroke-dasharray="4 2"/>
+    <text x="393" y="181" text-anchor="middle" font-size="7.5" font-weight="700" fill="#0E1E36">2: İstinye Üni. / Selçuklu</text>
+    <text x="393" y="193" text-anchor="middle" font-size="6.9" fill="#475569">Kuzey yaya &amp; asansör kulesi</text>
 
-    <!-- Glass & Steel M2 Station Canopy on Viaduct Deck -->
-    <path d="M126,96 L142,46 Q240,30 338,46 L354,96 Z" fill="#E8F5EE" fill-opacity="0.88" stroke="#04783B" stroke-width="2" stroke-dasharray="5 3"/>
-    <g>
-    <rect x="154" y="54" width="32" height="15" rx="3" fill="#04783B"/>
-    <text x="170" y="65" text-anchor="middle" font-size="9.2" font-weight="700" fill="#FFFFFF">M2</text>
-  </g>
-    <text x="194" y="65" font-size="9.2" font-weight="700" fill="#0E1E36">Viyadük Ada Peronu (+36m)</text>
-    <text x="242" y="81" text-anchor="middle" font-size="7.5" fill="#475569">Çelik/cam kanopi · 2 Ray · PAKS · Tek açıklık</text>
+    <!-- Clearance & Stream Annotations -->
+    <text x="230" y="166" text-anchor="middle" font-size="7.5" font-weight="700" fill="#92400E">Cadde &amp; dere üstünde orta ayaksız portal açıklık</text>
+    <text x="142" y="274" text-anchor="middle" font-size="6.8" font-weight="600" fill="#78350F">Fore kazık</text>
+    <text x="318" y="274" text-anchor="middle" font-size="6.8" font-weight="600" fill="#78350F">Fore kazık</text>
+    <text x="230" y="294" text-anchor="middle" font-size="7.9" font-weight="700" fill="#1D4ED8">Kağıthane Deresi (+9,5m) · ~18,5 m net açıklık</text>
 
-    <!-- Flood-Safe West Slope Ticket Hall (+19m) & Raised +15m Podium -->
-    <rect x="64" y="156" width="84" height="34" rx="4" fill="#FFFFFF" stroke="#04783B" stroke-width="1.5" stroke-dasharray="4 2"/>
-    <text x="106" y="171" text-anchor="middle" font-size="8.2" font-weight="700" fill="#0E1E36">Bilet Holü (+19m)</text>
-    <text x="106" y="182" text-anchor="middle" font-size="7.2" fill="#475569">Atlas Üni. yamacı</text>
-
-    <!-- Glass Lift Core from Raised Podium (+15m) up to Viaduct -->
-    <rect x="158" y="110" width="38" height="72" rx="3" fill="#F0FDF4" stroke="#04783B" stroke-width="1.4" stroke-dasharray="4 2"/>
-    <text x="177" y="142" text-anchor="middle" font-size="7.4" font-weight="700" fill="#04783B">6 As.</text>
-    <text x="177" y="153" text-anchor="middle" font-size="7.1" fill="#475569">4 YM</text>
-
-    <rect x="148" y="182" width="64" height="14" rx="2" fill="#0E1E36"/>
-    <text x="180" y="191.5" text-anchor="middle" font-size="7.1" font-weight="700" fill="#FFFFFF">Podyum (+15m)</text>
-
-    <!-- Stream & Clear-Span Callout -->
-    <text x="259" y="262" text-anchor="middle" font-size="7.9" font-weight="700" fill="#1D4ED8">Kağıthane Deresi (+9m)</text>
-    <text x="278" y="130" text-anchor="middle" font-size="7.6" font-weight="700" fill="#92400E">27 m açıklık · dere içi ayak yok</text>
-
-    <text x="230" y="314" text-anchor="middle" font-size="7.9" fill="#475569">Konsept tasarım · 553 m Cendere Metro Viyadüğü + taşkın korumalı yamaç girişi</text>
+    <text x="230" y="324" text-anchor="middle" font-size="7.7" fill="#475569">Konsept enkesit · İki O-2 köprüsü arasında 315 m portal ayaklı (straddle bent) metro viyadüğü</text>
   </svg>

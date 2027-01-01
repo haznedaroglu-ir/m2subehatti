@@ -16,7 +16,7 @@ Bu klasör, M2 Sanayi Mahallesi - Çırçır (+ Kirazlı Vizyon) koridorundaki *
 |---|---|---|---|---|---|---|
 | 01 | Sanayi Mahallesi | Mevcut (M2 Ana Hat + Şube) | İşletmede | `B3 · ~28 m` | [`sanayi.svg`](sanayi.svg) | [`sanayi.svg`](../cikistabelalari/sanayi.svg) |
 | 02 | Seyrantepe | Mevcut (M2 + F3) | İşletmede | `B3 · ~27 m` · `B5` O-2 altgeçidi | [`seyrantepe.svg`](seyrantepe.svg) | [`seyrantepe.svg`](../cikistabelalari/seyrantepe.svg) |
-| 03 | Atlas Üniversitesi-Vadi | Konsept (Tek açıklık viyadük) | İBB Proje | `+17 m` (`+36 m` ray) | [`atlas-vadi.svg`](atlas-vadi.svg) | [`atlas-vadi.svg`](../cikistabelalari/atlas-vadi.svg) |
+| 03 | Atlas Üniversitesi-Vadi | Konsept (O-2 arası çapraz portal viyadük) | İBB Proje | `+18 m` (`+28 m` ray) | [`atlas-vadi.svg`](atlas-vadi.svg) | [`atlas-vadi.svg`](../cikistabelalari/atlas-vadi.svg) |
 | 04 | Hamidiye | Konsept (Eliptik derin şaft) | İBB Proje | `-51 m` (`+58 m` ray) | [`hamidiye.svg`](hamidiye.svg) | [`hamidiye.svg`](../cikistabelalari/hamidiye.svg) |
 | 05 | Sular İdaresi-Osmanpaşa | Konsept (İkiz 4+4 derin şaft) | İBB Proje | `-54 m` (`+32 m` ray) | [`sular-idaresi.svg`](sular-idaresi.svg) | [`sular-idaresi.svg`](../cikistabelalari/sular-idaresi.svg) |
 | 06 | Alibeyköy Cep Otogarı | Mevcut T5 + Proje M2 (Diyafram) | İBB Proje | `T5: 0 m` · `M2: -29 m` | [`alibeykoy-otogar.svg`](alibeykoy-otogar.svg) | [`alibeykoy-otogar.svg`](../cikistabelalari/alibeykoy-otogar.svg) |
@@ -49,8 +49,8 @@ Bu klasör, M2 Sanayi Mahallesi - Çırçır (+ Kirazlı Vizyon) koridorundaki *
 
 ![Atlas Üniversitesi-Vadi viyadük istasyonu konsept kesiti](atlas-vadi.svg)
 
-- **Konsept mimari:** 553 m uzunluğundaki bağımsız Cendere Metro Viyadüğü tabliyesi (`+36 m` ray, `+9 m` Kağıthane Deresi üstünde `27 m` açıklık) üzerinde çelik-cam kemerli modern M2 ada peronu kanopisi.
-- **Neden bu şekilde tasarlandı:** 14 Ekim 2026 Cendere taşkınında dere içi köprü ayaklarında sürüklenen araç ve rüsubat biriktiği için aktif dere kanalına tek bir ayak dahi konulmaz; derin fore kazıklı taşıyıcı ayaklar yalnızca `+19 m` ve `+28 m` yamaç omuzlarına oturur. Çıkış 1 (`Cendere Caddesi, Vadistanbul`) yükseltilmiş `~+15 m` taşkın podyumundan, Çıkış 2 (`Atlas Üniversitesi, İstinye Üniversitesi Merkez Kampüs/FLED, Kağıthane Millet Bahçesi, Akşemsettin Parkı`) batı yamacından bağlanır.
+- **Konsept mimari:** Seyrantepe'den İstanbul Çevre Yolu (O-2) altından ilerleyen tünelin `41.100605, 28.980860` doğu portalında gün ışığına çıkıp `41.100348, 28.977115` batı portalında yeniden yeraltına girdiği `315 m` uzunluğundaki viyadük bölümünün tam ortasında (`41.100476, 28.978987`), iki O-2 otoyol köprüsü arasında ve onların hafifçe altında (`+28 m` ray, `+10 m` vadi tabanından `+18 m` yukarıda) yer alan çelik-cam kemerli M2 ada peronu.
+- **Neden bu şekilde tasarlandı:** Saha incelemesi sonucunda hat O-2 otoyol koridoruna alınmıştır. Viyadük altından geçen yollar (Cendere Cd., Selçuklu Cd.) ve Kağıthane Deresi nedeniyle standart orta kolon yerleştirilemeyeceğinden, dış ayakları yolun ve dere kanalının iki yanına oturan **çapraz portal ayak (straddle bent)** taşıyıcı sistemi öngörülür. Çıkış 1 (`Atlas Üniversitesi, Kağıthane Millet Bahçesi, Akşemsettin Parkı, Anadolu Caddesi`) ve Çıkış 2 (`İstinye Üniversitesi, Selçuklu Caddesi`) üniversite kep ikonuyla işaretlenip taşkın eşikli dikey asansör kuleleri ve yatay yaya üst geçitleriyle perona bağlanır.
 
 ## 04. Hamidiye (Konsept)
 

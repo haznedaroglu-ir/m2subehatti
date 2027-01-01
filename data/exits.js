@@ -46,30 +46,38 @@ export const STATION_EXITS = {
       lon: 28.99175,
       places: ['Ali Sami Yen Spor Kompleksi'],
       badges: ['F3'],
+      kind: 'b5-underpass',
       note: { tr: 'B5 altgeçit tüneli (O-2 altı)', en: 'B5 underpass tunnel (under O-2)' }
     }
   ],
   'atlas-vadi': [
     {
       num: 1,
-      lat: 41.10002676797913,
-      lon: 28.979942823854465,
-      places: ['Cendere Caddesi', 'Vadistanbul'],
+      lat: 41.09982134211788,
+      lon: 28.977433267689268,
+      places: [
+        'Atlas Üniversitesi',
+        'Kağıthane Millet Bahçesi',
+        'Akşemsettin Parkı',
+        'Anadolu Caddesi'
+      ],
       badges: [],
-      note: { tr: 'Yükseltilmiş +15 m taşkın podyumu', en: 'Raised +15 m flood podium' }
+      university: true,
+      kind: 'viaduct-west',
+      note: { tr: 'Güneybatı yaya bağlantısı ve asansör kulesi', en: 'Southwest pedestrian link and lift core' }
     },
     {
       num: 2,
-      lat: 41.09990205502725,
-      lon: 28.978221855779797,
+      lat: 41.10100390752376,
+      lon: 28.97814440254596,
       places: [
-        'Atlas Üniversitesi',
-        'İstinye Üniversitesi Merkez Kampüs/FLED',
-        'Kağıthane Millet Bahçesi',
-        'Akşemsettin Parkı'
+        'İstinye Üniversitesi',
+        'Selçuklu Caddesi'
       ],
       badges: [],
-      note: null
+      university: true,
+      kind: 'viaduct-north',
+      note: { tr: 'Kuzey yaya bağlantısı ve asansör kulesi', en: 'North pedestrian link and lift core' }
     }
   ],
   hamidiye: [

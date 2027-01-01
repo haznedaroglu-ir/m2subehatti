@@ -23,7 +23,7 @@ export const UI_TEXT = {
     toggleExits: 'İstasyon çıkışları',
     legendM2: 'M2 İBB Projesi (Sanayi - Çırçır)',
     legendVision: 'Vizyon Uzatması (Çırçır - Kirazlı, kesikli)',
-    legendViaduct: 'Cendere Metro Viyadüğü (553 m)',
+    legendViaduct: 'Cendere Metro Viyadüğü (315 m · O-2 arası)',
     legendPortal: 'Tünel portalı',
     legendExisting: 'Mevcut raylı sistem',
     tabStation: 'İstasyon',
@@ -70,9 +70,9 @@ export const UI_TEXT = {
     factViaduct: 'Cendere metro viyadüğü',
     factStations: 'İstasyon sayısı',
     factStationsVal: '14 (2 mevcut, 5 İBB, 7 vizyon)',
-    viaductBoxTitle: 'Cendere Metro Viyadüğü',
+    viaductBoxTitle: 'Cendere Metro Viyadüğü (Portal Ayaklı · 315 m)',
     viaductBoxDesc:
-      'Seyrantepe çıkışı sonrası Cendere Vadisi ve Kağıthane Deresi üzerinden geçen bağımsız metro viyadüğü (Hasdal O-2 viyadüğünden ayrıdır). Atlas Üniversitesi-Vadi istasyonu viyadük üzerinde yer alır.',
+      'Seyrantepe çıkışından itibaren İstanbul Çevre Yolu (O-2) altından ilerleyen tünel, iki otoyol köprüsü arasındaki boşluktan yüzeye çıkar. 315 m uzunluğundaki metro viyadüğü iki O-2 köprüsü arasında ve biraz daha alçak kotta (+28 m ray), Cendere Caddesi ile Kağıthane Deresi üzerinden portal (straddle bent) ayaklarla geçer.',
     viaductBoxBtn: 'Viyadüğe Yakınlaş ve Profili Aç',
     slopeBoxTitle: 'Kot Farkı Çözümleri (Alibeyköy ve Vialand)',
     slopeBoxDesc:
@@ -103,9 +103,9 @@ export const UI_TEXT = {
     profileModeVision: 'Vialand - Kirazlı',
     profileModeCendere: 'Cendere',
     profileTitle: 'Cendere Vadisi Boykesit Profili',
-    profileSubtitle: 'Seyrantepe - Atlas Üniversitesi-Vadi - Hamidiye (2,46 km)',
+    profileSubtitle: 'Seyrantepe - Atlas Üniversitesi-Vadi - Hamidiye (2,55 km)',
     profileSource:
-      'Zemin yükseklikleri Copernicus / EU-DEM verisinden alınmıştır. Ray kotu Cendere tabanından (~9 m) yaklaşık 27 m yüksekte viyadük ile geçişi gösterir.',
+      'Zemin yükseklikleri Copernicus / EU-DEM verisinden alınmıştır. O-2 altından gelen tünel +28 m ray kotunda 315 m portal ayaklı (straddle bent) viyadüğe çıkar; +9,5 m vadi tabanından ~18,5 m yüksekte iki O-2 köprüsü arasından geçer.',
     profileSularTitle: 'Sular İdaresi - Alibeyköy - Çırçır Boykesiti',
     profileSularSubtitle: '71 m kot farkı için derinlik dengelemesi ve TBM geçişi (3,31 km)',
     profileSularSource:
@@ -121,16 +121,16 @@ export const UI_TEXT = {
     profileZoomBtn: 'Haritada Viyadüğü Göster',
     profileZoomSularBtn: 'Sular - Alibeyköy Koridoruna Yakınlaş',
     profileZoomVisionBtn: 'Vizyon Uzatmasına Yakınlaş',
-    openWideGraphBtn: 'Tam Hat Yükseklik Grafiğini Aç (18,84 km)',
-    elevDockTitle: 'Tam Hat Yükseklik Grafiği (Sanayi Mahallesi - Çırçır - Kirazlı · 18,84 km)',
-    elevDockLegendIbb: 'İBB Proje Kısmı (0 - 8,12 km · kesintisiz)',
-    elevDockLegendVision: 'Vizyon Uzatması (8,12 - 18,84 km · noktalı)',
+    openWideGraphBtn: 'Tam Hat Yükseklik Grafiğini Aç (18,92 km)',
+    elevDockTitle: 'Tam Hat Yükseklik Grafiği (Sanayi Mahallesi - Çırçır - Kirazlı · 18,92 km)',
+    elevDockLegendIbb: 'İBB Proje Kısmı (0 - 8,20 km · kesintisiz)',
+    elevDockLegendVision: 'Vizyon Uzatması (8,20 - 18,92 km · noktalı)',
     elevDockLegendViaduct: 'Cendere Viyadüğü',
     elevDockLegendGround: 'Zemin kotu (DEM)',
     elevDockClose: 'Yükseklik grafiğini kapat',
     portalEastLabel: 'Doğu Tünel Portalı',
     portalWestLabel: 'Batı Tünel Portalı',
-    viaductMapBadge: 'Cendere Metro Viyadüğü · 553 m',
+    viaductMapBadge: 'Cendere Metro Viyadüğü · 315 m',
     slopeMapBadge: 'TBM -3,15% · 71 m kot farkı',
     vialandValleyBadge: 'Vialand Vadisi · +14 m ray / +3,65%',
     exportingSvg: 'OSM altlıklı SVG harita hazırlanıyor...',
@@ -163,7 +163,7 @@ export const UI_TEXT = {
     toggleExits: 'Station exits',
     legendM2: 'M2 İBB Project (Sanayi - Çırçır)',
     legendVision: 'Vision Extension (Çırçır - Kirazlı, dashed)',
-    legendViaduct: 'Cendere Metro Viaduct (553 m)',
+    legendViaduct: 'Cendere Metro Viaduct (315 m · between O-2)',
     legendPortal: 'Tunnel portal',
     legendExisting: 'Existing rail network',
     tabStation: 'Station',
@@ -210,9 +210,9 @@ export const UI_TEXT = {
     factViaduct: 'Cendere metro viaduct',
     factStations: 'Station count',
     factStationsVal: '14 (2 existing, 5 İBB, 7 vision)',
-    viaductBoxTitle: 'Cendere Metro Viaduct',
+    viaductBoxTitle: 'Cendere Metro Viaduct (Straddle Bent · 315 m)',
     viaductBoxDesc:
-      'Dedicated metro viaduct crossing Cendere Valley and Kağıthane Stream west of Seyrantepe (separate from the Hasdal O-2 highway viaduct). Atlas Üniversitesi-Vadi sits directly on the viaduct deck.',
+      'Turning slightly from Seyrantepe to run directly beneath İstanbul Çevre Yolu (O-2), the tunnel daylights in the corridor between the two highway bridges. The 315 m metro viaduct sits sandwiched between and slightly below the flanking O-2 decks (+28 m rail), crossing Cendere Caddesi and Kağıthane Stream on straddle-bent (portal) piers.',
     viaductBoxBtn: 'Zoom to Viaduct & Open Profile',
     slopeBoxTitle: 'Elevation Solutions (Alibeyköy & Vialand)',
     slopeBoxDesc:
@@ -243,9 +243,9 @@ export const UI_TEXT = {
     profileModeVision: 'Vialand - Kirazlı',
     profileModeCendere: 'Cendere',
     profileTitle: 'Cendere Valley Longitudinal Profile',
-    profileSubtitle: 'Seyrantepe - Atlas Üniversitesi-Vadi - Hamidiye (2.46 km)',
+    profileSubtitle: 'Seyrantepe - Atlas Üniversitesi-Vadi - Hamidiye (2.55 km)',
     profileSource:
-      'Ground elevation sampled from Copernicus / EU-DEM. Track deck crosses the 9 m valley floor at ~27 m clearance on a dedicated metro viaduct.',
+      'Ground elevation sampled from Copernicus / EU-DEM. Running under O-2 from Seyrantepe, track daylights at +28 m rail onto a 315 m straddle-bent viaduct (~18.5 m above the 9.5 m valley floor) sandwiched below the two flanking O-2 highway bridges.',
     profileSularTitle: 'Sular İdaresi - Alibeyköy - Çırçır Profile',
     profileSularSubtitle: 'Differential depth balancing & TBM underpass for 71 m drop (3.31 km)',
     profileSularSource:
@@ -261,16 +261,16 @@ export const UI_TEXT = {
     profileZoomBtn: 'Focus Viaduct on Map',
     profileZoomSularBtn: 'Focus Sular - Alibeyköy Corridor',
     profileZoomVisionBtn: 'Focus Vision Extension',
-    openWideGraphBtn: 'Open Full 18.84 km Elevation Graph',
-    elevDockTitle: 'Full-Corridor Elevation Graph (Sanayi Mahallesi - Çırçır - Kirazlı · 18.84 km)',
-    elevDockLegendIbb: 'İBB Project Section (0 - 8.12 km · solid)',
-    elevDockLegendVision: 'Vision Extension (8.12 - 18.84 km · dotted)',
+    openWideGraphBtn: 'Open Full 18.92 km Elevation Graph',
+    elevDockTitle: 'Full-Corridor Elevation Graph (Sanayi Mahallesi - Çırçır - Kirazlı · 18.92 km)',
+    elevDockLegendIbb: 'İBB Project Section (0 - 8.20 km · solid)',
+    elevDockLegendVision: 'Vision Extension (8.20 - 18.92 km · dotted)',
     elevDockLegendViaduct: 'Cendere Viaduct',
     elevDockLegendGround: 'Terrain (DEM)',
     elevDockClose: 'Close elevation graph',
     portalEastLabel: 'East Tunnel Portal',
     portalWestLabel: 'West Tunnel Portal',
-    viaductMapBadge: 'Cendere Metro Viaduct · 553 m',
+    viaductMapBadge: 'Cendere Metro Viaduct · 315 m',
     slopeMapBadge: 'TBM -3.15% · 71 m drop',
     vialandValleyBadge: 'Vialand Valley · +14 m rail / +3.65%',
     exportingSvg: 'Building SVG map with OSM background...',
@@ -322,8 +322,8 @@ export const BRANCH_STATIONS = [
       { line: 'F3', label: { tr: 'F3 Seyrantepe - Vadistanbul Füniküleri', en: 'F3 Seyrantepe - Vadistanbul Funicular' } }
     ],
     note: {
-      tr: 'Mevcut şube hattının son durağı ve bakım deposu bağlantısı. Yeni uzatma batı kuyruk tünelinden Cendere Vadisi yönüne devam eder.',
-      en: 'Current terminus of the M2 branch and depot junction. The extension continues west from the existing tail tracks toward Cendere Valley.'
+      tr: 'Mevcut şube hattının son durağı ve bakım deposu bağlantısı. Yeni uzatma batı kuyruk tünelinden hafif kavisle İstanbul Çevre Yolu (O-2) altına girerek Cendere Vadisi yönüne devam eder.',
+      en: 'Current terminus of the M2 branch and depot junction. The extension curves gently from the western tail tracks directly beneath İstanbul Çevre Yolu (O-2) toward Cendere Valley.'
     }
   },
   {
@@ -331,19 +331,20 @@ export const BRANCH_STATIONS = [
     seq: '03',
     name: 'Atlas Üniversitesi-Vadi',
     shortName: 'Atlas-Vadi',
-    lat: 41.09988522587567,
-    lon: 28.97832228347902,
-    groundElevM: 19,
-    railElevM: 36,
-    depthM: 17,
+    lat: 41.100476,
+    lon: 28.978987,
+    groundElevM: 10,
+    railElevM: 28,
+    depthM: 18,
     structure: 'viaduct',
     status: 'project',
+    hasUniversity: true,
     labelDir: 'top',
     district: { tr: 'Kağıthane · Hamidiye / Cendere Vadisi', en: 'Kağıthane · Hamidiye / Cendere Valley' },
     transfers: [],
     note: {
-      tr: 'Cendere Vadisi üzerindeki yeni metro viyadüğü üzerinde konumlanan yüksek istasyon (Hasdal O-2 otoyol viyadüğünden bağımsızdır). Atlas Üniversitesi Vadi Kampüsü ve Cendere Caddesi aksına hizmet verir.',
-      en: 'Elevated station built directly on the new Cendere metro viaduct (independent of the Hasdal O-2 highway viaduct), serving Atlas University Vadi Campus and the Cendere Caddesi corridor.'
+      tr: 'İki O-2 (İstanbul Çevre Yolu) köprüsünün arasında ve biraz daha alçak kotta (+28 m ray), 315 m uzunluğunda portal ayaklı (straddle bent) metro viyadüğünün tam ortasında yer alan istasyon. Atlas Üniversitesi ile İstinye Üniversitesi kampüslerine doğrudan hizmet verir.',
+      en: 'Elevated station centered on a 315 m straddle-bent (portal pier) metro viaduct sandwiched between and slightly below the two flanking O-2 highway bridges (+28 m rail), directly serving Atlas University and İstinye University.'
     }
   },
   {
