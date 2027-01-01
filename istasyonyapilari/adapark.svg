@@ -16,12 +16,12 @@
     <g>
     <line x1="58" y1="106" x2="446" y2="106" stroke="#CBD5E1" stroke-width="0.9" stroke-dasharray="3 3"/>
     <text x="52" y="109" text-anchor="end" font-size="9.5" font-weight="700" fill="#0E1E36" font-family="IBM Plex Mono, monospace">B1</text>
-    
+
   </g>
     <g>
     <line x1="58" y1="164" x2="446" y2="164" stroke="#CBD5E1" stroke-width="0.9" stroke-dasharray="3 3"/>
     <text x="52" y="167" text-anchor="end" font-size="9.5" font-weight="700" fill="#0E1E36" font-family="IBM Plex Mono, monospace">B2/B3</text>
-    
+
   </g>
     <g>
     <line x1="58" y1="252" x2="446" y2="252" stroke="#CBD5E1" stroke-width="0.9" stroke-dasharray="3 3"/>
@@ -29,7 +29,6 @@
     <text x="52" y="265" text-anchor="end" font-size="7.8" fill="#475569" font-family="IBM Plex Mono, monospace">-42m</text>
   </g>
 
-    <!-- Sunken Daylight Park Plaza on Adapark side -->
     <polygon points="104,60 198,60 184,88 118,88" fill="#DCFCE7" stroke="#04783B" stroke-width="1.3" stroke-dasharray="3 2"/>
     <text x="151" y="48" text-anchor="middle" font-size="8.4" font-weight="700" fill="#04783B">Adapark Batık Meydan</text>
     <text x="151" y="76" text-anchor="middle" font-size="7.3" fill="#04783B">Gün ışığı avlusu</text>
@@ -40,7 +39,6 @@
     <text x="326" y="44" text-anchor="middle" font-size="8.8" font-weight="700" fill="#0E1E36">15 Temmuz Mh.</text>
   </g>
 
-    <!-- B1 Concourse -->
     <rect x="88" y="88" width="286" height="34" rx="4" fill="#FFFFFF" stroke="#04783B" stroke-width="1.6" stroke-dasharray="5 3"/>
     <text x="231" y="103" text-anchor="middle" font-size="9.2" font-weight="700" fill="#0E1E36">B1 Bilet Holü &amp; Gün Işığı Galerisi</text>
     <text x="231" y="115" text-anchor="middle" font-size="7.7" fill="#475569">Park girişi + cadde bağlantısı</text>
@@ -50,7 +48,6 @@
     <circle cx="326" cy="88" r="2.2" fill="#334155"/>
   </g>
 
-    <!-- B2/B3 Escalator & Lift Core -->
     <rect x="116" y="144" width="230" height="34" rx="4" fill="#FFFFFF" stroke="#04783B" stroke-width="1.3" stroke-dasharray="4 2"/>
     <text x="231" y="160" text-anchor="middle" font-size="8.6" font-weight="600" fill="#0E1E36">B2/B3 Yürüyen Merdiven &amp; Asansör Arakatı</text>
     <text x="231" y="172" text-anchor="middle" font-size="7.5" fill="#475569">12 yürüyen merdiven (3 kademe) · 4 asansör</text>
@@ -76,7 +73,6 @@
     <circle cx="298" cy="224" r="2.2" fill="#04783B"/>
   </g>
 
-    <!-- B4 NATM Cavern (-42m / +73m rail) -->
     <rect x="92" y="224" width="278" height="52" rx="14" fill="#E8F5EE" stroke="#04783B" stroke-width="2.2" stroke-dasharray="5 3"/>
     <g>
     <rect x="104" y="232" width="32" height="15" rx="3" fill="#04783B"/>

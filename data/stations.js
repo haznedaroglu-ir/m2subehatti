@@ -579,27 +579,22 @@ export const BRANCH_STATIONS = [
 ];
 
 export const CONTEXT_STATIONS = [
-  // M1B nearby (Otogar - Kirazlı)
   { name: 'Kocatepe', line: 'M1B', lat: 41.048436, lon: 28.895492 },
   { name: 'Otogar', line: 'M1B', lat: 41.040220, lon: 28.894603 },
   { name: 'Esenler', line: 'M1B', lat: 41.037574, lon: 28.888587 },
   { name: 'Menderes', line: 'M1B', lat: 41.042741, lon: 28.878495 },
   { name: 'Üçyüzlü', line: 'M1B', lat: 41.036702, lon: 28.870699 },
   { name: 'Bağcılar Meydan', line: 'M1B', lat: 41.034683, lon: 28.856640 },
-  // M2 Main Trunk nearby
   { name: 'Atatürk Oto Sanayi', line: 'M2', lat: 41.118050, lon: 29.024176 },
   { name: 'İTÜ-Ayazağa', line: 'M2', lat: 41.108072, lon: 29.020969 },
   { name: '4. Levent', line: 'M2', lat: 41.086111, lon: 29.007165 },
   { name: 'Levent', line: 'M2', lat: 41.076893, lon: 29.013791 },
-  // M3 nearby (İSTOÇ - İlkyuva)
   { name: 'İSTOÇ', line: 'M3', lat: 41.064990, lon: 28.826035 },
   { name: 'Yeni Mahalle', line: 'M3', lat: 41.040404, lon: 28.835988 },
   { name: 'Molla Gürani', line: 'M3', lat: 41.025944, lon: 28.847960 },
   { name: 'Yıldıztepe', line: 'M3', lat: 41.019416, lon: 28.857751 },
   { name: 'İlkyuva', line: 'M3', lat: 41.011636, lon: 28.865558 },
-  // F3
   { name: 'Vadistanbul', line: 'F3', lat: 41.107556, lon: 28.988431 },
-  // M7 Full corridor (Mecidiyeköy to Mahmutbey)
   { name: 'Çağlayan', line: 'M7', lat: 41.070707, lon: 28.980513 },
   { name: 'Kağıthane', line: 'M7', lat: 41.079654, lon: 28.973120 },
   { name: 'Nurtepe', line: 'M7', lat: 41.079859, lon: 28.963476 },
@@ -613,11 +608,9 @@ export const CONTEXT_STATIONS = [
   { name: 'Oruç Reis', line: 'M7', lat: 41.062790, lon: 28.855450 },
   { name: 'Göztepe', line: 'M7', lat: 41.056831, lon: 28.847980 },
   { name: 'Mahmutbey', line: 'M7', lat: 41.055110, lon: 28.830630 },
-  // T5 nearby
   { name: 'Alibeyköy Metro', line: 'T5', lat: 41.078428, lon: 28.949436 },
   { name: 'Alibeyköy Merkez', line: 'T5', lat: 41.073691, lon: 28.946000 },
   { name: 'Üniversite', line: 'T5', lat: 41.069902, lon: 28.942876 },
-  // T4 corridor
   { name: 'Topçular', line: 'T4', lat: 41.041640, lon: 28.919560 },
   { name: 'Rami', line: 'T4', lat: 41.046570, lon: 28.915530 },
   { name: 'Uluyol-Bereç', line: 'T4', lat: 41.054130, lon: 28.910290 },

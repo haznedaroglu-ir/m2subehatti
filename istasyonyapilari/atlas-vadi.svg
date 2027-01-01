@@ -6,7 +6,6 @@
     <text x="411" y="19" text-anchor="middle" font-size="8" font-weight="700" fill="#04783B">KONSEPT</text>
   </g>
 
-    <!-- Valley floor, Cendere/Selçuklu roadbeds, Kağıthane Stream & slopes -->
     <path d="M0,214 L70,214 L92,238 L186,238 L200,258 L260,258 L274,238 L368,238 L390,214 L460,214 L460,336 L0,336 Z" fill="#EDF2F7"/>
     <path d="M193,246 L267,246 L260,258 L200,258 Z" fill="#93C5FD"/>
     <rect x="92" y="224" width="276" height="14" fill="#BFDBFE" opacity="0.46"/>
@@ -30,31 +29,23 @@
     <text x="40" y="271" text-anchor="end" font-size="7.8" fill="#475569" font-family="IBM Plex Mono, monospace">+9.5m</text>
   </g>
 
-    <!-- Flanking O-2 Highway Bridges (sitting slightly ABOVE the sandwiched M2 viaduct) -->
-    <!-- South: Main O-2 Dual Viaduct -->
     <rect x="44" y="66" width="84" height="18" rx="2" fill="#CBD5E1" stroke="#475569" stroke-width="1.5"/>
     <rect x="60" y="84" width="12" height="146" fill="#94A3B8" stroke="#475569" stroke-width="1.1"/>
     <rect x="92" y="84" width="12" height="154" fill="#94A3B8" stroke="#475569" stroke-width="1.1"/>
     <text x="86" y="78" text-anchor="middle" font-size="7.8" font-weight="700" fill="#0E1E36">O-2 Ana Köprü</text>
 
-    <!-- North: O-2 Collector / Ramp Bridge -->
     <rect x="332" y="72" width="100" height="16" rx="2" fill="#CBD5E1" stroke="#475569" stroke-width="1.5"/>
     <rect x="375" y="88" width="14" height="136" fill="#94A3B8" stroke="#475569" stroke-width="1.1"/>
     <text x="382" y="83" text-anchor="middle" font-size="7.8" font-weight="700" fill="#0E1E36">O-2 Yan Köprü</text>
 
-    <!-- Straddle Bent (Portal Pier) straddling Cendere Cd. & Kağıthane Stream -->
-    <!-- Outer portal legs + deep bored piles -->
     <rect x="134" y="138" width="16" height="122" rx="2" fill="#B45309" fill-opacity="0.22" stroke="#92400E" stroke-width="1.8"/>
     <rect x="310" y="138" width="16" height="122" rx="2" fill="#B45309" fill-opacity="0.22" stroke="#92400E" stroke-width="1.8"/>
-    <!-- Heavy horizontal bent cap (portal crossbeam) -->
     <rect x="130" y="130" width="200" height="14" rx="2" fill="#FEF3C7" stroke="#92400E" stroke-width="2"/>
     <text x="230" y="140" text-anchor="middle" font-size="7.4" font-weight="700" fill="#78350F">PORTAL AYAK BAŞLIK KİRİŞİ (STRADDLE BENT)</text>
 
-    <!-- M2 Metro Box Girder Deck (+28 m rail, sandwiched slightly below O-2) -->
     <rect x="158" y="114" width="144" height="16" rx="2" fill="#FFFFFF" stroke="#04783B" stroke-width="2"/>
     <line x1="162" y1="122" x2="298" y2="122" stroke="#059A4D" stroke-width="3.6"/>
 
-    <!-- Glass & Steel M2 Platform Canopy -->
     <path d="M164,114 L176,76 Q230,64 284,76 L296,114 Z" fill="#E8F5EE" fill-opacity="0.92" stroke="#04783B" stroke-width="2" stroke-dasharray="5 3"/>
     <g>
     <rect x="175" y="82" width="32" height="15" rx="3" fill="#04783B"/>
@@ -63,7 +54,6 @@
     <text x="213" y="93" font-size="8.4" font-weight="700" fill="#0E1E36">Ada Peronu (+28m)</text>
     <text x="230" y="106" text-anchor="middle" font-size="7.2" fill="#475569">2 Ray · PAKS · 315 m viyadük ortası</text>
 
-    <!-- Exits 1 & 2 Callouts (Atlas & İstinye Universities) -->
     <rect x="14" y="168" width="106" height="32" rx="4" fill="#FFFFFF" stroke="#04783B" stroke-width="1.3" stroke-dasharray="4 2"/>
     <text x="67" y="181" text-anchor="middle" font-size="7.5" font-weight="700" fill="#0E1E36">1: Atlas Üni. / Anadolu Cd.</text>
     <text x="67" y="193" text-anchor="middle" font-size="6.9" fill="#475569">Batı yaya &amp; asansör kulesi</text>
@@ -72,7 +62,6 @@
     <text x="393" y="181" text-anchor="middle" font-size="7.5" font-weight="700" fill="#0E1E36">2: İstinye Üni. / Selçuklu</text>
     <text x="393" y="193" text-anchor="middle" font-size="6.9" fill="#475569">Kuzey yaya &amp; asansör kulesi</text>
 
-    <!-- Clearance & Stream Annotations -->
     <text x="230" y="166" text-anchor="middle" font-size="7.5" font-weight="700" fill="#92400E">Cadde &amp; dere üstünde orta ayaksız portal açıklık</text>
     <text x="142" y="274" text-anchor="middle" font-size="6.8" font-weight="600" fill="#78350F">Fore kazık</text>
     <text x="318" y="274" text-anchor="middle" font-size="6.8" font-weight="600" fill="#78350F">Fore kazık</text>

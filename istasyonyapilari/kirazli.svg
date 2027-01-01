@@ -12,7 +12,7 @@
     <g>
     <line x1="58" y1="106" x2="446" y2="106" stroke="#CBD5E1" stroke-width="0.9" stroke-dasharray="3 3"/>
     <text x="52" y="109" text-anchor="end" font-size="9.5" font-weight="700" fill="#0E1E36" font-family="IBM Plex Mono, monospace">B1</text>
-    
+
   </g>
     <g>
     <line x1="58" y1="170" x2="446" y2="170" stroke="#CBD5E1" stroke-width="0.9" stroke-dasharray="3 3"/>
@@ -51,11 +51,9 @@
     <text x="392" y="44" text-anchor="middle" font-size="8.8" font-weight="700" fill="#0E1E36">5: K. Karabekir</text>
   </g>
 
-    <!-- Daylight Skylights (galeri boşluğu) -->
     <polygon points="140,60 156,60 162,84 134,84" fill="#FEF9C3" opacity="0.75"/>
     <polygon points="300,60 316,60 322,84 294,84" fill="#FEF9C3" opacity="0.75"/>
 
-    <!-- Shared B1 Concourse with Skylights & Underpass -->
     <rect x="68" y="84" width="376" height="38" rx="4" fill="#FFFFFF" stroke="#0E1E36" stroke-width="1.6"/>
     <text x="256" y="100" text-anchor="middle" font-size="9.4" font-weight="700" fill="#0E1E36">Ortak B1 Bilet Holleri &amp; Altgeçit (2 Gün Işığı Galerisi)</text>
     <text x="256" y="113" text-anchor="middle" font-size="7.8" fill="#475569">5 mevcut çıkış tüm hatlara ortak · M3: 12 YM, 3 As. · M1B: 12 YM, 2 As.</text>
@@ -76,15 +74,12 @@
     <circle cx="392" cy="84" r="2.2" fill="#334155"/>
   </g>
 
-    <!-- B2 Level: M1B Mezzanine (left) + Existing M3 (22m, center) + Same-Floor M2 Entrance & Gate (right!) -->
     <rect x="68" y="148" width="96" height="44" rx="4" fill="#FFFFFF" stroke="#C8102E" stroke-width="1.5"/>
     <text x="116" y="166" text-anchor="middle" font-size="8.4" font-weight="700" fill="#0E1E36">M1B Arakat</text>
     <text x="116" y="179" text-anchor="middle" font-size="7.4" fill="#475569">Ücretsiz geçiş</text>
 
-    <!-- Free transfer bridge at B2 -->
     <line x1="164" y1="170" x2="182" y2="170" stroke="#0E1E36" stroke-width="2.5"/>
 
-    <!-- Existing M3 Platform at B2 (22 m verified) -->
     <rect x="182" y="144" width="134" height="52" rx="8" fill="#E0F4FC" stroke="#0086B3" stroke-width="2.2"/>
     <g>
     <rect x="190" y="152" width="28" height="15" rx="3" fill="#00A9E0"/>
@@ -94,10 +89,8 @@
     <text x="249" y="179" text-anchor="middle" font-size="7.7" fill="#0E1E36">Aç-Kapa · 1 Ada · 2 Ray</text>
     <text x="249" y="190" text-anchor="middle" font-size="7.3" fill="#475569">M2 ile aynı giriş katı</text>
 
-    <!-- Priority Same-Floor M3 <-> M2 Horizontal Transfer Corridor on B2! -->
     <line x1="316" y1="170" x2="334" y2="170" stroke="#04783B" stroke-width="4"/>
 
-    <!-- M2 Entry & Transfer Concourse directly on M3's B2 Floor -->
     <rect x="334" y="144" width="110" height="52" rx="5" fill="#F0FDF4" stroke="#04783B" stroke-width="1.8" stroke-dasharray="4 2"/>
     <text x="389" y="162" text-anchor="middle" font-size="8.4" font-weight="700" fill="#04783B">M2 Giriş Holü</text>
     <text x="389" y="175" text-anchor="middle" font-size="7.5" font-weight="700" fill="#0E1E36">M3 ile Aynı B2 Katı</text>
@@ -119,7 +112,6 @@
     <circle cx="389" cy="144" r="2.2" fill="#334155"/>
   </g>
 
-    <!-- B3 Level: Existing M1B Platform (left-center, ~28 m) + M2 Platform (-27 m, right) -->
     <g>
     <line x1="116" y1="192" x2="116" y2="224" stroke="#334155" stroke-width="1.5" stroke-dasharray="2.5 2"/>
     <circle cx="116" cy="192" r="2.2" fill="#334155"/>

@@ -16,12 +16,12 @@
     <g>
     <line x1="58" y1="102" x2="446" y2="102" stroke="#CBD5E1" stroke-width="0.9" stroke-dasharray="3 3"/>
     <text x="52" y="105" text-anchor="end" font-size="9.5" font-weight="700" fill="#0E1E36" font-family="IBM Plex Mono, monospace">B1</text>
-    
+
   </g>
     <g>
     <line x1="58" y1="164" x2="446" y2="164" stroke="#CBD5E1" stroke-width="0.9" stroke-dasharray="3 3"/>
     <text x="52" y="167" text-anchor="end" font-size="9.5" font-weight="700" fill="#0E1E36" font-family="IBM Plex Mono, monospace">B2</text>
-    
+
   </g>
     <g>
     <line x1="58" y1="244" x2="446" y2="244" stroke="#CBD5E1" stroke-width="0.9" stroke-dasharray="3 3"/>
@@ -45,11 +45,9 @@
     <text x="346" y="44" text-anchor="middle" font-size="8.8" font-weight="700" fill="#0E1E36">Turgut Reis</text>
   </g>
 
-    <!-- Twin Skylights -->
     <polygon points="154,60 172,60 178,84 148,84" fill="#FEF9C3" opacity="0.75"/>
     <polygon points="274,60 292,60 298,84 268,84" fill="#FEF9C3" opacity="0.75"/>
 
-    <!-- Wide Diaphragm-Wall Cut-and-Cover Box -->
     <rect x="74" y="84" width="328" height="190" rx="6" fill="#F0FDF4" fill-opacity="0.55" stroke="#04783B" stroke-width="1.5" stroke-dasharray="5 3"/>
 
     <rect x="86" y="88" width="304" height="32" rx="4" fill="#FFFFFF" stroke="#04783B" stroke-width="1.4" stroke-dasharray="4 2"/>
@@ -101,7 +99,6 @@
     <circle cx="320" cy="214" r="2.2" fill="#334155"/>
   </g>
 
-    <!-- B3 Cut-and-Cover Platform (-30m / +40m rail) -->
     <rect x="90" y="214" width="296" height="50" rx="10" fill="#E8F5EE" stroke="#04783B" stroke-width="2.2" stroke-dasharray="5 3"/>
     <g>
     <rect x="102" y="222" width="32" height="15" rx="3" fill="#04783B"/>

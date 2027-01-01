@@ -1,8 +1,3 @@
-/**
- * Standalone vector SVG exporter with fit-to-scale embedded OSM basemap tiles
- * and deterministic collision-free label placement for M2 Sanayi - Çırçır (+ Kirazlı Vision).
- */
-
 function downloadBlob(blob, filename) {
   const url = URL.createObjectURL(blob);
   const a = document.createElement('a');
@@ -72,11 +67,6 @@ function rectOverlapArea(a, b, pad = 0) {
   return ox * oy;
 }
 
-/**
- * Deterministic collision-free label placement for both live map and SVG export.
- * Evaluates preferred and fallback slots around each station, penalizing
- * overlaps with previously placed labels, station dots, and frame edges.
- */
 export function layoutExportLabels(items, bounds) {
   const placed = [];
   const dotBoxes = items.map((it) => ({
@@ -190,7 +180,6 @@ function collectLoadedOsmTiles(map) {
       c.getContext('2d').drawImage(img, 0, 0);
       cache.set(`${m[1]}/${m[2]}/${m[3]}`, c.toDataURL('image/png'));
     } catch {
-      // Ignore tainted canvas; fetch fallback will try cleanly
     }
   });
   return cache;
@@ -221,7 +210,6 @@ async function fetchOsmTilesEmbedded(tileJobs, domTileCache, concurrency = 4) {
         const dataUrl = await blobToDataUrl(blob);
         results[idx] = { ...job, dataUrl };
       } catch {
-        // Skip failed tile; fallback activates if zero tiles succeed
       }
     }
   }
@@ -239,7 +227,6 @@ export async function exportMapSVG({ map, geometry, stations, contextStations, s
   const mapH = H - headerH - footerH;
   const pad = 76;
 
-  // Fit entire Sanayi - Kirazlı corridor in exact Web Mercator space
   const allPts = [
     ...geometry.tracks.m2BranchExisting,
     ...geometry.tracks.m2ExtFull,
@@ -276,7 +263,6 @@ export async function exportMapSVG({ map, geometry, stations, contextStations, s
   const toPath = (coords) =>
     coords.map((pt, i) => `${i === 0 ? 'M' : 'L'}${proj(pt).join(',')}`).join(' ');
 
-  // Determine covering OSM tiles at fit-to-scale integer zoom (cap tile count for fast export)
   let tileZoom = Math.max(12, Math.min(14, Math.ceil(Math.log2(worldPx / 256))));
   const buildTileGrid = (z) => {
     const n = 2 ** z;
@@ -321,11 +307,9 @@ export async function exportMapSVG({ map, geometry, stations, contextStations, s
 
   parts.push(`<rect x="0" y="0" width="${W}" height="${H}" fill="#F6F8FA"/>`);
 
-  // Softened (80% opacity) embedded OSM basemap tiles, or clean graticule fallback
   if (!tilesFallback) {
     parts.push(`<g clip-path="url(#mapClip)" opacity="0.8">`);
     loadedTiles.forEach((tile) => {
-      // +0.6px bleed prevents subpixel seams between adjacent tiles in SVG viewers
       const sz = (tile.size + 0.6).toFixed(2);
       parts.push(`<image x="${tile.x.toFixed(2)}" y="${tile.y.toFixed(2)}" width="${sz}" height="${sz}" href="${tile.dataUrl}" preserveAspectRatio="none"/>`);
     });
@@ -363,13 +347,11 @@ export async function exportMapSVG({ map, geometry, stations, contextStations, s
     });
   }
 
-  // Primary İBB M2 solid
   parts.push(`<path d="${toPath(geometry.tracks.m2BranchExisting)}" stroke="#FFFFFF" stroke-width="12.5"/>`);
   parts.push(`<path d="${toPath(geometry.tracks.m2BranchExisting)}" stroke="${c.M2}" stroke-width="7.2"/>`);
   parts.push(`<path d="${toPath(geometry.tracks.m2ExtFull)}" stroke="#FFFFFF" stroke-width="12.5"/>`);
   parts.push(`<path d="${toPath(geometry.tracks.m2ExtFull)}" stroke="${c.M2}" stroke-width="7.2"/>`);
 
-  // Vision Extension dashed
   parts.push(`<path d="${toPath(geometry.tracks.m2VisionExt)}" stroke="#FFFFFF" stroke-width="11.5" stroke-dasharray="14 10" stroke-linecap="butt"/>`);
   parts.push(`<path d="${toPath(geometry.tracks.m2VisionExt)}" stroke="${c.M2}" stroke-width="6.8" stroke-dasharray="14 10" stroke-linecap="butt"/>`);
 
@@ -398,7 +380,6 @@ export async function exportMapSVG({ map, geometry, stations, contextStations, s
     });
   }
 
-  // 1. Draw all station circles first
   const svgLabelInputs = [];
   stations.forEach((st) => {
     const [x, y] = proj([st.lat, st.lon]);
@@ -427,7 +408,6 @@ export async function exportMapSVG({ map, geometry, stations, contextStations, s
     }
   });
 
-  // 2. Draw collision-free station labels above all tracks & circles
   if (state.showLabels && svgLabelInputs.length) {
     const placedSvgLabels = layoutExportLabels(svgLabelInputs, {
       left: 12,
@@ -454,7 +434,6 @@ export async function exportMapSVG({ map, geometry, stations, contextStations, s
 
   parts.push(`</g>`);
 
-  // Scale Bar (2 km in exact Web Mercator ground meters at midLat)
   const metersPerWorld = 40075016.686 * Math.cos((midLat * Math.PI) / 180);
   const kmPx = +((2000 / metersPerWorld) * worldPx).toFixed(1);
   parts.push(`<g transform="translate(36, ${mapTop + mapH - 36})">`);
@@ -465,13 +444,11 @@ export async function exportMapSVG({ map, geometry, stations, contextStations, s
   parts.push(`<text x="${kmPx + 8}" y="7" font-size="11.5" font-weight="600" fill="#0E1E36" class="mono">2 km</text>`);
   parts.push(`</g>`);
 
-  // OSM attribution pill
   parts.push(`<g transform="translate(${W - 216}, ${mapTop + mapH - 28})">`);
   parts.push(`<rect x="0" y="0" width="204" height="22" rx="4" fill="#FFFFFF" fill-opacity="0.92" stroke="#D5DCE4" stroke-width="1"/>`);
   parts.push(`<text x="102" y="14.5" text-anchor="middle" font-size="10.5" font-weight="600" fill="#334155">© OpenStreetMap contributors</text>`);
   parts.push(`</g>`);
 
-  // Header Bar with Official Metro İstanbul M emblem
   parts.push(`<rect x="0" y="0" width="${W}" height="${headerH}" fill="#0E1E36"/>`);
   parts.push(`<rect x="0" y="${headerH - 4}" width="${W}" height="4" fill="${c.M2}"/>`);
   parts.push(`<rect x="24" y="20" width="40" height="40" rx="7" fill="#FFFFFF"/>`);
@@ -490,7 +467,6 @@ export async function exportMapSVG({ map, geometry, stations, contextStations, s
   const visionKm = fmtKmLang(geometry.meta.visionExtensionM, state.lang);
   parts.push(`<text x="142" y="62" font-size="14" font-weight="500" fill="#CBD5E1">${escapeXml(t.routeSummary(stations.length, totalKm, ibbKm, visionKm))}</text>`);
 
-  // Bottom 14-station Linear Strip Diagram inside SVG export (solid İBB + dashed Vision)
   const fy = mapTop + mapH;
   parts.push(`<rect x="0" y="${fy}" width="${W}" height="${footerH}" fill="#FFFFFF"/>`);
   parts.push(`<line x1="0" y1="${fy}" x2="${W}" y2="${fy}" stroke="#0E1E36" stroke-width="2.5"/>`);
@@ -501,11 +477,8 @@ export async function exportMapSVG({ map, geometry, stations, contextStations, s
   const stepX = (stripRight - stripLeft) / (stations.length - 1);
   const xCircir = stripLeft + stepX * 6;
 
-  // Solid spine (Sanayi -> Çırçır)
   parts.push(`<line x1="${stripLeft}" y1="${stripY}" x2="${xCircir}" y2="${stripY}" stroke="${c.M2}" stroke-width="7.5" stroke-linecap="round"/>`);
-  // Dashed spine (Çırçır -> Kirazlı)
   parts.push(`<line x1="${xCircir}" y1="${stripY}" x2="${stripRight}" y2="${stripY}" stroke="${c.M2}" stroke-width="7.5" stroke-dasharray="10 7"/>`);
-  // Viaduct segment around Atlas Üniversitesi-Vadi (index 2)
   const vx1 = stripLeft + stepX * 1.6;
   const vx2 = stripLeft + stepX * 2.4;
   parts.push(`<line x1="${vx1}" y1="${stripY}" x2="${vx2}" y2="${stripY}" stroke="#78350F" stroke-width="13"/>`);

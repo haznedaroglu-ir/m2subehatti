@@ -16,12 +16,12 @@
     <g>
     <line x1="58" y1="102" x2="446" y2="102" stroke="#CBD5E1" stroke-width="0.9" stroke-dasharray="3 3"/>
     <text x="52" y="105" text-anchor="end" font-size="9.5" font-weight="700" fill="#0E1E36" font-family="IBM Plex Mono, monospace">B1</text>
-    
+
   </g>
     <g>
     <line x1="58" y1="172" x2="446" y2="172" stroke="#CBD5E1" stroke-width="0.9" stroke-dasharray="3 3"/>
     <text x="52" y="175" text-anchor="end" font-size="9.5" font-weight="700" fill="#0E1E36" font-family="IBM Plex Mono, monospace">B2/B3</text>
-    
+
   </g>
     <g>
     <line x1="58" y1="258" x2="446" y2="258" stroke="#CBD5E1" stroke-width="0.9" stroke-dasharray="3 3"/>
@@ -40,7 +40,6 @@
     <text x="302" y="44" text-anchor="middle" font-size="8.8" font-weight="700" fill="#0E1E36">Hamidiye Mh.</text>
   </g>
 
-    <!-- B1 Cut-and-Cover Ticket Hall -->
     <rect x="96" y="84" width="256" height="34" rx="4" fill="#FFFFFF" stroke="#04783B" stroke-width="1.6" stroke-dasharray="5 3"/>
     <text x="224" y="99" text-anchor="middle" font-size="9.2" font-weight="700" fill="#0E1E36">B1 Bilet Holü (Aç-Kapa · Cam Kanopi)</text>
     <text x="224" y="111" text-anchor="middle" font-size="7.7" fill="#475569">Girne Cd. &amp; Anadolu Cd. bağlantı holü</text>
@@ -56,7 +55,6 @@
     <circle cx="302" cy="84" r="2.2" fill="#334155"/>
   </g>
 
-    <!-- Elliptical Deep Shaft with Dual High-Speed Lift Cores -->
     <rect x="132" y="118" width="184" height="114" rx="12" fill="#F0FDF4" stroke="#04783B" stroke-width="1.6" stroke-dasharray="5 3"/>
     <rect x="150" y="132" width="54" height="86" rx="4" fill="#FFFFFF" stroke="#04783B" stroke-width="1.2"/>
     <text x="177" y="170" text-anchor="middle" font-size="8" font-weight="700" fill="#04783B">3 Hızlı</text>
@@ -70,7 +68,6 @@
     <text x="224" y="179" text-anchor="middle" font-size="7.4" font-weight="600" fill="#475569">Şaft</text>
     <text x="224" y="191" text-anchor="middle" font-size="7.2" fill="#475569">-51 m</text>
 
-    <!-- Deep NATM Cavern (-51m / +58m rail) -->
     <rect x="92" y="232" width="268" height="52" rx="14" fill="#E8F5EE" stroke="#04783B" stroke-width="2.2" stroke-dasharray="5 3"/>
     <g>
     <rect x="104" y="240" width="32" height="15" rx="3" fill="#04783B"/>

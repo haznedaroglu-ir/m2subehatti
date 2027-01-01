@@ -1,11 +1,3 @@
-/* Interactive 3D WebGL Corridor & Station Visualizer
- * Lazy-loads MapLibre GL JS + Three.js on first switch to 3D mode (R-40).
- * Renders true geo-positioned 3D surface architecture (O-2-sandwiched Cendere
- * straddle-bent viaduct, flanking O-2 context bridges, station canopies, passive
- * skybridge, street headhouses) and translucent X-ray underground structures
- * (shafts, concourses, line-colored caverns, sequential-depth TBM tubes).
- */
-
 import { STATION_EXITS } from './data/exits.js';
 
 const MAPLIBRE_CSS = 'https://unpkg.com/maplibre-gl@4.7.1/dist/maplibre-gl.css';
@@ -140,7 +132,6 @@ function buildArclengthDepths(coords, llToLocal, anchorPoints) {
   }
   const totalLen = cumLen[cumLen.length - 1] || 1;
 
-  // Map each anchor point to its nearest cumulative arclength along the polyline
   const anchors = anchorPoints
     .map((ap) => {
       if (typeof ap.s === 'number') return { s: ap.s, y: ap.y };
@@ -412,14 +403,11 @@ export class Corridor3DController {
     addLights(undergroundScene);
     addLights(surfaceScene);
 
-    // Build 3D corridor tunnels & O-2-sandwiched Cendere straddle-bent viaduct
     this._buildCorridorTubesAndViaduct(THREE, llToLocal, undergroundScene, surfaceScene);
 
-    // Build all 14 bespoke 3D station structures
     this.stations.forEach((st) => {
       const pos = llToLocal(st.lat, st.lon, 0);
       const rotY = computeStationTangentRad(st, this.geometry, llToLocal);
-      // Correct MapLibre bearing from Three.js Y-up rotY: compass azimuth = 90 - rotY_deg, angled 38 deg off axis
       const bearingDeg = (90 - (rotY * 180) / Math.PI + 38 + 720) % 360;
       this.stationBearingsDeg.set(st.id, bearingDeg);
 
@@ -464,13 +452,11 @@ export class Corridor3DController {
         camera.projectionMatrix = m.multiply(modelMatrix);
         self.renderer.resetState();
 
-        // Pass 1: Underground X-Ray structures cleanly visible through the map surface
         if (self.xrayEnabled) {
           gl.clear(gl.DEPTH_BUFFER_BIT);
           self.renderer.render(undergroundScene, camera);
         }
 
-        // Pass 2: Above-ground structures (viaduct, O-2 context bridges, canopies, skybridge, headhouses)
         gl.clear(gl.DEPTH_BUFFER_BIT);
         self.renderer.render(surfaceScene, camera);
 
@@ -532,7 +518,6 @@ export class Corridor3DController {
   }
 
   _addCavern(THREE, parent, length, width, height, x, y, z, color, edgeColor = 0x0e1e36, dashed = false) {
-    // Arched roof NATM or cut-and-cover station cavern volume
     this._addBoxWithEdges(THREE, parent, length, height * 0.72, width, x, y, z, color, edgeColor, true, dashed ? 0.84 : 0.9);
     const roofGeo = new THREE.CylinderGeometry(width * 0.5, width * 0.5, length, 14, 1, false, 0, Math.PI);
     roofGeo.rotateZ(Math.PI / 2);
@@ -560,19 +545,14 @@ export class Corridor3DController {
   }
 
   _addHeadhouse(THREE, parent, x, z, curbH = 0, labelGreen = true) {
-    // Grounded Metro İstanbul glass-and-navy entrance pavilion with flush-stacked layers
     if (curbH > 0) {
       this._addBoxWithEdges(THREE, parent, 18.5, curbH, 12.5, x, curbH * 0.5, z, 0x0e1e36, 0x334155, false, 1);
     }
     const baseY = curbH;
-    // Glass enclosure flush on baseY (4.0 m tall -> baseY .. baseY + 4.0)
     this._addBoxWithEdges(THREE, parent, 13.6, 4.0, 8.2, x, baseY + 2.0, z, 0xdbeafe, 0x0e1e36, false, 0.78);
-    // Navy cantilevered canopy flush on glass roof (0.8 m tall -> baseY + 4.0 .. baseY + 4.8)
     this._addBoxWithEdges(THREE, parent, 16.0, 0.8, 10.2, x, baseY + 4.4, z, 0x0e1e36, 0x1e293b, false, 1);
     if (labelGreen) {
-      // M2 green fascia strip flush on canopy (0.55 m tall -> baseY + 4.8 .. baseY + 5.35)
       this._addBoxWithEdges(THREE, parent, 16.4, 0.55, 10.6, x, baseY + 5.075, z, 0x059a4d, null, false, 1);
-      // M2 entrance totem pylon anchored inside curb footprint (x = +7.8)
       this._addBoxWithEdges(THREE, parent, 1.3, 6.6, 1.3, x + 7.8, baseY + 3.3, z, 0x0e1e36, null, false, 1);
       this._addBoxWithEdges(THREE, parent, 1.9, 1.9, 1.9, x + 7.8, baseY + 7.55, z, 0x04783b, null, false, 1);
     }
@@ -597,7 +577,6 @@ export class Corridor3DController {
         );
         undergroundScene.add(new THREE.Mesh(geo, mat));
       } else {
-        // Shared material across all dashed 3D tunnel segments for Vision Extension
         const sharedDashMat = this._registerUndergroundMat(
           new THREE.MeshStandardMaterial({ color, roughness: 0.45, metalness: 0.1 }),
           0.72
@@ -621,14 +600,12 @@ export class Corridor3DController {
     const stAlibeykoy = byId.get('alibeykoy-otogar');
     const stCircir = byId.get('circir');
 
-    // Existing branch trimmed cleanly at Seyrantepe to prevent 86.5 m double-tube overlap
     const trimmedExisting = trimTrackAtCoord(g.m2BranchExisting, stSeyrantepe.lat, stSeyrantepe.lon, llToLocal);
     buildSubsurfaceTube(trimmedExisting, 0x059a4d, false, [
       { lat: stSanayi.lat, lon: stSanayi.lon, y: stSanayi.depthM },
       { lat: stSeyrantepe.lat, lon: stSeyrantepe.lon, y: stSeyrantepe.depthM }
     ]);
 
-    // East tunnel under O-2: stays at -27 m under O-2 then rises smoothly into East Portal headwall (-1 m)
     const eastPts = g.m2ExtTunnelEast || [];
     const eastLocs = eastPts.map(([lat, lon]) => llToLocal(lat, lon, 0));
     let eastLen = 0;
@@ -641,7 +618,6 @@ export class Corridor3DController {
       { s: eastLen, y: -1.0 }
     ]);
 
-    // West tunnel: enters West Portal headwall (-1 m), descends into Hamidiye (-51 m) -> Çırçır (-62 m)
     buildSubsurfaceTube(g.m2ExtTunnelWest, 0x059a4d, false, [
       { s: 0, y: -1.0 },
       { lat: stHamidiye.lat, lon: stHamidiye.lon, y: stHamidiye.depthM },
@@ -650,14 +626,12 @@ export class Corridor3DController {
       { lat: stCircir.lat, lon: stCircir.lon, y: stCircir.depthM }
     ]);
 
-    // Vision Extension sequential depths from Çırçır (-62 m) through Kirazlı (-27 m)
     const visionAnchors = ['circir', 'vialand', 'gaziosmanpasa', 'bosna-cukurcesme', 'adapark', 'esenler-belediye', 'bagcilar-ciftlik', 'kirazli']
       .map((id) => byId.get(id))
       .filter(Boolean)
       .map((s) => ({ lat: s.lat, lon: s.lon, y: s.depthM }));
     buildSubsurfaceTube(g.m2VisionExt, 0x059a4d, true, visionAnchors);
 
-    // 315 m O-2-Sandwiched Cendere Metro Viaduct (+18 m above valley floor / +28 m rail)
     if (g.m2ExtViaduct && g.m2ExtViaduct.length > 2) {
       const viaductSurfGroup = new THREE.Group();
       const viaductUnderGroup = new THREE.Group();
@@ -665,7 +639,6 @@ export class Corridor3DController {
       undergroundScene.add(viaductUnderGroup);
       this.viaductMeshes.push(viaductSurfGroup, viaductUnderGroup);
 
-      // Smooth ramp at portals (u in [0, 0.14] and [0.86, 1]) connecting cleanly to portal headwalls at y = 0..2
       const deckHeightAt = (u) => {
         if (u < 0.14) {
           const t = u / 0.14;
@@ -692,7 +665,6 @@ export class Corridor3DController {
       const tx = spanDx / spanLen;
       const tz = spanDz / spanLen;
       const viaductRotY = Math.atan2(-tz, tx);
-      // Unit normal pointing North (-Z in Three.js world space)
       const northX = -tz;
       const northZ = tx;
 
@@ -702,12 +674,10 @@ export class Corridor3DController {
       });
       const vCurve = new THREE.CatmullRomCurve3(vPts);
 
-      // Concrete box girder deck (centered slightly below ATLAS_DECK_Y so top aligns cleanly at +18 m)
       const deckGeo = new THREE.TubeGeometry(vCurve, 44, 3.8, 6, false);
       const deckMat = new THREE.MeshStandardMaterial({ color: 0xb45309, roughness: 0.55, metalness: 0.15 });
       viaductSurfGroup.add(new THREE.Mesh(deckGeo, deckMat));
 
-      // M2 green rail trackbed strip running along deck top
       const railPts = g.m2ExtViaduct.map(([lat, lon], idx) => {
         const u = idx / (g.m2ExtViaduct.length - 1);
         return llToLocal(lat, lon, deckHeightAt(u) + 0.6);
@@ -717,7 +687,6 @@ export class Corridor3DController {
       const railMat = new THREE.MeshStandardMaterial({ color: 0x059a4d, roughness: 0.4 });
       viaductSurfGroup.add(new THREE.Mesh(railGeo, railMat));
 
-      // Concrete portal headwalls anchoring both East & West tunnel-to-viaduct transitions
       [
         { pt: epLocal, u: 0 },
         { pt: wpLocal, u: 1 }
@@ -730,7 +699,6 @@ export class Corridor3DController {
         viaductSurfGroup.add(pGroup);
       });
 
-      // Straddle-bent portal piers (outer legs +/-13.5 m straddling Cendere Cd. & stream, heavy transverse bent cap)
       const pierLegOffset = 13.5;
       [0.2, 0.34, 0.66, 0.8].forEach((u) => {
         const cx = epLocal.x + spanDx * u;
@@ -744,16 +712,12 @@ export class Corridor3DController {
         bentGroup.position.set(cx, 0, cz);
         bentGroup.rotation.y = viaductRotY;
 
-        // Twin outer legs straddling the roadway / valley clearance zone
         this._addBoxWithEdges(THREE, bentGroup, 3.0, legTopY, 3.0, 0, legTopY * 0.5, -pierLegOffset, 0x94a3b8, 0x475569, false, 1);
         this._addBoxWithEdges(THREE, bentGroup, 3.0, legTopY, 3.0, 0, legTopY * 0.5, pierLegOffset, 0x94a3b8, 0x475569, false, 1);
-        // Heavy transverse straddle-bent cap beam spanning across both outer legs
         this._addBoxWithEdges(THREE, bentGroup, 3.4, capH, pierLegOffset * 2 + 4.4, 0, capCenterY, 0, 0x64748b, 0x334155, false, 1);
-        // Central elastomeric bearing plinth under box girder
         this._addBoxWithEdges(THREE, bentGroup, 3.8, 1.4, 9.2, 0, capCenterY + capH * 0.5 + 0.7, 0, 0x475569, null, false, 1);
         viaductSurfGroup.add(bentGroup);
 
-        // Underground bored-pile foundations directly beneath both outer straddle-bent legs
         const pileGroup = new THREE.Group();
         pileGroup.position.set(cx, 0, cz);
         pileGroup.rotation.y = viaductRotY;
@@ -762,20 +726,18 @@ export class Corridor3DController {
         viaductUnderGroup.add(pileGroup);
       });
 
-      // Flanking translucent O-2 (İstanbul Çevre Yolu) context highway bridges above and on both sides of M2
       const midX = (epLocal.x + wpLocal.x) * 0.5;
       const midZ = (epLocal.z + wpLocal.z) * 0.5;
       const contextBridgeLen = spanLen + 70;
       const o2Specs = [
-        { lateralNorthM: 25, deckY: 24.5, width: 13 },  // North O-2 bridge / collector viaduct
-        { lateralNorthM: -25, deckY: 25.5, width: 15 }  // South O-2 main highway bridge
+        { lateralNorthM: 25, deckY: 24.5, width: 13 },
+        { lateralNorthM: -25, deckY: 25.5, width: 15 }
       ];
       o2Specs.forEach(({ lateralNorthM, deckY, width }) => {
         const bGroup = new THREE.Group();
         bGroup.position.set(midX + northX * lateralNorthM, 0, midZ + northZ * lateralNorthM);
         bGroup.rotation.y = viaductRotY;
 
-        // Translucent slate highway deck slab so M2 sandwiched viaduct stays clearly legible underneath
         this._addBoxWithEdges(
           THREE,
           bGroup,
@@ -791,7 +753,6 @@ export class Corridor3DController {
           0.34,
           { depthWrite: false, renderOrder: 3 }
         );
-        // Subtle bridge piers for O-2 context
         [-130, -52, 52, 130].forEach((px) => {
           const pierH = deckY - 1.1;
           this._addBoxWithEdges(
@@ -819,7 +780,6 @@ export class Corridor3DController {
     const isVision = st.status === 'vision';
     const d = st.depthM;
 
-    // Subtle ground cut-frame around underground stations (depthWrite: false so caverns underneath are never occluded)
     if (st.structure !== 'viaduct') {
       const cutMat = this._registerUndergroundMat(
         new THREE.MeshBasicMaterial({ color: 0x0e1e36, side: THREE.DoubleSide, depthWrite: false }),
@@ -832,7 +792,6 @@ export class Corridor3DController {
       uGroup.add(cutFrame);
     }
 
-    // Selection beacon ring on surface (sized outside Adapark's sunken park rim)
     const ringInner = st.id === 'adapark' ? 35 : 24;
     const ringOuter = st.id === 'adapark' ? 40 : 29;
     const ringGeo = new THREE.RingGeometry(ringInner, ringOuter, 32);
@@ -846,24 +805,20 @@ export class Corridor3DController {
 
     switch (st.id) {
       case 'sanayi': {
-        // Twin parallel NATM caverns (Mainline + Branch) + B1/B2 concourses with cleanly clamped shafts
         this._addBoxWithEdges(THREE, uGroup, 94, 5.5, 28, 0, -9, 0, 0xffffff, 0x0e1e36, true, 0.82);
         this._addBoxWithEdges(THREE, uGroup, 86, 4.5, 34, 0, -18, 0, 0xf1f5f9, 0x0e1e36, true, 0.8);
         this._addCavern(THREE, uGroup, 134, 18, 9, 0, -28, -11, 0x059a4d, 0x0e1e36);
         this._addCavern(THREE, uGroup, 128, 13, 8.5, 0, -28, 13, 0x04783b, 0x0e1e36);
-        // Vertical transfer cores strictly clamped between B1 bottom (-11.75) and cavern crown (-23.8)
         this._addClampedShaft(THREE, uGroup, 10, 8, -26, 0, -11.75, -23.8, 0x334155, 0x0e1e36, 0.65);
         this._addClampedShaft(THREE, uGroup, 10, 8, 26, 0, -11.75, -23.8, 0x334155, 0x0e1e36, 0.65);
         break;
       }
       case 'seyrantepe': {
-        // 5-level B1-B5 stack + B3 M2 cavern + world-positioned F3 funicular terminus (NORTH) & B5 underpass
         this._addBoxWithEdges(THREE, uGroup, 76, 5, 22, 0, -10, 0, 0xffffff, 0x0e1e36, true, 0.82);
         this._addCavern(THREE, uGroup, 134, 20, 9.5, 0, -27, 0, 0x059a4d, 0x0e1e36);
         this._addBoxWithEdges(THREE, uGroup, 72, 6, 22, 0, -40, 0, 0xfef3c7, 0x92400e, true, 0.85);
         this._addClampedShaft(THREE, uGroup, 14, 12, -26, 0, -12.5, -37, 0x334155, 0x0e1e36, 0.62);
 
-        // Place elevated F3 Seyrantepe terminus at its true northern world coordinate (tracks.f3[0])
         const f3Track = this.geometry.tracks.f3;
         if (f3Track && f3Track.length > 1) {
           const [f3Lat, f3Lon] = f3Track[0];
@@ -873,16 +828,13 @@ export class Corridor3DController {
           const f3SurfGroup = new THREE.Group();
           f3SurfGroup.position.set(f3Pos.x, 0, f3Pos.z);
           f3SurfGroup.rotation.y = f3RotY;
-          // Elevated F3 terminus box (y = 8.5..15.5) on grounded concrete piers (y = 0..8.5)
           this._addBoxWithEdges(THREE, f3SurfGroup, 42, 7, 14, 0, 12, 0, 0x7a745a, 0x0e1e36, false, 0.94);
           this._addBoxWithEdges(THREE, f3SurfGroup, 4, 8.5, 4, -14, 4.25, 0, 0x64748b, null, false, 1);
           this._addBoxWithEdges(THREE, f3SurfGroup, 4, 8.5, 4, 14, 4.25, 0, 0x64748b, null, false, 1);
           surfaceScene.add(f3SurfGroup);
 
-          // Vertical F3 transfer lift core from B5 (-40 m) up to F3 station base (0 m)
           this._addClampedShaft(THREE, undergroundScene, 12, 12, f3Pos.x, f3Pos.z, 0, -40, 0x7a745a, 0x0e1e36, 0.72);
 
-          // B5 deep stadium/F3 underpass tunnel connecting Seyrantepe B5 hall to F3 shaft at -40 m
           const b5Curve = new THREE.LineCurve3(
             new THREE.Vector3(stPos.x, -40, stPos.z),
             new THREE.Vector3(f3Pos.x, -40, f3Pos.z)
@@ -897,13 +849,9 @@ export class Corridor3DController {
         break;
       }
       case 'atlas-vadi': {
-        // Arched glass-and-steel station platform cleanly stacked ON TOP of the +18 m O-2-sandwiched viaduct
         const stationDeckGroup = new THREE.Group();
-        // Platform slab flush on viaduct top (y = 18.0 .. 20.0)
         this._addBoxWithEdges(THREE, stationDeckGroup, 128, 2.0, 20, 0, ATLAS_DECK_Y + 1.0, 0, 0xfef3c7, 0x92400e, false, 1);
-        // M2 green fascia strip flush on platform edge (y = 20.0 .. 20.9)
         this._addBoxWithEdges(THREE, stationDeckGroup, 128, 0.9, 20.8, 0, ATLAS_DECK_Y + 2.45, 0, 0x059a4d, null, false, 1);
-        // Arched translucent glass-steel canopy seated at y = 20.9 (clear of +24.5 m flanking O-2 bridges laterally)
         const roofGeo = new THREE.CylinderGeometry(10.0, 10.0, 124, 16, 1, false, 0, Math.PI);
         roofGeo.rotateZ(Math.PI / 2);
         const roofMat = new THREE.MeshStandardMaterial({
@@ -922,7 +870,6 @@ export class Corridor3DController {
         break;
       }
       case 'alibeykoy-otogar': {
-        // East-hill watertight diaphragm box (depthWrite: false) + M2 cavern centered on track (z = 0)
         this._addBoxWithEdges(
           THREE,
           uGroup,
@@ -940,10 +887,8 @@ export class Corridor3DController {
         );
         this._addBoxWithEdges(THREE, uGroup, 80, 5.2, 22, 0, -9, 0, 0xffffff, 0x04783b, true, 0.82);
         this._addCavern(THREE, uGroup, 130, 20, 9.5, 0, -29, 0, 0x059a4d, 0x04783b, true);
-        // Deep underground flood-retention sump offset cleanly beside cavern
         this._addBoxWithEdges(THREE, uGroup, 20, 7, 14, -24, -34, -18, 0x1d4ed8, 0x0e1e36, true, 0.78);
 
-        // World-positioned T5 tram shelter + flood-risk zone + passive +14 m skybridge from Exit 1 (WEST) to East Hill
         const exits = STATION_EXITS['alibeykoy-otogar'] || [];
         const exT5 = exits.find((e) => e.kind === 'skybridge');
         const exHill = exits.find((e) => e.num === 2) || { lat: st.lat, lon: st.lon };
@@ -955,9 +900,7 @@ export class Corridor3DController {
           const t5Group = new THREE.Group();
           t5Group.position.set(t5Pos.x, 0, t5Pos.z);
           t5Group.rotation.y = t5RotY;
-          // Grounded T5 at-grade tram shelter (y = 0..4.2)
           this._addBoxWithEdges(THREE, t5Group, 68, 4.2, 11, 0, 2.1, -10, 0x7b72b2, 0x0e1e36, false, 0.94);
-          // Translucent blue Alibeyköy Stream flood-risk plane on the west valley floor
           const floodPlane = new THREE.Mesh(
             new THREE.PlaneGeometry(108, 42),
             new THREE.MeshBasicMaterial({ color: 0x3b82f6, transparent: true, opacity: 0.22, side: THREE.DoubleSide, depthWrite: false })
@@ -968,10 +911,8 @@ export class Corridor3DController {
           t5Group.add(floodPlane);
           surfaceScene.add(t5Group);
 
-          // East-hill passive skybridge receiving tower anchored cleanly at East Hill exit
           this._addBoxWithEdges(THREE, surfaceScene, 10, 14.5, 8, hillPos.x, 7.25, hillPos.z, 0x04783b, 0x0e1e36, false, 0.9);
 
-          // Passive elevated green pedestrian skybridge strictly ABOVE ground (+14 m) across the flood plain
           const skyDx = hillPos.x - t5Pos.x;
           const skyDz = hillPos.z - t5Pos.z;
           const skyLen = Math.hypot(skyDx, skyDz);
@@ -981,7 +922,6 @@ export class Corridor3DController {
             skyGroup.position.set((t5Pos.x + hillPos.x) * 0.5, 14, (t5Pos.z + hillPos.z) * 0.5);
             skyGroup.rotation.y = skyRotY;
             this._addBoxWithEdges(THREE, skyGroup, skyLen, 3.2, 7.6, 0, 0, 0, 0x059a4d, 0x0e1e36, false, 0.94);
-            // Mid-span pier supporting the skybridge clear of the stream center
             this._addBoxWithEdges(THREE, skyGroup, 3.2, 12.4, 3.6, skyLen * 0.18, -7.8, 0, 0x64748b, null, false, 1);
             surfaceScene.add(skyGroup);
           }
@@ -989,11 +929,9 @@ export class Corridor3DController {
         break;
       }
       case 'circir': {
-        // Shared M7 & M2 B1 concourse + real-angle M7 pink cavern (-29 m) + offset M2 shaft + deep M2 cavern (-62 m)
         this._addBoxWithEdges(THREE, uGroup, 102, 5.5, 24, 0, -9, 0, 0xffffff, 0x0e1e36, true, 0.84);
         this._addCavern(THREE, uGroup, 136, 20, 9.5, 0, -62, 0, 0x059a4d, 0x04783b, true);
 
-        // Existing M7 cavern aligned to actual tracks.m7 tangent & position in world space
         const { rotY: m7RotY, nearestPos: m7Pos } = computeTrackTangentAt(st.lat, st.lon, this.geometry.tracks.m7, llToLocal);
         const m7Group = new THREE.Group();
         m7Group.position.set(m7Pos.x, 0, m7Pos.z);
@@ -1001,19 +939,16 @@ export class Corridor3DController {
         this._addCavern(THREE, m7Group, 134, 20, 9.5, 0, -29, 0, 0xf490b3, 0x9d174d);
         undergroundScene.add(m7Group);
 
-        // M2 transfer shaft offset cleanly beside M7 cavern (+38 m along M2, +18 m lateral) and strictly clamped
         this._addClampedShaft(THREE, uGroup, 16, 14, 38, 18, -11.75, -56.5, 0xd1fae5, 0x04783b, 0.78);
         break;
       }
       case 'vialand': {
-        // Deepest -71 m shaft strictly clamped between B1 bottom (-11.75) and cavern crown (-65.5)
         this._addBoxWithEdges(THREE, uGroup, 78, 5.5, 22, 0, -9, 0, 0xffffff, 0x04783b, true, 0.82);
         this._addClampedShaft(THREE, uGroup, 22, 18, 0, 0, -11.75, -65.5, 0xd1fae5, 0x04783b, 0.72);
         this._addCavern(THREE, uGroup, 134, 20, 9.5, 0, -71, 0, 0x059a4d, 0x04783b, true);
         break;
       }
       case 'gaziosmanpasa': {
-        // District hub: grounded İETT bus terminal canopy + wide B1 concourse + twin clamped -69 m lift towers
         this._addBoxWithEdges(THREE, sGroup, 52, 4.5, 16, 0, 2.25, -18, 0xfef3c7, 0x92400e, false, 0.96);
         this._addBoxWithEdges(THREE, uGroup, 114, 6.5, 32, 0, -10, 0, 0xffffff, 0x04783b, true, 0.84);
         this._addClampedShaft(THREE, uGroup, 18, 16, -26, 0, -13.25, -63.2, 0xd1fae5, 0x04783b, 0.76);
@@ -1022,7 +957,6 @@ export class Corridor3DController {
         break;
       }
       case 'bosna-cukurcesme': {
-        // Single real-angle orange T4 median tram stop centered on Exit 2 + B1 underpass + clamped -43 m shaft
         const exits = STATION_EXITS['bosna-cukurcesme'] || [];
         const exT4 = exits.find((e) => e.badges && e.badges.includes('T4'));
         const t4Lat = exT4 ? exT4.lat : st.lat;
@@ -1042,7 +976,6 @@ export class Corridor3DController {
         break;
       }
       case 'adapark': {
-        // Grounded sunken green daylight park atrium + clamped escalator core + -42 m cavern
         this._addBoxWithEdges(THREE, sGroup, 34, 1.4, 20, -26, 0.7, 0, 0x16a34a, 0x0e1e36, false, 0.88);
         this._addBoxWithEdges(THREE, uGroup, 30, 8.5, 18, -26, -4.25, 0, 0xdcfce7, 0x04783b, true, 0.75);
         this._addBoxWithEdges(THREE, uGroup, 96, 5.5, 24, 0, -10, 0, 0xffffff, 0x04783b, true, 0.82);
@@ -1052,7 +985,6 @@ export class Corridor3DController {
         break;
       }
       case 'esenler-belediye': {
-        // Wide 3-level cut-and-cover civic hub (-30 m), translucent outer diaphragm box with depthWrite: false
         this._addBoxWithEdges(
           THREE,
           uGroup,
@@ -1074,7 +1006,6 @@ export class Corridor3DController {
         break;
       }
       case 'bagcilar-ciftlik': {
-        // Shallow -25 m watertight cut-and-cover box (depthWrite: false on outer shell)
         this._addBoxWithEdges(
           THREE,
           uGroup,
@@ -1095,15 +1026,12 @@ export class Corridor3DController {
         break;
       }
       case 'kirazli': {
-        // Shared B1 concourse (2 grounded warm skylights) + real-angle M3 (B2 -22 m) + M1B (B3 -31.5 m) + M2 same-floor B2 hall + M2 cavern (-27 m)
         this._addBoxWithEdges(THREE, sGroup, 16, 1.6, 10, -16, 0.8, -8, 0xfef08a, 0x0e1e36, false, 0.92);
         this._addBoxWithEdges(THREE, sGroup, 16, 1.6, 10, 16, 0.8, -8, 0xfef08a, 0x0e1e36, false, 0.92);
         this._addBoxWithEdges(THREE, uGroup, 122, 5.5, 36, 0, -9, 0, 0xffffff, 0x0e1e36, true, 0.82);
 
-        // M2 Vision Platform Cavern centered cleanly on the M2 Vision tube centerline (z = 0, y = -27 m)
         this._addCavern(THREE, uGroup, 130, 18, 8.5, 0, -27, 0, 0x059a4d, 0x04783b, true);
 
-        // Real-angle existing M3 cyan cavern at B2 (-22 m) along tracks.m3
         const { rotY: m3RotY, nearestPos: m3Pos } = computeTrackTangentAt(st.lat, st.lon, this.geometry.tracks.m3, llToLocal);
         const m3Group = new THREE.Group();
         m3Group.position.set(m3Pos.x, 0, m3Pos.z);
@@ -1111,7 +1039,6 @@ export class Corridor3DController {
         this._addCavern(THREE, m3Group, 126, 17, 8.0, 0, -22, 0, 0x00a9e0, 0x0e1e36);
         undergroundScene.add(m3Group);
 
-        // Real-angle existing M1B red cavern at B3 (-31.5 m, cleanly below M3 without clipping) along tracks.m1b
         const { rotY: m1bRotY, nearestPos: m1bPos } = computeTrackTangentAt(st.lat, st.lon, this.geometry.tracks.m1b, llToLocal);
         const m1bGroup = new THREE.Group();
         m1bGroup.position.set(m1bPos.x, 0, m1bPos.z);
@@ -1119,7 +1046,6 @@ export class Corridor3DController {
         this._addCavern(THREE, m1bGroup, 130, 17, 8.0, 0, -31.5, 0, 0xc8102e, 0x0e1e36);
         undergroundScene.add(m1bGroup);
 
-        // Priority Same-Floor M2 B2 Entry & Transfer Hall at -22 m linking M3 directly to M2 without overlapping either cavern
         const midX = (stPos.x + m3Pos.x) * 0.5;
         const midZ = (stPos.z + m3Pos.z) * 0.5;
         const bridgeDx = m3Pos.x - stPos.x;
@@ -1134,7 +1060,6 @@ export class Corridor3DController {
         break;
       }
       default: {
-        // Hamidiye (-51 m elliptical shaft) & Sular İdaresi (-54 m twin shafts), strictly clamped
         const isTwin = st.id === 'sular-idaresi';
         this._addBoxWithEdges(THREE, uGroup, 94, 5.5, 24, 0, -9, 0, 0xffffff, 0x04783b, true, 0.82);
         const yTop = -11.75;
@@ -1172,23 +1097,18 @@ export class Corridor3DController {
       const horizDist = Math.hypot(dx, dz);
       const rotY = horizDist > 1 ? Math.atan2(-dz, dx) : 0;
 
-      // Surface entrance structure at exact GPS coordinate
       const exSurfGroup = new THREE.Group();
       exSurfGroup.position.set(exPos.x, 0, exPos.z);
       exSurfGroup.rotation.y = rotY;
 
       if (ex.kind === 'indoor-avm') {
-        // Vialand Exit 1: Indoor AVM mall portal pavilion (warm amber + M2 green fascia)
         this._addBoxWithEdges(THREE, exSurfGroup, 14, 5.2, 10, 0, 2.6, 0, 0xfef3c7, 0x92400e, false, 0.88);
         this._addBoxWithEdges(THREE, exSurfGroup, 15.5, 0.8, 11.2, 0, 5.6, 0, 0x059a4d, 0x0e1e36, false, 1);
       } else if (ex.badgeOnly && ex.badges.includes('T4')) {
-        // Bosna Exit 2: Compact green transfer gate connected to the single real-angle orange T4 shelter (no duplicate T4 box)
         this._addBoxWithEdges(THREE, exSurfGroup, 8, 3.2, 6, 0, 1.6, 0, 0x059a4d, 0x0e1e36, false, 0.94);
       } else if (ex.kind === 'skybridge') {
-        // Alibeyköy Exit 1: Elevated T5 skybridge landing tower (reaches y = 14 m skybridge)
         this._addBoxWithEdges(THREE, exSurfGroup, 9, 14.5, 7.5, 0, 7.25, 0, 0x04783b, 0x0e1e36, false, 0.92);
       } else if (st.structure === 'viaduct') {
-        // Atlas Üniversitesi-Vadi Exits 1 & 2: Grounded flood-curbed glass-and-navy lift tower rising up to +18.5 m sky-walkway
         const towerH = ATLAS_DECK_Y + 2.4;
         this._addBoxWithEdges(THREE, exSurfGroup, 14, 1.2, 12, 0, 0.6, 0, 0x0e1e36, 0x334155, false, 1);
         this._addBoxWithEdges(THREE, exSurfGroup, 10.5, towerH - 1.2, 9.5, 0, 1.2 + (towerH - 1.2) * 0.5, 0, 0xdbeafe, 0x0e1e36, false, 0.84);
@@ -1201,10 +1121,8 @@ export class Corridor3DController {
       }
       surfaceScene.add(exSurfGroup);
 
-      // Connect exit to station structure accurately
       if (st.structure === 'viaduct') {
-        // Horizontal elevated sky-walkway from lift tower top (+18.5 m) to nearest platform end (+18.5 m)
-        const dockOffset = 46; // connects cleanly to west side of the 128 m platform
+        const dockOffset = 46;
         const dockX = stPos.x + dirX * dockOffset;
         const dockZ = stPos.z + dirZ * dockOffset;
         const wDx = dockX - exPos.x;
@@ -1215,7 +1133,6 @@ export class Corridor3DController {
           walkGroup.position.set((exPos.x + dockX) * 0.5, ATLAS_DECK_Y + 0.8, (exPos.z + dockZ) * 0.5);
           walkGroup.rotation.y = Math.atan2(-wDz, wDx);
           this._addBoxWithEdges(THREE, walkGroup, wLen, 2.8, 5.2, 0, 0, 0, 0x04783b, 0x0e1e36, false, 0.92);
-          // Grounded support pier at walkway midpoint
           const colH = ATLAS_DECK_Y - 0.6;
           this._addBoxWithEdges(THREE, walkGroup, 2.2, colH, 2.4, 0, -(colH * 0.5 + 1.4), 0, 0x94a3b8, 0x475569, false, 1);
           surfaceScene.add(walkGroup);
@@ -1224,7 +1141,6 @@ export class Corridor3DController {
           this.viaductMeshes.push(exSurfGroup);
         }
       } else if (ex.kind === 'skybridge') {
-        // Passive above-ground skybridge already spans the Alibeyköy flood plain; NEVER draw an underground tunnel here
         return;
       } else if (horizDist > 6) {
         let startY = -4;
@@ -1233,7 +1149,6 @@ export class Corridor3DController {
         let tubeRadius = 2.6;
 
         if (ex.kind === 'b5-underpass') {
-          // Seyrantepe Exit 3 connects via deep B5 underpass tunnel (-40 m) under O-2
           startY = -40;
           targetY = -40;
           tubeColor = 0xfde68a;
@@ -1248,7 +1163,6 @@ export class Corridor3DController {
           tubeRadius = 3.0;
         }
 
-        // Grounded vertical drop shaft from street headhouse (y = 0) down to adit start (startY) so adits never float
         const dropH = Math.abs(startY);
         const dropGeo = new THREE.CylinderGeometry(2.3, 2.3, dropH, 10);
         const dropMat = this._registerUndergroundMat(
@@ -1359,7 +1273,6 @@ export class Corridor3DController {
     this.viaductMeshes.forEach((obj) => {
       obj.visible = Boolean(st.showViaduct);
     });
-    // Hide only text/depth spans when labels are toggled off so station pins stay clickable
     this.markers.forEach(({ btn }) => {
       btn.querySelectorAll('.map3d-pin-name, .map3d-pin-depth').forEach((el) => {
         el.hidden = !st.showLabels;

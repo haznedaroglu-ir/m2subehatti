@@ -209,7 +209,6 @@ function renderMapLayers() {
   Object.values(layers).forEach((grp) => grp && grp.clearLayers());
   stationMarkerMap.clear();
 
-  // 1. Existing context lines (M1B, M2 trunk, M3, full M7, T4, T5, F3)
   const addContextLine = (coords, color, weight, name) => {
     if (!coords || coords.length < 2) return;
     L.polyline(coords, { color: '#FFFFFF', weight: weight + 3, opacity: 0.85, interactive: false }).addTo(layers.context);
@@ -242,14 +241,12 @@ function renderMapLayers() {
     });
   });
 
-  // 2. Official İBB M2 Branch (Sanayi - Seyrantepe - Çırçır, SOLID continuous green)
   L.polyline(geometry.tracks.m2BranchExisting, { color: '#FFFFFF', weight: 10.5, opacity: 0.95, interactive: false }).addTo(layers.route);
   L.polyline(geometry.tracks.m2BranchExisting, { color: c.M2, weight: 6.2, opacity: 1 }).addTo(layers.route);
 
   L.polyline(geometry.tracks.m2ExtFull, { color: '#FFFFFF', weight: 10.5, opacity: 0.95, interactive: false }).addTo(layers.route);
   L.polyline(geometry.tracks.m2ExtFull, { color: c.M2, weight: 6.2, opacity: 1 }).addTo(layers.route);
 
-  // 3. Vision Extension (Çırçır - Kirazlı, DASHED M2 green, non-İBB conceptual extension)
   L.polyline(geometry.tracks.m2VisionExt, {
     color: '#FFFFFF',
     weight: 10,
@@ -268,7 +265,6 @@ function renderMapLayers() {
     .bindTooltip(t().legendVision, { sticky: true, className: 'metro-station-tooltip metro-station-tooltip--vision' })
     .addTo(layers.route);
 
-  // 4. Cendere Metro Viaduct Deck, Pier Ticks, Tunnel Portals & Engineering Badges
   L.polyline(geometry.tracks.m2ExtViaduct, { color: '#78350F', weight: 15, opacity: 0.94, lineCap: 'butt' }).addTo(layers.viaduct);
   L.polyline(geometry.tracks.m2ExtViaduct, { color: '#FEF3C7', weight: 11, opacity: 1, lineCap: 'butt' }).addTo(layers.viaduct);
   addViaductPierTicks(geometry.tracks.m2ExtViaduct, layers.viaduct);
@@ -302,7 +298,6 @@ function renderMapLayers() {
     .on('click', () => openProfile('cendere', true))
     .addTo(layers.viaduct);
 
-  // Engineering callouts shown at zoom >= 14
   L.marker([41.10048, 28.97899], {
     icon: L.divIcon({
       className: 'viaduct-label-anchor',
@@ -338,7 +333,6 @@ function renderMapLayers() {
     .on('click', () => openProfile('vision', true))
     .addTo(layers.viaductBadge);
 
-  // 5. All 13 Branch & Vision Stations
   BRANCH_STATIONS.forEach((st) => {
     const isSelected = state.selectedStationId === st.id;
     const marker = L.marker([st.lat, st.lon], {
@@ -1067,11 +1061,6 @@ function closeStructureModal(restoreFocus = true) {
   }
 }
 
-/* ============================================================================
- * FULL-WIDTH 14-STATION INTERACTIVE ELEVATION GRAPH (18.92 km)
- * Solid continuous line: Actual İBB Project (Sanayi -> Çırçır, 0 - 8.20 km)
- * Dotted line: Vision Extension (Çırçır -> Kirazlı, 8.20 - 18.92 km)
- * ============================================================================ */
 function renderFullElevationDock() {
   const body = document.getElementById('elev-dock-body');
   if (!body || !geometry) return;
@@ -1098,7 +1087,6 @@ function renderFullElevationDock() {
   const terrainLine = dem.map((p, i) => `${i === 0 ? 'M' : 'L'}${xOf(p.distM)},${yOf(p.groundElevM)}`).join(' ');
   const terrainArea = `${terrainLine} L${xOf(maxD)},${padT + plotH} L${padL},${padT + plotH} Z`;
 
-  // Split vertical control into Actual İBB solid continuous part (0..dCircir) & Vision dotted part (dCircir..maxD)
   const ibbNodes = ctrl.filter((c) => c.distM <= dCircir);
   const visionNodes = ctrl.filter((c) => c.distM >= dCircir);
   const ibbPath = ibbNodes.map((c, i) => `${i === 0 ? 'M' : 'L'}${xOf(c.distM)},${yOf(c.railElevM)}`).join(' ');
@@ -1110,7 +1098,6 @@ function renderFullElevationDock() {
   const xWP = xOf(wpNode.distM), yWP = yOf(wpNode.railElevM);
   const xCir = xOf(dCircir);
 
-  // Interpolate terrain at a distance for Cendere piers
   const groundAt = (d) => {
     for (let i = 1; i < dem.length; i++) {
       if (dem[i].distM >= d) {
@@ -1126,7 +1113,6 @@ function renderFullElevationDock() {
     .map((d) => `<line x1="${xOf(d)}" y1="${yEP + 2}" x2="${xOf(d)}" y2="${yOf(groundAt(d))}" stroke="#78350F" stroke-width="2"/>`)
     .join('');
 
-  // Station nodes interactive markup
   const stationDistById = Object.fromEntries(ctrl.map((c) => [c.id, c]));
   const stNodesSvg = BRANCH_STATIONS.map((st, idx) => {
     const node = stationDistById[st.id];
@@ -1152,7 +1138,6 @@ function renderFullElevationDock() {
     `;
   }).join('');
 
-  // Key slope engineering annotations on the full-width graph
   const xSular = xOf(stationDistById['sular-idaresi'].distM);
   const xAlibey = xOf(stationDistById['alibeykoy-otogar'].distM);
   const xVval = xOf(stationDistById['vialand-valley'].distM);
@@ -1166,15 +1151,12 @@ function renderFullElevationDock() {
 
   const svg = `
     <svg viewBox="0 0 ${W} ${H}" width="${W}" height="${H}" role="img" aria-label="${txt.elevDockTitle}">
-      <!-- Section background shading: İBB Project vs Vision Extension -->
       <rect x="${padL}" y="${padT}" width="${xCir - padL}" height="${plotH}" fill="#FFFFFF"/>
       <rect x="${xCir}" y="${padT}" width="${W - padR - xCir}" height="${plotH}" fill="#F4F9F6"/>
 
-      <!-- Zone Header Labels -->
       <text x="${padL + 8}" y="14" font-size="10" font-weight="700" fill="#04783B">${state.lang === 'tr' ? `İBB PROJE KISMI · SANAYİ - ÇIRÇIR (${ibbKmStr} km · KESİNTİSİZ)` : `İBB PROJECT SECTION · SANAYİ - ÇIRÇIR (${ibbKmStr} km · SOLID)`}</text>
       <text x="${xCir + 10}" y="14" font-size="10" font-weight="700" fill="#0E1E36">${state.lang === 'tr' ? `VİZYON UZATMASI · ÇIRÇIR - KİRAZLI (${visKmStr} km · NOKTALI)` : `VISION EXTENSION · ÇIRÇIR - KİRAZLI (${visKmStr} km · DOTTED)`}</text>
 
-      <!-- Horizontal Elevation Grid -->
       ${[-20, 0, 40, 80, 120]
         .map(
           (e) => `<g>
@@ -1184,24 +1166,18 @@ function renderFullElevationDock() {
         )
         .join('')}
 
-      <!-- Copernicus / EU-DEM Terrain -->
       <path d="${terrainArea}" fill="#DCE5EE" opacity="0.82"/>
       <path d="${terrainLine}" fill="none" stroke="#64748B" stroke-width="1.5"/>
 
-      <!-- Boundary vertical divider at Çırçır -->
       <line x1="${xCir}" y1="${padT - 12}" x2="${xCir}" y2="${padT + plotH}" stroke="#0E1E36" stroke-width="1.3" stroke-dasharray="4 3"/>
 
-      <!-- Cendere Viaduct piers & deck -->
       ${pierP}
       <path d="M${xEP},${yEP} L${xWP},${yWP}" fill="none" stroke="#78350F" stroke-width="7.5" stroke-linecap="butt"/>
 
-      <!-- Actual İBB Project Rail Line: SOLID CONTINUOUS -->
       <path d="${ibbPath}" fill="none" stroke="#059A4D" stroke-width="3.4" stroke-linejoin="round" stroke-linecap="round"/>
 
-      <!-- Vision Extension Rail Line: DOTTED -->
       <path d="${visionPath}" fill="none" stroke="#059A4D" stroke-width="3.6" stroke-dasharray="2 6" stroke-linejoin="round" stroke-linecap="round"/>
 
-      <!-- Engineering Grade & Valley Callouts -->
       <g font-size="8.6" font-weight="700">
         <rect x="${((xEP + xWP) / 2 - 36).toFixed(1)}" y="${(yEP - 20).toFixed(1)}" width="72" height="14" rx="3" fill="#FEF3C7" stroke="#F59E0B" stroke-width="0.9"/>
         <text x="${((xEP + xWP) / 2).toFixed(1)}" y="${(yEP - 10).toFixed(1)}" text-anchor="middle" fill="#78350F">${state.lang === 'tr' ? `Viyadük ${viaSpanM}m` : `Viaduct ${viaSpanM}m`}</text>
@@ -1225,7 +1201,6 @@ function renderFullElevationDock() {
         <text x="${((xEsenler + xCiftlik) / 2).toFixed(1)}" y="${(yOf(16) + 10).toFixed(1)}" text-anchor="middle" fill="#04783B">-1.36%</text>
       </g>
 
-      <!-- Interactive 14 Station Markers -->
       ${stNodesSvg}
     </svg>
   `;
@@ -1244,9 +1219,6 @@ function renderFullElevationDock() {
   });
 }
 
-/* ============================================================================
- * RIGHT DRAWER ZOOMED CORRIDOR PROFILES (Sular-Alibeyköy, Vialand-Kirazlı, Cendere)
- * ============================================================================ */
 function buildCendereProfileSvg(txt) {
   const profile = geometry.cendereProfile;
   const markers = geometry.meta.corridorMarkers;
@@ -1405,7 +1377,6 @@ function buildVisionProfileSvg(txt) {
       <path d="${terrainArea}" fill="#DCE5EE" opacity="0.85"/>
       <path d="${terrainLine}" fill="none" stroke="#64748B" stroke-width="1.6"/>
 
-      <!-- Dotted Vision Extension Rail Alignment -->
       <path d="${railDotted}" fill="none" stroke="#059A4D" stroke-width="3.4" stroke-dasharray="2 5.5" stroke-linecap="round" stroke-linejoin="round"/>
 
       ${[

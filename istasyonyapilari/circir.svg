@@ -12,12 +12,12 @@
     <g>
     <line x1="58" y1="100" x2="446" y2="100" stroke="#CBD5E1" stroke-width="0.9" stroke-dasharray="3 3"/>
     <text x="52" y="103" text-anchor="end" font-size="9.5" font-weight="700" fill="#0E1E36" font-family="IBM Plex Mono, monospace">B1</text>
-    
+
   </g>
     <g>
     <line x1="58" y1="142" x2="446" y2="142" stroke="#CBD5E1" stroke-width="0.9" stroke-dasharray="3 3"/>
     <text x="52" y="145" text-anchor="end" font-size="9.5" font-weight="700" fill="#0E1E36" font-family="IBM Plex Mono, monospace">B2/B3</text>
-    
+
   </g>
     <g>
     <line x1="58" y1="194" x2="446" y2="194" stroke="#CBD5E1" stroke-width="0.9" stroke-dasharray="3 3"/>
@@ -46,7 +46,6 @@
     <text x="360" y="42" text-anchor="middle" font-size="8.8" font-weight="700" fill="#0E1E36">3: Atatürk Blv.</text>
   </g>
 
-    <!-- Shared M7 & M2 B1 Entrance & Ticket Hall (Same Floor) -->
     <rect x="82" y="82" width="322" height="34" rx="4" fill="#FFFFFF" stroke="#0E1E36" stroke-width="1.6"/>
     <text x="243" y="97" text-anchor="middle" font-size="9.3" font-weight="700" fill="#0E1E36">M7 &amp; M2 Ortak B1 Giriş ve Bilet Holü (Aynı Kat)</text>
     <text x="243" y="109" text-anchor="middle" font-size="7.7" fill="#475569">Aynı 3 çıkış · Giriş 1-2: 2x2 As. · Giriş 3: 3 As. · 14 YM, 9 As.</text>
@@ -67,7 +66,6 @@
     <circle cx="360" cy="82" r="2.2" fill="#334155"/>
   </g>
 
-    <!-- M7 B2 & B3 Mezzanines -->
     <rect x="98" y="130" width="234" height="24" rx="4" fill="#FFFFFF" stroke="#0E1E36" stroke-width="1.4"/>
     <text x="215" y="146" text-anchor="middle" font-size="8.6" font-weight="600" fill="#0E1E36">M7 B2 &amp; B3 Arakatlar</text>
 
@@ -92,7 +90,6 @@
     <circle cx="274" cy="168" r="2.2" fill="#04783B"/>
   </g>
 
-    <!-- Existing M7 B4 Platform (29 m verified) -->
     <rect x="88" y="168" width="256" height="48" rx="12" fill="#FCE7F3" stroke="#C95B86" stroke-width="2.2"/>
     <g>
     <rect x="100" y="176" width="32" height="15" rx="3" fill="#F490B3"/>
@@ -101,13 +98,11 @@
     <text x="140" y="187" font-size="9.5" font-weight="700" fill="#0E1E36">Mevcut Peron · 29 m (doğrulanmış)</text>
     <text x="216" y="204" text-anchor="middle" font-size="8" fill="#475569">1 Ada Peronu · 2 Ray · PAKS · 12.464 m² (Tünel)</text>
 
-    <!-- High-Speed Transfer Core from shared B1 directly down to M2 (-62 m) -->
     <rect x="356" y="116" width="44" height="132" rx="4" fill="#F0FDF4" stroke="#04783B" stroke-width="1.6" stroke-dasharray="4 2.5"/>
     <text x="378" y="176" text-anchor="middle" font-size="8" font-weight="700" fill="#04783B">M2 Şaftı</text>
     <text x="378" y="188" text-anchor="middle" font-size="7.5" fill="#04783B">B1 -&gt; M2</text>
     <text x="378" y="200" text-anchor="middle" font-size="7.5" fill="#475569">33 m</text>
 
-    <!-- Planned M2 Cavern (-62 m / +22 m rail) -->
     <rect x="116" y="248" width="292" height="50" rx="13" fill="#E8F5EE" stroke="#04783B" stroke-width="2.2" stroke-dasharray="5 3"/>
     <g>
     <rect x="128" y="256" width="32" height="15" rx="3" fill="#04783B"/>

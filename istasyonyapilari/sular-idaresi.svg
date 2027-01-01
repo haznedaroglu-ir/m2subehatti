@@ -16,12 +16,12 @@
     <g>
     <line x1="58" y1="102" x2="446" y2="102" stroke="#CBD5E1" stroke-width="0.9" stroke-dasharray="3 3"/>
     <text x="52" y="105" text-anchor="end" font-size="9.5" font-weight="700" fill="#0E1E36" font-family="IBM Plex Mono, monospace">B1</text>
-    
+
   </g>
     <g>
     <line x1="58" y1="174" x2="446" y2="174" stroke="#CBD5E1" stroke-width="0.9" stroke-dasharray="3 3"/>
     <text x="52" y="177" text-anchor="end" font-size="9.5" font-weight="700" fill="#0E1E36" font-family="IBM Plex Mono, monospace">B2-B4</text>
-    
+
   </g>
     <g>
     <line x1="58" y1="258" x2="446" y2="258" stroke="#CBD5E1" stroke-width="0.9" stroke-dasharray="3 3"/>
@@ -55,7 +55,6 @@
     <circle cx="316" cy="84" r="2.2" fill="#334155"/>
   </g>
 
-    <!-- Twin 4+4 High-Speed Lift Shafts -->
     <rect x="116" y="118" width="90" height="114" rx="6" fill="#F0FDF4" stroke="#04783B" stroke-width="1.5" stroke-dasharray="4 2.5"/>
     <text x="161" y="170" text-anchor="middle" font-size="8.2" font-weight="700" fill="#04783B">4 Hızlı Asansör</text>
     <text x="161" y="183" text-anchor="middle" font-size="7.4" fill="#475569">Kuzey Çekirdek</text>
@@ -64,7 +63,6 @@
     <text x="295" y="170" text-anchor="middle" font-size="8.2" font-weight="700" fill="#04783B">4 Hızlı Asansör</text>
     <text x="295" y="183" text-anchor="middle" font-size="7.4" fill="#475569">Güney Çekirdek</text>
 
-    <!-- NATM Cavern (-54m / +32m rail) -->
     <rect x="86" y="232" width="286" height="52" rx="14" fill="#E8F5EE" stroke="#04783B" stroke-width="2.2" stroke-dasharray="5 3"/>
     <g>
     <rect x="98" y="240" width="32" height="15" rx="3" fill="#04783B"/>

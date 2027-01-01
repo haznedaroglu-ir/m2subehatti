@@ -11,9 +11,7 @@
   </defs>
   <rect x="1" y="1" width="418" height="333" rx="4" ry="4" fill="#F8F8F6"/>
   <g clip-path="url(#sign-clip-atlas-vadi)">
-    <!-- Official M2 Green top strip -->
     <rect x="0" y="0" width="420" height="16" fill="#059A4D"/>
-    <!-- Header: upper-left exit arrow, Çıkış / Exit, exit number boxes -->
     <path d="M18,28 L32.5,28 L37.5,33 L26.5,33 L39.8,46.3 L36.3,49.8 L23,36.5 L23,47.5 L18,42.5 Z" fill="#111827"/>
     <text x="50" y="51" font-size="26" font-weight="700" fill="#111827">Çıkış</text>
     <text x="50" y="73" font-size="16" font-weight="600" fill="#1F2937">Exit</text>
@@ -22,7 +20,6 @@
     <rect x="201" y="31" width="38" height="38" fill="none" stroke="#111827" stroke-width="2"/>
     <text x="220.0" y="58.5" text-anchor="middle" font-size="23" font-weight="700" fill="#111827">2</text>
     <line x1="0" y1="88" x2="420" y2="88" stroke="#111827" stroke-width="2.5"/>
-    <!-- Exit 1: Atlas Üniversitesi (with university icon) -->
     <rect x="18" y="101" width="26" height="26" fill="none" stroke="#111827" stroke-width="1.8"/>
     <text x="31" y="120" text-anchor="middle" font-size="16.5" font-weight="700" fill="#111827">1</text>
     <use href="#uni-icon" x="374" y="101" transform="translate(374,101) scale(0.42) translate(-374,-101)"/>
@@ -35,7 +32,6 @@
     <text x="58" y="192" font-size="15.5" font-weight="600" fill="#111827">-</text>
     <text x="70" y="192" font-size="15.5" font-weight="600" fill="#111827">Anadolu Caddesi</text>
     <line x1="0" y1="211" x2="420" y2="211" stroke="#111827" stroke-width="1.1"/>
-    <!-- Exit 2: İstinye Üniversitesi (with university icon) -->
     <rect x="18" y="223" width="26" height="26" fill="none" stroke="#111827" stroke-width="1.8"/>
     <text x="31" y="242" text-anchor="middle" font-size="16.5" font-weight="700" fill="#111827">2</text>
     <use href="#uni-icon" x="374" y="223" transform="translate(374,223) scale(0.42) translate(-374,-223)"/>
@@ -43,7 +39,6 @@
     <text x="70" y="242" font-size="15.5" font-weight="600" fill="#111827">İstinye Üniversitesi</text>
     <text x="58" y="266" font-size="15.5" font-weight="600" fill="#111827">-</text>
     <text x="70" y="266" font-size="15.5" font-weight="600" fill="#111827">Selçuklu Caddesi</text>
-    <!-- Self-identifying station footer -->
     <rect x="0" y="305" width="420" height="30" fill="#F1F5F9"/>
     <line x1="0" y1="305" x2="420" y2="305" stroke="#CBD5E1" stroke-width="1"/>
     <rect x="18" y="312" width="24" height="16" rx="3" fill="#04783B"/>

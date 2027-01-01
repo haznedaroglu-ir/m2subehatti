@@ -48,7 +48,6 @@
   <main class="workspace" id="main-content">
     <div id="map" class="map-canvas" role="application" aria-label="M2 Sanayi Mahallesi - Çırçır - Kirazlı OpenStreetMap haritası"></div>
 
-    <!-- Interactive 3D WebGL Map View (lazy-loaded on demand) -->
     <div id="map-3d-wrap" class="map-3d-wrap" hidden>
       <div id="map-3d" class="map-3d-canvas" role="application" aria-label="3D istasyon yapıları ve yeraltı X-Ray haritası"></div>
 
@@ -70,7 +69,6 @@
       </div>
     </div>
 
-    <!-- Loading & Error states (R-27) -->
     <div id="map-loading" class="status-banner status-banner--loading" role="status" aria-live="polite">
       <span class="loading-bar" aria-hidden="true"></span>
       <span data-i18n="loadingMap">Harita katmanları ve istasyon geometrisi yükleniyor...</span>
@@ -83,7 +81,6 @@
 
     <div id="export-status" class="status-banner status-banner--info" role="status" aria-live="polite" hidden></div>
 
-    <!-- Floating Left Controls: Basemap & Layer Toggles -->
     <section class="map-panel controls-panel" aria-label="Harita katmanları">
       <div class="panel-header-compact">
         <h2 class="panel-heading" data-i18n="layersTitle">Altlık ve Katmanlar</h2>
@@ -151,7 +148,6 @@
       </div>
     </section>
 
-    <!-- Floating Right Drawer: Station Detail, Structure Cutaway & Zoomed Profiles -->
     <aside id="inspector-drawer" class="map-panel inspector-drawer" aria-label="İstasyon ve mühendislik bilgisi">
       <div class="drawer-tabs" role="tablist" aria-label="Bilgi görünümü">
         <button type="button" role="tab" id="tab-station" class="drawer-tab is-active" aria-selected="true" aria-controls="panel-station" data-i18n="tabStation">İstasyon</button>
@@ -172,7 +168,6 @@
     </button>
   </main>
 
-  <!-- Centered Lightbox Modal for Expanded Station Cross-Section -->
   <div id="structure-modal" class="structure-modal" role="dialog" aria-modal="true" aria-labelledby="structure-modal-title" hidden>
     <div class="structure-modal-backdrop" data-close-structure-modal></div>
     <div class="structure-modal-dialog">
@@ -189,7 +184,6 @@
     </div>
   </div>
 
-  <!-- Full-Width Toggleable Interactive 14-Station Elevation Graph Dock -->
   <section id="elevation-dock" class="elevation-dock" aria-label="Tam hat yükseklik grafiği" hidden>
     <div class="elev-dock-header">
       <div class="elev-dock-title-group">
@@ -208,7 +202,6 @@
     <div id="elev-dock-body" class="elev-dock-body"></div>
   </section>
 
-  <!-- Bottom Metro İstanbul In-Train Linear Strip Diagram (14 stations: solid İBB + dashed Vision) -->
   <nav id="station-strip" class="strip-bar" aria-label="M2 Sanayi Mahallesi - Çırçır - Kirazlı istasyon şeması">
     <div class="strip-inner">
       <div class="strip-badge-col">

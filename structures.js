@@ -1,10 +1,3 @@
-/* Station Structural Cross-Sections (14 / 14 Complete: 6 Existing/Interchange + 8 Fictional Concepts)
- * Verified existing data: Turkish Wikipedia station tables, İBB Open Data / raylisistem.github.io,
- * OSM Overpass exit nodes, and Oct 14, 2026 flood elevations from geometry.json.
- * Unpublished built depths (Sanayi M2, Seyrantepe M2, Kirazlı M1B) are explicitly marked with ~.
- * All 8 new intermediate station designs are explicitly marked as Concept (isConcept: true).
- */
-
 export const STRUCTURE_STATION_IDS = [
   'sanayi',
   'seyrantepe',
@@ -470,7 +463,6 @@ function buildSanayiSvg(lang) {
     ${exitPortal(150, 62, tr ? 'Kuzey Girişi' : 'North Exit')}
     ${exitPortal(340, 62, tr ? 'Güney Girişi' : 'South Exit')}
 
-    <!-- Cut-and-cover concourse envelope -->
     <rect x="92" y="88" width="126" height="36" rx="4" fill="#FFFFFF" stroke="#0E1E36" stroke-width="1.6"/>
     <text x="155" y="104" text-anchor="middle" font-size="9.5" font-weight="700" fill="#0E1E36">${tr ? 'Kuzey Bilet Holü' : 'North Ticket Hall'}</text>
     <text x="155" y="117" text-anchor="middle" font-size="8" fill="#475569">${tr ? 'Aç-Kapa · 3 YM' : 'Cut-and-cover · 3 esc.'}</text>
@@ -482,7 +474,6 @@ function buildSanayiSvg(lang) {
     ${shaftConnector(150, 62, 88, 'esc')}
     ${shaftConnector(340, 62, 88, 'esc')}
 
-    <!-- B2 Transfer Mezzanine -->
     <rect x="92" y="146" width="318" height="38" rx="4" fill="#FFFFFF" stroke="#0E1E36" stroke-width="1.6"/>
     <text x="251" y="163" text-anchor="middle" font-size="10" font-weight="700" fill="#0E1E36">${tr ? 'B2 Aktarma Katı (Ana Hat &lt;-&gt; Şube)' : 'B2 Transfer Mezzanine (Mainline &lt;-&gt; Branch)'}</text>
     <text x="251" y="176" text-anchor="middle" font-size="8.2" fill="#475569">${tr ? '20 yürüyen merdiven · 3 asansör peron bağlantısı' : '20 escalators · 3 elevators to platforms'}</text>
@@ -490,13 +481,11 @@ function buildSanayiSvg(lang) {
     ${shaftConnector(155, 124, 146, 'esc')}
     ${shaftConnector(342, 124, 146, 'esc')}
 
-    <!-- Vertical cores from B2 to B3 -->
     ${shaftConnector(165, 184, 212, 'esc')}
     ${shaftConnector(205, 184, 212, 'lift')}
     ${shaftConnector(345, 184, 212, 'esc')}
     ${shaftConnector(375, 184, 212, 'lift')}
 
-    <!-- B3 NATM Caverns: Mainline Island (2 tracks) + Branch Side (1 track) -->
     <rect x="86" y="212" width="186" height="62" rx="14" fill="#E8F5EE" stroke="#059A4D" stroke-width="2.2"/>
     ${linePill(98, 222, 'M2', '#04783B')}
     <text x="138" y="233" font-size="9.5" font-weight="700" fill="#0E1E36">${tr ? 'Ana Hat (NATM)' : 'Mainline (NATM)'}</text>
@@ -517,7 +506,6 @@ function buildSeyrantepeSvg(lang) {
   const tr = lang === 'tr';
   return `<svg viewBox="0 0 460 326" width="460" height="326" role="img" aria-label="${tr ? 'Seyrantepe M2 ve F3 istasyon yapı kesiti' : 'Seyrantepe M2 and F3 station cross-section'}">
     <rect x="0" y="0" width="460" height="326" fill="#F8FAFC"/>
-    <!-- Sloping terrain dropping from Seyrantepe hill (left) down to TEM O-2 & Stadium/F3 (right) -->
     <path d="M0,56 L220,56 L268,148 L460,148 L460,326 L0,326 Z" fill="#EDF2F7"/>
     <path d="M0,56 L220,56 L268,148 L460,148" fill="none" stroke="#64748B" stroke-width="2"/>
 
@@ -531,18 +519,15 @@ function buildSeyrantepeSvg(lang) {
     ${exitPortal(104, 56, tr ? 'Polis Lojm.' : 'Polis Lojm.')}
     ${exitPortal(182, 56, 'Seyrantepe')}
 
-    <!-- TEM O-2 Highway deck & Stadium/F3 -->
     <rect x="272" y="138" width="66" height="12" rx="2" fill="#334155"/>
     <text x="305" y="133" text-anchor="middle" font-size="8.4" font-weight="700" fill="#334155">TEM (O-2)</text>
 
-    <!-- F3 Viaduct/Stadium Complex on right -->
     <rect x="352" y="96" width="96" height="52" rx="4" fill="#F3F1E8" stroke="#5F5A45" stroke-width="1.8"/>
     ${linePill(360, 103, 'F3', '#5F5A45', '#FFFFFF', 26)}
     <text x="392" y="114" font-size="8.8" font-weight="700" fill="#0E1E36">${tr ? 'Viyadük' : 'Viaduct'}</text>
     <text x="400" y="129" text-anchor="middle" font-size="8" fill="#0E1E36">${tr ? '2 Kenar · 1 Ray' : '2 Side · 1 Track'}</text>
     <text x="400" y="141" text-anchor="middle" font-size="7.6" fill="#475569">${tr ? 'Ali Sami Yen Stadyumu' : 'Ali Sami Yen Stadium'}</text>
 
-    <!-- B1 Mezzanine + B2 Ticket Hall -->
     <rect x="74" y="80" width="136" height="28" rx="4" fill="#FFFFFF" stroke="#0E1E36" stroke-width="1.4"/>
     <text x="142" y="98" text-anchor="middle" font-size="8.8" font-weight="600" fill="#0E1E36">${tr ? 'B1 Arakat' : 'B1 Mezzanine'}</text>
 
@@ -555,13 +540,11 @@ function buildSeyrantepeSvg(lang) {
     ${shaftConnector(122, 146, 160, 'esc')}
     ${shaftConnector(162, 146, 160, 'lift')}
 
-    <!-- B3 M2 Island Platform (NATM + PAKS) -->
     <rect x="66" y="160" width="160" height="50" rx="12" fill="#E8F5EE" stroke="#059A4D" stroke-width="2.2"/>
     ${linePill(76, 168, 'M2', '#04783B')}
     <text x="115" y="179" font-size="9.2" font-weight="700" fill="#0E1E36">${tr ? 'Ada Peronu · PAKS' : 'Island · PSDs'}</text>
     <text x="146" y="196" text-anchor="middle" font-size="8" fill="#475569">${tr ? '2 Ray · NATM · Depo bağlantısı' : '2 Tracks · NATM · Depot link'}</text>
 
-    <!-- Lower Inverted Entry: B4 Mezzanine -> B5 Ticket Hall -> TEM O-2 Underpass -> Stadium/F3 -->
     ${shaftConnector(122, 210, 224, 'esc')}
     ${shaftConnector(162, 210, 224, 'lift')}
 
@@ -574,11 +557,9 @@ function buildSeyrantepeSvg(lang) {
     <text x="149" y="275" text-anchor="middle" font-size="8.8" font-weight="700" fill="#0E1E36">${tr ? 'B5 Alt Bilet Holü' : 'B5 Lower Ticket Hall'}</text>
     <text x="149" y="287" text-anchor="middle" font-size="7.6" fill="#475569">${tr ? 'Peronun 2 kat altında' : '2 levels below platform'}</text>
 
-    <!-- 150m Pedestrian Tunnels passing ~7m below TEM O-2 -->
     <rect x="224" y="266" width="162" height="22" rx="3" fill="#FFFBEB" stroke="#92400E" stroke-width="1.5"/>
     <text x="305" y="280" text-anchor="middle" font-size="8" font-weight="700" fill="#78350F">${tr ? '3 Yaya Tüneli (~150m · O-2 -7m)' : '3 Ped. Tunnels (~150m · -7m O-2)'}</text>
 
-    <!-- Connector up from tunnel to Stadium / F3 -->
     <path d="M386,277 L400,277 L400,148" fill="none" stroke="#5F5A45" stroke-width="2" stroke-dasharray="3 2"/>
     <circle cx="400" cy="148" r="3" fill="#5F5A45"/>
 
@@ -590,11 +571,8 @@ function buildAlibeykoySvg(lang) {
   const tr = lang === 'tr';
   return `<svg viewBox="0 0 460 326" width="460" height="326" role="img" aria-label="${tr ? 'Alibeyköy Cep Otogarı T5 ve planlanan M2 taşkın korumalı kesit' : 'Alibeyköy Cep Otogarı T5 and planned flood-safe M2 cross-section'}">
     <rect x="0" y="0" width="460" height="326" fill="#F8FAFC"/>
-    <!-- Terrain: Alibeyköy Stream (+4m) on left, T5/Otogar (+7m) middle-left, East Hill (+15m) on right -->
     <path d="M0,126 L56,126 L72,142 L116,142 L130,126 L262,126 L300,82 L460,82 L460,326 L0,326 Z" fill="#EDF2F7"/>
-    <!-- Stream normal water -->
     <path d="M62,132 L124,132 L116,142 L72,142 Z" fill="#93C5FD"/>
-    <!-- Oct 14 2026 Flood Surge Level (~+10m across flat) -->
     <rect x="56" y="110" width="218" height="16" fill="#BFDBFE" opacity="0.52"/>
     <line x1="56" y1="110" x2="274" y2="110" stroke="#DC2626" stroke-width="1.3" stroke-dasharray="4 2.5"/>
     <text x="142" y="105" text-anchor="middle" font-size="7.6" font-weight="700" fill="#991B1B">${tr ? '14 Ekim 2026 sel kotu (T5 / Otogar)' : 'Oct 14, 2026 flood level (T5 / Bus yard)'}</text>
@@ -606,26 +584,21 @@ function buildAlibeykoySvg(lang) {
     ${levelGuide(194, 'B1', '', 50, 446)}
     ${levelGuide(268, 'B3', '-29m', 50, 446)}
 
-    <!-- Stream label -->
     <text x="94" y="154" text-anchor="middle" font-size="8" font-weight="700" fill="#1D4ED8">${tr ? 'Alibeyköy Deresi (+4m)' : 'Alibeyköy Stream (+4m)'}</text>
 
-    <!-- Existing T5 at-grade stop (+7m) -->
     <rect x="148" y="114" width="102" height="22" rx="3" fill="#EFEBF9" stroke="#62589C" stroke-width="1.8"/>
     ${linePill(154, 117.5, 'T5', '#62589C', '#FFFFFF', 26)}
     <text x="186" y="128" font-size="8.4" font-weight="700" fill="#0E1E36">${tr ? 'Hemzemin (0m)' : 'At-grade (0m)'}</text>
     <text x="199" y="148" text-anchor="middle" font-size="7.6" fill="#475569">${tr ? 'Otogar · Atatürk Cd. (2 kenar)' : 'Otogar · Atatürk Cd. (2 side)'}</text>
 
-    <!-- Passive Flood-Safe Elevated Skybridge (+14-15m) -->
     <path d="M242,114 L242,78 L314,78" fill="none" stroke="#04783B" stroke-width="4" stroke-linejoin="round"/>
     <path d="M242,114 L242,78 L314,78" fill="none" stroke="#FFFFFF" stroke-width="1.4" stroke-dasharray="4 3" stroke-linejoin="round"/>
     <rect x="206" y="60" width="102" height="14" rx="3" fill="#E8F5EE" stroke="#04783B" stroke-width="0.9"/>
     <text x="257" y="70" text-anchor="middle" font-size="7.8" font-weight="700" fill="#04783B">${tr ? 'Pasif Üst Geçit (+15m)' : 'Passive Skybridge (+15m)'}</text>
 
-    <!-- East Hill Main Entry & Flood-Safe Shaft (+15m) -->
     ${exitPortal(364, 82, tr ? 'M2 Doğu Yamacı (+15m)' : 'M2 East Hill (+15m)')}
     <text x="418" y="76" text-anchor="middle" font-size="7.4" font-weight="600" fill="#04783B">${tr ? 'Baca/Jeneratör' : 'Vents/Gen.'}</text>
 
-    <!-- Diaphragm-wall cut-and-cover M2 box (dashed project outline) -->
     <rect x="308" y="88" width="124" height="202" rx="5" fill="#F0FDF4" fill-opacity="0.72" stroke="#04783B" stroke-width="1.8" stroke-dasharray="5 3"/>
 
     <rect x="318" y="176" width="104" height="32" rx="4" fill="#FFFFFF" stroke="#04783B" stroke-width="1.3" stroke-dasharray="4 2"/>
@@ -636,13 +609,11 @@ function buildAlibeykoySvg(lang) {
     ${shaftConnector(348, 208, 240, 'esc')}
     ${shaftConnector(392, 208, 240, 'lift')}
 
-    <!-- Planned M2 Platform (-14m rail / -29m depth) -->
     <rect x="316" y="240" width="108" height="44" rx="10" fill="#E8F5EE" stroke="#04783B" stroke-width="2" stroke-dasharray="5 3"/>
     ${linePill(324, 247, 'M2', '#04783B')}
     <text x="362" y="258" font-size="8.5" font-weight="700" fill="#0E1E36">${tr ? 'Proje (-29m)' : 'Proj. (-29m)'}</text>
     <text x="370" y="274" text-anchor="middle" font-size="7.8" fill="#475569">${tr ? '-14m ray · 19m dere örtüsü' : '-14m rail · 19m cover'}</text>
 
-    <!-- Deep TBM tube continuing under stream at -15m rail -->
     <path d="M316,266 L94,270 L54,264" fill="none" stroke="#059A4D" stroke-width="3" stroke-dasharray="5 3"/>
     <text x="180" y="286" text-anchor="middle" font-size="7.8" font-weight="600" fill="#04783B">${tr ? 'TBM Tüneli: -15m ray kotu (en alçak nokta · pompa haznesi)' : 'TBM Tunnel: -15m rail (corridor sump · pump cavern)'}</text>
 
@@ -667,7 +638,6 @@ function buildCircirSvg(lang) {
     ${exitPortal(228, 58, tr ? '2: İtfaiye' : '2: Fire Station')}
     ${exitPortal(360, 58, tr ? '3: Atatürk Blv.' : '3: Atatürk Blvd.')}
 
-    <!-- Shared M7 & M2 B1 Entrance & Ticket Hall (Same Floor) -->
     <rect x="82" y="82" width="322" height="34" rx="4" fill="#FFFFFF" stroke="#0E1E36" stroke-width="1.6"/>
     <text x="243" y="97" text-anchor="middle" font-size="9.3" font-weight="700" fill="#0E1E36">${tr ? 'M7 &amp; M2 Ortak B1 Giriş ve Bilet Holü (Aynı Kat)' : 'Shared M7 &amp; M2 B1 Entry &amp; Ticket Hall (Same Floor)'}</text>
     <text x="243" y="109" text-anchor="middle" font-size="7.7" fill="#475569">${tr ? 'Aynı 3 çıkış · Giriş 1-2: 2x2 As. · Giriş 3: 3 As. · 14 YM, 9 As.' : 'Same 3 exits · Exits 1-2: 2x2 Lifts · Exit 3: 3 Lifts · 14 esc., 9 lifts'}</text>
@@ -676,7 +646,6 @@ function buildCircirSvg(lang) {
     ${shaftConnector(228, 58, 82, 'esc')}
     ${shaftConnector(360, 58, 82, 'esc')}
 
-    <!-- M7 B2 & B3 Mezzanines -->
     <rect x="98" y="130" width="234" height="24" rx="4" fill="#FFFFFF" stroke="#0E1E36" stroke-width="1.4"/>
     <text x="215" y="146" text-anchor="middle" font-size="8.6" font-weight="600" fill="#0E1E36">${tr ? 'M7 B2 &amp; B3 Arakatlar' : 'M7 B2 &amp; B3 Mezzanines'}</text>
 
@@ -685,19 +654,16 @@ function buildCircirSvg(lang) {
     ${shaftConnector(156, 154, 168, 'esc')}
     ${shaftConnector(274, 154, 168, 'lift')}
 
-    <!-- Existing M7 B4 Platform (29 m verified) -->
     <rect x="88" y="168" width="256" height="48" rx="12" fill="#FCE7F3" stroke="#C95B86" stroke-width="2.2"/>
     ${linePill(100, 176, 'M7', '#F490B3', '#0E1E36')}
     <text x="140" y="187" font-size="9.5" font-weight="700" fill="#0E1E36">${tr ? 'Mevcut Peron · 29 m (doğrulanmış)' : 'Existing Platform · 29 m (verified)'}</text>
     <text x="216" y="204" text-anchor="middle" font-size="8" fill="#475569">${tr ? '1 Ada Peronu · 2 Ray · PAKS · 12.464 m² (Tünel)' : '1 Island · 2 Tracks · PSDs · 12,464 m² (Tunnel)'}</text>
 
-    <!-- High-Speed Transfer Core from shared B1 directly down to M2 (-62 m) -->
     <rect x="356" y="116" width="44" height="132" rx="4" fill="#F0FDF4" stroke="#04783B" stroke-width="1.6" stroke-dasharray="4 2.5"/>
     <text x="378" y="176" text-anchor="middle" font-size="8" font-weight="700" fill="#04783B">${tr ? 'M2 Şaftı' : 'M2 Shaft'}</text>
     <text x="378" y="188" text-anchor="middle" font-size="7.5" fill="#04783B">${tr ? 'B1 -&gt; M2' : 'B1 -&gt; M2'}</text>
     <text x="378" y="200" text-anchor="middle" font-size="7.5" fill="#475569">33 m</text>
 
-    <!-- Planned M2 Cavern (-62 m / +22 m rail) -->
     <rect x="116" y="248" width="292" height="50" rx="13" fill="#E8F5EE" stroke="#04783B" stroke-width="2.2" stroke-dasharray="5 3"/>
     ${linePill(128, 256, 'M2', '#04783B')}
     <text x="168" y="267" font-size="9.5" font-weight="700" fill="#0E1E36">${tr ? 'Planlanan M2 Kavernası · -62 m' : 'Planned M2 Cavern · -62 m'}</text>
@@ -721,13 +687,11 @@ function buildBosnaSvg(lang) {
     ${exitPortal(106, 72, tr ? '1: Eski Edirne Asf.' : '1: Eski Edirne Asf.')}
     ${exitPortal(374, 72, tr ? '3: Şht. Kamil Balkan' : '3: Şht. Kamil Balkan')}
 
-    <!-- Existing T4 at-grade median platform (Exit 2) -->
     <rect x="164" y="48" width="152" height="24" rx="3" fill="#FFF0E1" stroke="#D4600A" stroke-width="2"/>
     ${linePill(172, 52.5, 'T4', '#F47920', '#0E1E36', 26)}
     <text x="204" y="63" font-size="8.6" font-weight="700" fill="#0E1E36">${tr ? '2: Hemzemin (0m)' : '2: At-grade (0m)'}</text>
     <text x="240" y="41" text-anchor="middle" font-size="8" fill="#475569">${tr ? 'Orta Refüj · 1 Ada Peronu · 2 Ray' : 'Street Median · 1 Island · 2 Tracks'}</text>
 
-    <!-- Planned B1 Transfer Underpass / Concourse -->
     <rect x="92" y="114" width="298" height="36" rx="4" fill="#FFFFFF" stroke="#04783B" stroke-width="1.6" stroke-dasharray="5 3"/>
     <text x="241" y="130" text-anchor="middle" font-size="9.2" font-weight="700" fill="#0E1E36">${tr ? 'B1 Ortak Bilet Holü &amp; T4 Aktarma Altgeçidi (Vizyon)' : 'B1 Shared Concourse &amp; T4 Transfer Underpass (Vision)'}</text>
     <text x="241" y="143" text-anchor="middle" font-size="7.8" fill="#475569">${tr ? 'Çıkış 1 &amp; 3 + Çıkış 2 (T4) orta refüj erişimi' : 'Exits 1 &amp; 3 + Exit 2 (T4) median access'}</text>
@@ -736,12 +700,10 @@ function buildBosnaSvg(lang) {
     ${shaftConnector(240, 72, 114, 'esc')}
     ${shaftConnector(374, 72, 114, 'esc')}
 
-    <!-- Vertical shaft to -43m M2 Vision cavern -->
     <rect x="208" y="150" width="66" height="60" rx="3" fill="#F0FDF4" stroke="#04783B" stroke-width="1.4" stroke-dasharray="4 2.5"/>
     <text x="241" y="177" text-anchor="middle" font-size="8" font-weight="700" fill="#04783B">${tr ? 'Asansör / YM' : 'Lifts / Esc.'}</text>
     <text x="241" y="190" text-anchor="middle" font-size="7.6" fill="#475569">-43 m</text>
 
-    <!-- Vision M2 Cavern (-43m / +72m rail) -->
     <rect x="108" y="210" width="266" height="54" rx="13" fill="#E8F5EE" stroke="#04783B" stroke-width="2.2" stroke-dasharray="5 3"/>
     ${linePill(120, 219, 'M2', '#04783B')}
     <text x="160" y="230" font-size="9.5" font-weight="700" fill="#0E1E36">${tr ? 'Vizyon M2 İstasyonu · -43 m' : 'Vision M2 Station · -43 m'}</text>
@@ -769,11 +731,9 @@ function buildKirazliSvg(lang) {
     ${exitPortal(316, 60, '4: Mevlana')}
     ${exitPortal(392, 60, tr ? '5: K. Karabekir' : '5: K. Karabekir')}
 
-    <!-- Daylight Skylights (galeri boşluğu) -->
     <polygon points="140,60 156,60 162,84 134,84" fill="#FEF9C3" opacity="0.75"/>
     <polygon points="300,60 316,60 322,84 294,84" fill="#FEF9C3" opacity="0.75"/>
 
-    <!-- Shared B1 Concourse with Skylights & Underpass -->
     <rect x="68" y="84" width="376" height="38" rx="4" fill="#FFFFFF" stroke="#0E1E36" stroke-width="1.6"/>
     <text x="256" y="100" text-anchor="middle" font-size="9.4" font-weight="700" fill="#0E1E36">${tr ? 'Ortak B1 Bilet Holleri &amp; Altgeçit (2 Gün Işığı Galerisi)' : 'Shared B1 Concourse &amp; Underpass (2 Daylight Skylights)'}</text>
     <text x="256" y="113" text-anchor="middle" font-size="7.8" fill="#475569">${tr ? '5 mevcut çıkış tüm hatlara ortak · M3: 12 YM, 3 As. · M1B: 12 YM, 2 As.' : 'All 5 existing exits shared · M3: 12 esc., 3 lifts · M1B: 12 esc., 2 lifts'}</text>
@@ -782,25 +742,20 @@ function buildKirazliSvg(lang) {
     ${shaftConnector(244, 60, 84, 'esc')}
     ${shaftConnector(392, 60, 84, 'esc')}
 
-    <!-- B2 Level: M1B Mezzanine (left) + Existing M3 (22m, center) + Same-Floor M2 Entrance & Gate (right!) -->
     <rect x="68" y="148" width="96" height="44" rx="4" fill="#FFFFFF" stroke="#C8102E" stroke-width="1.5"/>
     <text x="116" y="166" text-anchor="middle" font-size="8.4" font-weight="700" fill="#0E1E36">${tr ? 'M1B Arakat' : 'M1B Mezz.'}</text>
     <text x="116" y="179" text-anchor="middle" font-size="7.4" fill="#475569">${tr ? 'Ücretsiz geçiş' : 'Free transfer'}</text>
 
-    <!-- Free transfer bridge at B2 -->
     <line x1="164" y1="170" x2="182" y2="170" stroke="#0E1E36" stroke-width="2.5"/>
 
-    <!-- Existing M3 Platform at B2 (22 m verified) -->
     <rect x="182" y="144" width="134" height="52" rx="8" fill="#E0F4FC" stroke="#0086B3" stroke-width="2.2"/>
     ${linePill(190, 152, 'M3', '#00A9E0', '#0E1E36', 28)}
     <text x="223" y="163" font-size="8.6" font-weight="700" fill="#0E1E36">${tr ? '22 m (B2)' : '22 m (B2)'}</text>
     <text x="249" y="179" text-anchor="middle" font-size="7.7" fill="#0E1E36">${tr ? 'Aç-Kapa · 1 Ada · 2 Ray' : 'Cut-and-cover · 1 Island'}</text>
     <text x="249" y="190" text-anchor="middle" font-size="7.3" fill="#475569">${tr ? 'M2 ile aynı giriş katı' : 'Same entry floor as M2'}</text>
 
-    <!-- Priority Same-Floor M3 <-> M2 Horizontal Transfer Corridor on B2! -->
     <line x1="316" y1="170" x2="334" y2="170" stroke="#04783B" stroke-width="4"/>
 
-    <!-- M2 Entry & Transfer Concourse directly on M3's B2 Floor -->
     <rect x="334" y="144" width="110" height="52" rx="5" fill="#F0FDF4" stroke="#04783B" stroke-width="1.8" stroke-dasharray="4 2"/>
     <text x="389" y="162" text-anchor="middle" font-size="8.4" font-weight="700" fill="#04783B">${tr ? 'M2 Giriş Holü' : 'M2 Entry Hall'}</text>
     <text x="389" y="175" text-anchor="middle" font-size="7.5" font-weight="700" fill="#0E1E36">${tr ? 'M3 ile Aynı B2 Katı' : 'Same B2 Floor as M3'}</text>
@@ -810,7 +765,6 @@ function buildKirazliSvg(lang) {
     ${shaftConnector(249, 122, 144, 'esc')}
     ${shaftConnector(389, 122, 144, 'esc')}
 
-    <!-- B3 Level: Existing M1B Platform (left-center, ~28 m) + M2 Platform (-27 m, right) -->
     ${shaftConnector(116, 192, 224, 'esc')}
     ${shaftConnector(146, 192, 224, 'lift')}
     ${shaftConnector(374, 196, 224, 'esc')}
@@ -846,7 +800,6 @@ function buildAtlasVadiSvg(lang) {
     <rect x="0" y="0" width="460" height="336" fill="#F8FAFC"/>
     ${conceptBadge(lang, 374, 8)}
 
-    <!-- Valley floor, Cendere/Selçuklu roadbeds, Kağıthane Stream & slopes -->
     <path d="M0,214 L70,214 L92,238 L186,238 L200,258 L260,258 L274,238 L368,238 L390,214 L460,214 L460,336 L0,336 Z" fill="#EDF2F7"/>
     <path d="M193,246 L267,246 L260,258 L200,258 Z" fill="#93C5FD"/>
     <rect x="92" y="224" width="276" height="14" fill="#BFDBFE" opacity="0.46"/>
@@ -858,37 +811,28 @@ function buildAtlasVadiSvg(lang) {
     ${levelGuide(122, 'M2', '+28m', 46, 448)}
     ${levelGuide(258, 'D', '+9.5m', 46, 300)}
 
-    <!-- Flanking O-2 Highway Bridges (sitting slightly ABOVE the sandwiched M2 viaduct) -->
-    <!-- South: Main O-2 Dual Viaduct -->
     <rect x="44" y="66" width="84" height="18" rx="2" fill="#CBD5E1" stroke="#475569" stroke-width="1.5"/>
     <rect x="60" y="84" width="12" height="146" fill="#94A3B8" stroke="#475569" stroke-width="1.1"/>
     <rect x="92" y="84" width="12" height="154" fill="#94A3B8" stroke="#475569" stroke-width="1.1"/>
     <text x="86" y="78" text-anchor="middle" font-size="7.8" font-weight="700" fill="#0E1E36">${tr ? 'O-2 Ana Köprü' : 'Main O-2 Bridge'}</text>
 
-    <!-- North: O-2 Collector / Ramp Bridge -->
     <rect x="332" y="72" width="100" height="16" rx="2" fill="#CBD5E1" stroke="#475569" stroke-width="1.5"/>
     <rect x="375" y="88" width="14" height="136" fill="#94A3B8" stroke="#475569" stroke-width="1.1"/>
     <text x="382" y="83" text-anchor="middle" font-size="7.8" font-weight="700" fill="#0E1E36">${tr ? 'O-2 Yan Köprü' : 'O-2 Ramp Bridge'}</text>
 
-    <!-- Straddle Bent (Portal Pier) straddling Cendere Cd. & Kağıthane Stream -->
-    <!-- Outer portal legs + deep bored piles -->
     <rect x="134" y="138" width="16" height="122" rx="2" fill="#B45309" fill-opacity="0.22" stroke="#92400E" stroke-width="1.8"/>
     <rect x="310" y="138" width="16" height="122" rx="2" fill="#B45309" fill-opacity="0.22" stroke="#92400E" stroke-width="1.8"/>
-    <!-- Heavy horizontal bent cap (portal crossbeam) -->
     <rect x="130" y="130" width="200" height="14" rx="2" fill="#FEF3C7" stroke="#92400E" stroke-width="2"/>
     <text x="230" y="140" text-anchor="middle" font-size="7.4" font-weight="700" fill="#78350F">${tr ? 'PORTAL AYAK BAŞLIK KİRİŞİ (STRADDLE BENT)' : 'STRADDLE BENT CAP (PORTAL PIER)'}</text>
 
-    <!-- M2 Metro Box Girder Deck (+28 m rail, sandwiched slightly below O-2) -->
     <rect x="158" y="114" width="144" height="16" rx="2" fill="#FFFFFF" stroke="#04783B" stroke-width="2"/>
     <line x1="162" y1="122" x2="298" y2="122" stroke="#059A4D" stroke-width="3.6"/>
 
-    <!-- Glass & Steel M2 Platform Canopy -->
     <path d="M164,114 L176,76 Q230,64 284,76 L296,114 Z" fill="#E8F5EE" fill-opacity="0.92" stroke="#04783B" stroke-width="2" stroke-dasharray="5 3"/>
     ${linePill(175, 82, 'M2', '#04783B')}
     <text x="213" y="93" font-size="8.4" font-weight="700" fill="#0E1E36">${tr ? 'Ada Peronu (+28m)' : 'Island Platform (+28m)'}</text>
     <text x="230" y="106" text-anchor="middle" font-size="7.2" fill="#475569">${tr ? '2 Ray · PAKS · 315 m viyadük ortası' : '2 Tracks · PSDs · Midpoint of 315 m span'}</text>
 
-    <!-- Exits 1 & 2 Callouts (Atlas & İstinye Universities) -->
     <rect x="14" y="168" width="106" height="32" rx="4" fill="#FFFFFF" stroke="#04783B" stroke-width="1.3" stroke-dasharray="4 2"/>
     <text x="67" y="181" text-anchor="middle" font-size="7.5" font-weight="700" fill="#0E1E36">${tr ? '1: Atlas Üni. / Anadolu Cd.' : '1: Atlas Uni. / Anadolu St.'}</text>
     <text x="67" y="193" text-anchor="middle" font-size="6.9" fill="#475569">${tr ? 'Batı yaya &amp; asansör kulesi' : 'SW walkway &amp; lift core'}</text>
@@ -897,7 +841,6 @@ function buildAtlasVadiSvg(lang) {
     <text x="393" y="181" text-anchor="middle" font-size="7.5" font-weight="700" fill="#0E1E36">${tr ? '2: İstinye Üni. / Selçuklu' : '2: İstinye Uni. / Selçuklu'}</text>
     <text x="393" y="193" text-anchor="middle" font-size="6.9" fill="#475569">${tr ? 'Kuzey yaya &amp; asansör kulesi' : 'North walkway &amp; lift core'}</text>
 
-    <!-- Clearance & Stream Annotations -->
     <text x="230" y="166" text-anchor="middle" font-size="7.5" font-weight="700" fill="#92400E">${tr ? 'Cadde &amp; dere üstünde orta ayaksız portal açıklık' : 'Obstacle-free portal span over street &amp; stream'}</text>
     <text x="142" y="274" text-anchor="middle" font-size="6.8" font-weight="600" fill="#78350F">${tr ? 'Fore kazık' : 'Bored piles'}</text>
     <text x="318" y="274" text-anchor="middle" font-size="6.8" font-weight="600" fill="#78350F">${tr ? 'Fore kazık' : 'Bored piles'}</text>
@@ -923,7 +866,6 @@ function buildHamidiyeSvg(lang) {
     ${exitPortal(142, 60, tr ? 'Girne Cd.' : 'Girne St.')}
     ${exitPortal(302, 60, tr ? 'Hamidiye Mh.' : 'Hamidiye Mh.')}
 
-    <!-- B1 Cut-and-Cover Ticket Hall -->
     <rect x="96" y="84" width="256" height="34" rx="4" fill="#FFFFFF" stroke="#04783B" stroke-width="1.6" stroke-dasharray="5 3"/>
     <text x="224" y="99" text-anchor="middle" font-size="9.2" font-weight="700" fill="#0E1E36">${tr ? 'B1 Bilet Holü (Aç-Kapa · Cam Kanopi)' : 'B1 Ticket Hall (Cut-and-cover · Glass Canopy)'}</text>
     <text x="224" y="111" text-anchor="middle" font-size="7.7" fill="#475569">${tr ? 'Girne Cd. &amp; Anadolu Cd. bağlantı holü' : 'Girne St. &amp; Anadolu St. link concourse'}</text>
@@ -931,7 +873,6 @@ function buildHamidiyeSvg(lang) {
     ${shaftConnector(142, 60, 84, 'esc')}
     ${shaftConnector(302, 60, 84, 'esc')}
 
-    <!-- Elliptical Deep Shaft with Dual High-Speed Lift Cores -->
     <rect x="132" y="118" width="184" height="114" rx="12" fill="#F0FDF4" stroke="#04783B" stroke-width="1.6" stroke-dasharray="5 3"/>
     <rect x="150" y="132" width="54" height="86" rx="4" fill="#FFFFFF" stroke="#04783B" stroke-width="1.2"/>
     <text x="177" y="170" text-anchor="middle" font-size="8" font-weight="700" fill="#04783B">${tr ? '3 Hızlı' : '3 Express'}</text>
@@ -945,7 +886,6 @@ function buildHamidiyeSvg(lang) {
     <text x="224" y="179" text-anchor="middle" font-size="7.4" font-weight="600" fill="#475569">${tr ? 'Şaft' : 'Shaft'}</text>
     <text x="224" y="191" text-anchor="middle" font-size="7.2" fill="#475569">-51 m</text>
 
-    <!-- Deep NATM Cavern (-51m / +58m rail) -->
     <rect x="92" y="232" width="268" height="52" rx="14" fill="#E8F5EE" stroke="#04783B" stroke-width="2.2" stroke-dasharray="5 3"/>
     ${linePill(104, 240, 'M2', '#04783B')}
     <text x="144" y="251" font-size="9.4" font-weight="700" fill="#0E1E36">${tr ? 'NATM Ada Peronu · -51 m' : 'NATM Island Platform · -51 m'}</text>
@@ -978,7 +918,6 @@ function buildSularIdaresiSvg(lang) {
     ${shaftConnector(126, 60, 84, 'esc')}
     ${shaftConnector(316, 60, 84, 'esc')}
 
-    <!-- Twin 4+4 High-Speed Lift Shafts -->
     <rect x="116" y="118" width="90" height="114" rx="6" fill="#F0FDF4" stroke="#04783B" stroke-width="1.5" stroke-dasharray="4 2.5"/>
     <text x="161" y="170" text-anchor="middle" font-size="8.2" font-weight="700" fill="#04783B">${tr ? '4 Hızlı Asansör' : '4 Express Lifts'}</text>
     <text x="161" y="183" text-anchor="middle" font-size="7.4" fill="#475569">${tr ? 'Kuzey Çekirdek' : 'North Core'}</text>
@@ -987,7 +926,6 @@ function buildSularIdaresiSvg(lang) {
     <text x="295" y="170" text-anchor="middle" font-size="8.2" font-weight="700" fill="#04783B">${tr ? '4 Hızlı Asansör' : '4 Express Lifts'}</text>
     <text x="295" y="183" text-anchor="middle" font-size="7.4" fill="#475569">${tr ? 'Güney Çekirdek' : 'South Core'}</text>
 
-    <!-- NATM Cavern (-54m / +32m rail) -->
     <rect x="86" y="232" width="286" height="52" rx="14" fill="#E8F5EE" stroke="#04783B" stroke-width="2.2" stroke-dasharray="5 3"/>
     ${linePill(98, 240, 'M2', '#04783B')}
     <text x="138" y="251" font-size="9.4" font-weight="700" fill="#0E1E36">${tr ? 'NATM Ada Peronu · -54 m' : 'NATM Island Platform · -54 m'}</text>
@@ -1003,7 +941,6 @@ function buildVialandSvg(lang) {
     <rect x="0" y="0" width="460" height="332" fill="#F8FAFC"/>
     ${conceptBadge(lang, 374, 8)}
 
-    <!-- Sloping terrain: +85m Vialand plateau (left) dropping to +33m Vialand Valley floor (right) -->
     <path d="M0,62 L238,62 L296,178 L460,178 L460,332 L0,332 Z" fill="#EDF2F7"/>
     <path d="M0,62 L238,62 L296,178 L460,178" fill="none" stroke="#64748B" stroke-width="2"/>
 
@@ -1012,7 +949,6 @@ function buildVialandSvg(lang) {
     ${levelGuide(178, 'Z', '+33m', 50, 446)}
     ${levelGuide(268, 'M2', '-71m', 50, 446)}
 
-    <!-- Upper plateau entry (+85m) -->
     ${exitPortal(142, 62, tr ? 'Vialand AVM / Yeşilpınar' : 'Vialand Mall / Yeşilpınar')}
 
     <rect x="78" y="84" width="136" height="32" rx="4" fill="#FFFFFF" stroke="#04783B" stroke-width="1.5" stroke-dasharray="5 3"/>
@@ -1020,23 +956,19 @@ function buildVialandSvg(lang) {
     <text x="146" y="110" text-anchor="middle" font-size="7.4" fill="#475569">${tr ? '+85 m plato girişi' : '+85 m plateau entry'}</text>
     ${shaftConnector(142, 62, 84, 'esc')}
 
-    <!-- Deep -71m Express Lift Shaft -->
     <rect x="108" y="116" width="76" height="128" rx="6" fill="#F0FDF4" stroke="#04783B" stroke-width="1.6" stroke-dasharray="4 2.5"/>
     <text x="146" y="172" text-anchor="middle" font-size="8" font-weight="700" fill="#04783B">${tr ? '8 Ekspres' : '8 Express'}</text>
     <text x="146" y="184" text-anchor="middle" font-size="7.6" fill="#475569">${tr ? 'Asansör' : 'Lifts'}</text>
     <text x="146" y="197" text-anchor="middle" font-size="7.4" font-weight="700" fill="#0E1E36">-71 m</text>
 
-    <!-- Lower Valley-Floor Entrance (+33m with +1m flood curb) -->
     ${exitPortal(382, 178, tr ? 'Vialand Vadisi (+33m)' : 'Vialand Valley (+33m)')}
     <rect x="336" y="186" width="96" height="28" rx="4" fill="#FFFFFF" stroke="#04783B" stroke-width="1.5" stroke-dasharray="4 2"/>
     <text x="384" y="199" text-anchor="middle" font-size="8" font-weight="700" fill="#0E1E36">${tr ? 'Vadi Bilet Holü' : 'Valley Ticket Hall'}</text>
     <text x="384" y="209" text-anchor="middle" font-size="7.1" fill="#475569">${tr ? '+1 m taşkın eşiği' : '+1 m flood curb'}</text>
 
-    <!-- Inclined Escalator Adit Gallery (-19m overburden!) -->
     <path d="M352,214 L274,254 L274,274 L366,226 Z" fill="#F0FDF4" stroke="#04783B" stroke-width="1.5" stroke-dasharray="4 2"/>
     <text x="358" y="268" text-anchor="middle" font-size="7.4" font-weight="700" fill="#04783B">${tr ? 'Vadi Galerisi (-19m)' : 'Valley Adit (-19m)'}</text>
 
-    <!-- Deepest NATM Cavern (-71m plateau / -19m valley floor / +14m rail) -->
     <rect x="78" y="244" width="212" height="50" rx="14" fill="#E8F5EE" stroke="#04783B" stroke-width="2.2" stroke-dasharray="5 3"/>
     ${linePill(90, 252, 'M2', '#04783B')}
     <text x="130" y="263" font-size="9.2" font-weight="700" fill="#0E1E36">${tr ? 'Vizyon · -71 m (+14m)' : 'Vision · -71 m (+14m)'}</text>
@@ -1060,12 +992,10 @@ function buildGaziosmanpasaSvg(lang) {
     ${levelGuide(266, 'M2', '-69m')}
 
     ${exitPortal(108, 62, tr ? 'GOP Meydanı' : 'GOP Square')}
-    <!-- Surface İETT Bus Terminal Canopy -->
     <rect x="176" y="42" width="126" height="20" rx="3" fill="#FEF3C7" stroke="#92400E" stroke-width="1.5"/>
     <text x="239" y="55" text-anchor="middle" font-size="8.2" font-weight="700" fill="#78350F">${tr ? 'İETT Otobüs Peronları' : 'İETT Bus Terminal'}</text>
     ${exitPortal(368, 62, tr ? 'Şemsipaşa / Sarıgöl' : 'Şemsipaşa / Sarıgöl')}
 
-    <!-- Large District Hub B1 Concourse -->
     <rect x="76" y="84" width="328" height="38" rx="4" fill="#FFFFFF" stroke="#04783B" stroke-width="1.6" stroke-dasharray="5 3"/>
     <text x="240" y="100" text-anchor="middle" font-size="9.2" font-weight="700" fill="#0E1E36">${tr ? 'B1 İlçe Merkezi &amp; İETT Aktarma Holü' : 'B1 District Hub &amp; İETT Transfer Hall'}</text>
     <text x="240" y="113" text-anchor="middle" font-size="7.7" fill="#475569">${tr ? '400.000+ ilçe nüfusu · 8 YM dağıtım koridoru' : '400,000+ district · 8 concourse escalators'}</text>
@@ -1074,7 +1004,6 @@ function buildGaziosmanpasaSvg(lang) {
     ${shaftConnector(239, 62, 84, 'esc')}
     ${shaftConnector(368, 62, 84, 'esc')}
 
-    <!-- Twin 5+5 Express Lift Towers (-69m) -->
     <rect x="112" y="122" width="102" height="118" rx="6" fill="#F0FDF4" stroke="#04783B" stroke-width="1.6" stroke-dasharray="4 2.5"/>
     <text x="163" y="176" text-anchor="middle" font-size="8.4" font-weight="700" fill="#04783B">${tr ? '5 Ekspres Asansör' : '5 Express Lifts'}</text>
     <text x="163" y="189" text-anchor="middle" font-size="7.4" fill="#475569">${tr ? 'Batı Kule (-69m)' : 'West Tower (-69m)'}</text>
@@ -1083,7 +1012,6 @@ function buildGaziosmanpasaSvg(lang) {
     <text x="317" y="176" text-anchor="middle" font-size="8.4" font-weight="700" fill="#04783B">${tr ? '5 Ekspres Asansör' : '5 Express Lifts'}</text>
     <text x="317" y="189" text-anchor="middle" font-size="7.4" fill="#475569">${tr ? 'Doğu Kule (-69m)' : 'East Tower (-69m)'}</text>
 
-    <!-- Wide High-Capacity NATM Cavern (-69m / +50m rail) -->
     <rect x="82" y="240" width="316" height="52" rx="14" fill="#E8F5EE" stroke="#04783B" stroke-width="2.2" stroke-dasharray="5 3"/>
     ${linePill(94, 248, 'M2', '#04783B')}
     <text x="134" y="259" font-size="9.4" font-weight="700" fill="#0E1E36">${tr ? 'Vizyon Geniş Ada Peronu · -69 m' : 'Vision Wide Island Platform · -69 m'}</text>
@@ -1106,20 +1034,17 @@ function buildAdaparkSvg(lang) {
     ${levelGuide(164, 'B2/B3', '')}
     ${levelGuide(252, 'B4', '-42m')}
 
-    <!-- Sunken Daylight Park Plaza on Adapark side -->
     <polygon points="104,60 198,60 184,88 118,88" fill="#DCFCE7" stroke="#04783B" stroke-width="1.3" stroke-dasharray="3 2"/>
     <text x="151" y="48" text-anchor="middle" font-size="8.4" font-weight="700" fill="#04783B">${tr ? 'Adapark Batık Meydan' : 'Adapark Sunken Plaza'}</text>
     <text x="151" y="76" text-anchor="middle" font-size="7.3" fill="#04783B">${tr ? 'Gün ışığı avlusu' : 'Daylight atrium'}</text>
 
     ${exitPortal(326, 60, tr ? '15 Temmuz Mh.' : '15 Temmuz Mh.')}
 
-    <!-- B1 Concourse -->
     <rect x="88" y="88" width="286" height="34" rx="4" fill="#FFFFFF" stroke="#04783B" stroke-width="1.6" stroke-dasharray="5 3"/>
     <text x="231" y="103" text-anchor="middle" font-size="9.2" font-weight="700" fill="#0E1E36">${tr ? 'B1 Bilet Holü &amp; Gün Işığı Galerisi' : 'B1 Ticket Hall &amp; Daylight Gallery'}</text>
     <text x="231" y="115" text-anchor="middle" font-size="7.7" fill="#475569">${tr ? 'Park girişi + cadde bağlantısı' : 'Park entry + street link'}</text>
     ${shaftConnector(326, 60, 88, 'esc')}
 
-    <!-- B2/B3 Escalator & Lift Core -->
     <rect x="116" y="144" width="230" height="34" rx="4" fill="#FFFFFF" stroke="#04783B" stroke-width="1.3" stroke-dasharray="4 2"/>
     <text x="231" y="160" text-anchor="middle" font-size="8.6" font-weight="600" fill="#0E1E36">${tr ? 'B2/B3 Yürüyen Merdiven &amp; Asansör Arakatı' : 'B2/B3 Escalator &amp; Lift Mezzanine'}</text>
     <text x="231" y="172" text-anchor="middle" font-size="7.5" fill="#475569">${tr ? '12 yürüyen merdiven (3 kademe) · 4 asansör' : '12 escalators (3 flights) · 4 lifts'}</text>
@@ -1129,7 +1054,6 @@ function buildAdaparkSvg(lang) {
     ${shaftConnector(164, 178, 224, 'esc')}
     ${shaftConnector(298, 178, 224, 'lift')}
 
-    <!-- B4 NATM Cavern (-42m / +73m rail) -->
     <rect x="92" y="224" width="278" height="52" rx="14" fill="#E8F5EE" stroke="#04783B" stroke-width="2.2" stroke-dasharray="5 3"/>
     ${linePill(104, 232, 'M2', '#04783B')}
     <text x="144" y="243" font-size="9.4" font-weight="700" fill="#0E1E36">${tr ? 'Vizyon NATM Peron · -42 m' : 'Vision NATM Platform · -42 m'}</text>
@@ -1156,11 +1080,9 @@ function buildEsenlerBelediyeSvg(lang) {
     ${exitPortal(226, 60, tr ? 'Esenler Bld. Meydan' : 'Esenler Civic Plaza')}
     ${exitPortal(346, 60, tr ? 'Turgut Reis' : 'Turgut Reis')}
 
-    <!-- Twin Skylights -->
     <polygon points="154,60 172,60 178,84 148,84" fill="#FEF9C3" opacity="0.75"/>
     <polygon points="274,60 292,60 298,84 268,84" fill="#FEF9C3" opacity="0.75"/>
 
-    <!-- Wide Diaphragm-Wall Cut-and-Cover Box -->
     <rect x="74" y="84" width="328" height="190" rx="6" fill="#F0FDF4" fill-opacity="0.55" stroke="#04783B" stroke-width="1.5" stroke-dasharray="5 3"/>
 
     <rect x="86" y="88" width="304" height="32" rx="4" fill="#FFFFFF" stroke="#04783B" stroke-width="1.4" stroke-dasharray="4 2"/>
@@ -1180,7 +1102,6 @@ function buildEsenlerBelediyeSvg(lang) {
     ${shaftConnector(238, 178, 214, 'lift')}
     ${shaftConnector(320, 178, 214, 'esc')}
 
-    <!-- B3 Cut-and-Cover Platform (-30m / +40m rail) -->
     <rect x="90" y="214" width="296" height="50" rx="10" fill="#E8F5EE" stroke="#04783B" stroke-width="2.2" stroke-dasharray="5 3"/>
     ${linePill(102, 222, 'M2', '#04783B')}
     <text x="142" y="233" font-size="9.4" font-weight="700" fill="#0E1E36">${tr ? 'Vizyon Aç-Kapa Peron · -30 m' : 'Vision Cut-and-cover · -30 m'}</text>
@@ -1202,17 +1123,14 @@ function buildBagcilarCiftlikSvg(lang) {
     ${levelGuide(122, 'B1', '')}
     ${levelGuide(224, 'B2', '-25m')}
 
-    <!-- Raised +0.9m Flood-Curb Entry Plazas -->
     <rect x="92" y="57" width="84" height="7" rx="1.5" fill="#0E1E36"/>
     <rect x="268" y="57" width="84" height="7" rx="1.5" fill="#0E1E36"/>
     ${exitPortal(134, 57, tr ? 'Çiftlik Meydanı' : 'Çiftlik Square')}
     ${exitPortal(310, 57, tr ? 'Kemalpaşa / Fatih' : 'Kemalpaşa / Fatih')}
     <text x="222" y="54" text-anchor="middle" font-size="7.4" font-weight="700" fill="#991B1B">${tr ? '+0,9 m sel eşiği &amp; ızgara' : '+0.9 m flood curb &amp; drain'}</text>
 
-    <!-- Watertight Shallow Cut-and-Cover Box -->
     <rect x="78" y="88" width="318" height="176" rx="6" fill="#F0FDF4" fill-opacity="0.6" stroke="#04783B" stroke-width="1.6" stroke-dasharray="5 3"/>
 
-    <!-- B1 Concourse -->
     <rect x="92" y="98" width="290" height="38" rx="4" fill="#FFFFFF" stroke="#04783B" stroke-width="1.5" stroke-dasharray="4 2"/>
     <text x="237" y="114" text-anchor="middle" font-size="9.2" font-weight="700" fill="#0E1E36">${tr ? 'B1 Vadi Tabanı Bilet Holü &amp; Altgeçit' : 'B1 Valley-Floor Concourse &amp; Underpass'}</text>
     <text x="237" y="126" text-anchor="middle" font-size="7.6" fill="#475569">${tr ? '5 yoğun mahalleye hizmet (42k-60k/km²) · 12 YM, 4 As.' : 'Serves 5 dense neighborhoods (42k-60k/km²) · 12 esc., 4 lifts'}</text>
@@ -1223,7 +1141,6 @@ function buildBagcilarCiftlikSvg(lang) {
     ${shaftConnector(237, 136, 196, 'lift')}
     ${shaftConnector(318, 136, 196, 'esc')}
 
-    <!-- B2 Shallow Cut-and-Cover Platform (-25m / +16m rail) -->
     <rect x="92" y="196" width="290" height="54" rx="10" fill="#E8F5EE" stroke="#04783B" stroke-width="2.2" stroke-dasharray="5 3"/>
     ${linePill(104, 205, 'M2', '#04783B')}
     <text x="144" y="216" font-size="9.4" font-weight="700" fill="#0E1E36">${tr ? 'Vizyon Sığ Aç-Kapa · -25 m' : 'Vision Shallow Cut-and-cover · -25 m'}</text>

@@ -1,9 +1,3 @@
-/* Station Exit Coordinates, Destinations, Line Badges & Special Signage Notices (14 / 14)
- * Coordinates for all 9 newly designed / proposed stations are exact user-provided WGS84 points.
- * Existing metro stations (Sanayi Mahallesi, Seyrantepe, Çırçır, Kirazlı) share their existing
- * metro entrances; Alibeyköy Cep Otogarı links T5 via the flood-safe +15 m east-hill skybridge.
- */
-
 export const STATION_EXITS = {
   sanayi: [
     {

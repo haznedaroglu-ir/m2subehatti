@@ -1,9 +1,3 @@
-/* Metro İstanbul Wayfinding Design System
- * Core chrome: Deep Navy #0E1E36 + Crisp Paper White #FFFFFF / #F4F6F8
- * Deliberate brand accent: Official M2 Green #059A4D (AA text/badge #04783B)
- * Engineering highlight: Viaduct Ochre #92400E / #FEF3C7
- */
-
 :root {
   --navy: #0E1E36;
   --navy-hover: #182F52;
@@ -70,7 +64,6 @@ html, body {
   height: 100dvh;
 }
 
-/* R-39: Base layer pointer cursor for every enabled interactive element */
 a[href],
 button:not(:disabled),
 summary,
@@ -89,7 +82,6 @@ button:disabled,
   opacity: 0.55;
 }
 
-/* R-32: High-contrast visible focus indicator */
 :focus-visible {
   outline: 3px solid #04783B;
   outline-offset: 2px;
@@ -128,7 +120,6 @@ button:disabled,
   top: 10px;
 }
 
-/* Top Metro İstanbul Wayfinding Header */
 .topbar {
   height: var(--topbar-h);
   background: var(--navy);
@@ -382,7 +373,6 @@ button:disabled,
   background: #7F1D1D;
 }
 
-/* Main Workspace (flex-grows smoothly when Elevation Dock opens/closes) */
 .workspace {
   position: relative;
   width: 100%;
@@ -397,7 +387,6 @@ button:disabled,
   z-index: 1;
 }
 
-/* Status Banners */
 .status-banner {
   position: absolute;
   top: 12px;
@@ -451,7 +440,6 @@ button:disabled,
   to { transform: rotate(360deg); }
 }
 
-/* Floating Solid Transit Panels (R-10: no glassmorphism, crisp borders) */
 .map-panel {
   position: absolute;
   z-index: 600;
@@ -461,7 +449,6 @@ button:disabled,
   box-shadow: var(--shadow-panel);
 }
 
-/* Left Controls Panel */
 .controls-panel {
   top: 14px;
   left: 14px;
@@ -671,7 +658,6 @@ button:disabled,
   color: var(--ink-secondary);
 }
 
-/* Right Inspector Drawer */
 .inspector-drawer {
   top: 14px;
   right: 14px;
@@ -769,7 +755,6 @@ button:disabled,
   display: none;
 }
 
-/* Station Detail Content */
 .station-header-band {
   display: flex;
   align-items: flex-start;
@@ -921,7 +906,6 @@ button:disabled,
   flex: 1;
 }
 
-/* Empty Overview State */
 .overview-intro {
   margin: 0;
   font-size: 0.86rem;
@@ -1077,7 +1061,6 @@ button:disabled,
   box-shadow: 0 2px 6px rgba(14, 30, 54, 0.18);
 }
 
-/* Elevation Profile SVG Panel */
 .profile-title {
   margin: 0;
   font-size: 0.94rem;
@@ -1111,7 +1094,6 @@ button:disabled,
   line-height: 1.4;
 }
 
-/* Full-Width Toggleable Elevation Graph Dock */
 .elevation-dock {
   flex: 0 0 auto;
   background: var(--surface);
@@ -1229,7 +1211,6 @@ button:disabled,
   stroke-width: 3.5;
 }
 
-/* Bottom Metro İstanbul In-Train Linear Strip Map */
 .strip-bar {
   flex: 0 0 var(--strip-h);
   height: var(--strip-h);
@@ -1290,7 +1271,6 @@ button:disabled,
   justify-content: flex-start;
 }
 
-/* Connecting M2 Spine Track behind nodes (centered at y = 50px) */
 .strip-node::before,
 .strip-node::after {
   content: "";
@@ -1319,7 +1299,6 @@ button:disabled,
   display: none;
 }
 
-/* Cendere Viaduct Deck Accent on Strip Map around Atlas Üniversitesi-Vadi */
 .strip-node--viaduct::before,
 .strip-node--viaduct::after {
   height: 10px;
@@ -1335,7 +1314,6 @@ button:disabled,
   );
 }
 
-/* Dashed Vision Extension Spine on Strip Map (after Çırçır) */
 .strip-node--vision-after::after,
 .strip-node--vision::before,
 .strip-node--vision::after {
@@ -1480,7 +1458,6 @@ button:disabled,
   min-height: 16px;
 }
 
-/* Custom Leaflet Map Markers & Station Labels */
 .map-label-anchor {
   pointer-events: none;
   background: transparent;
@@ -1574,7 +1551,6 @@ button:disabled,
   color: var(--ink) !important;
 }
 
-/* Station Structure Cutaway Tab & Lightbox Modal */
 .structure-header {
   display: flex;
   align-items: flex-start;
@@ -1743,7 +1719,6 @@ button:disabled,
   color: var(--ink-secondary);
 }
 
-/* Centered Lightbox Modal (R-10: solid surface, no glassmorphism) */
 .structure-modal {
   position: fixed;
   inset: 0;
@@ -1834,7 +1809,6 @@ button:disabled,
   padding: 10px;
 }
 
-/* Station Structure Actions & Concept Badge */
 .structure-actions {
   display: inline-flex;
   align-items: center;
@@ -1855,7 +1829,6 @@ button:disabled,
   border: 1px dashed var(--m2-badge);
 }
 
-/* 3D Map Toggle Button & Full-Corridor 3D WebGL Overlay */
 .btn--3d {
   background: #0F3D2E;
   color: #FFFFFF;
@@ -2024,7 +1997,6 @@ button:disabled,
   bottom: 14px;
 }
 
-/* Station Exit Signage (Çıkış Tabelası) & Clickable Exit Jump Controls */
 .exit-sign-section {
   display: flex;
   flex-direction: column;
@@ -2177,7 +2149,6 @@ button:disabled,
   box-shadow: 0 6px 18px rgba(14, 30, 54, 0.14);
 }
 
-/* 2D Leaflet Numbered Exit Markers */
 .map-exit-anchor {
   background: transparent;
   border: 0;
@@ -2219,7 +2190,6 @@ button:disabled,
   border-top-color: #D97706;
 }
 
-/* 3D WebGL Numbered Exit Markers */
 .map3d-exit-pin {
   display: inline-flex;
   align-items: center;
@@ -2264,7 +2234,6 @@ button:disabled,
   text-overflow: ellipsis;
 }
 
-/* Reduced Motion (R-39) */
 @media (prefers-reduced-motion: reduce) {
   *, *::before, *::after {
     animation-duration: 0.01ms !important;
@@ -2273,7 +2242,6 @@ button:disabled,
   }
 }
 
-/* Responsive Mobile & Tablet Layout (R-03) */
 @media (max-width: 960px) {
   :root {
     --topbar-h: auto;

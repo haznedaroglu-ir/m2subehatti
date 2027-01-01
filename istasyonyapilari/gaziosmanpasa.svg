@@ -16,12 +16,12 @@
     <g>
     <line x1="58" y1="104" x2="446" y2="104" stroke="#CBD5E1" stroke-width="0.9" stroke-dasharray="3 3"/>
     <text x="52" y="107" text-anchor="end" font-size="9.5" font-weight="700" fill="#0E1E36" font-family="IBM Plex Mono, monospace">B1</text>
-    
+
   </g>
     <g>
     <line x1="58" y1="180" x2="446" y2="180" stroke="#CBD5E1" stroke-width="0.9" stroke-dasharray="3 3"/>
     <text x="52" y="183" text-anchor="end" font-size="9.5" font-weight="700" fill="#0E1E36" font-family="IBM Plex Mono, monospace">Şaft</text>
-    
+
   </g>
     <g>
     <line x1="58" y1="266" x2="446" y2="266" stroke="#CBD5E1" stroke-width="0.9" stroke-dasharray="3 3"/>
@@ -34,7 +34,6 @@
     <path d="M105,55 L108,59 L111,55" fill="none" stroke="#FFFFFF" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/>
     <text x="108" y="46" text-anchor="middle" font-size="8.8" font-weight="700" fill="#0E1E36">GOP Meydanı</text>
   </g>
-    <!-- Surface İETT Bus Terminal Canopy -->
     <rect x="176" y="42" width="126" height="20" rx="3" fill="#FEF3C7" stroke="#92400E" stroke-width="1.5"/>
     <text x="239" y="55" text-anchor="middle" font-size="8.2" font-weight="700" fill="#78350F">İETT Otobüs Peronları</text>
     <g>
@@ -43,7 +42,6 @@
     <text x="368" y="46" text-anchor="middle" font-size="8.8" font-weight="700" fill="#0E1E36">Şemsipaşa / Sarıgöl</text>
   </g>
 
-    <!-- Large District Hub B1 Concourse -->
     <rect x="76" y="84" width="328" height="38" rx="4" fill="#FFFFFF" stroke="#04783B" stroke-width="1.6" stroke-dasharray="5 3"/>
     <text x="240" y="100" text-anchor="middle" font-size="9.2" font-weight="700" fill="#0E1E36">B1 İlçe Merkezi &amp; İETT Aktarma Holü</text>
     <text x="240" y="113" text-anchor="middle" font-size="7.7" fill="#475569">400.000+ ilçe nüfusu · 8 YM dağıtım koridoru</text>
@@ -64,7 +62,6 @@
     <circle cx="368" cy="84" r="2.2" fill="#334155"/>
   </g>
 
-    <!-- Twin 5+5 Express Lift Towers (-69m) -->
     <rect x="112" y="122" width="102" height="118" rx="6" fill="#F0FDF4" stroke="#04783B" stroke-width="1.6" stroke-dasharray="4 2.5"/>
     <text x="163" y="176" text-anchor="middle" font-size="8.4" font-weight="700" fill="#04783B">5 Ekspres Asansör</text>
     <text x="163" y="189" text-anchor="middle" font-size="7.4" fill="#475569">Batı Kule (-69m)</text>
@@ -73,7 +70,6 @@
     <text x="317" y="176" text-anchor="middle" font-size="8.4" font-weight="700" fill="#04783B">5 Ekspres Asansör</text>
     <text x="317" y="189" text-anchor="middle" font-size="7.4" fill="#475569">Doğu Kule (-69m)</text>
 
-    <!-- Wide High-Capacity NATM Cavern (-69m / +50m rail) -->
     <rect x="82" y="240" width="316" height="52" rx="14" fill="#E8F5EE" stroke="#04783B" stroke-width="2.2" stroke-dasharray="5 3"/>
     <g>
     <rect x="94" y="248" width="32" height="15" rx="3" fill="#04783B"/>
