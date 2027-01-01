@@ -178,6 +178,10 @@ export const STATION_EXITS = {
       places: ['Vialand AVM'],
       badges: [],
       kind: 'indoor-avm',
+      hoursNotice: {
+        tr: '10:00 - 22:00 saatleri arasında açıktır',
+        en: 'Open 10:00 - 22:00'
+      },
       note: { tr: 'AVM içi doğrudan giriş', en: 'Direct indoor mall entrance' }
     },
     {
