@@ -2,6 +2,14 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 420 437" width="420" height="437" style="font-family: 'IBM Plex Sans', Inter, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;" role="img" aria-label="Gaziosmanpaşa - M2 Çıkış Tabelası">
   <defs>
     <clipPath id="sign-clip-gaziosmanpasa"><rect x="1" y="1" width="418" height="435" rx="4" ry="4"/></clipPath>
+    <g id="bus-box">
+      <rect x="3" y="3" width="58" height="58" fill="none" stroke="#111827" stroke-width="4.2"/>
+      <path fill="#111827" fill-rule="evenodd" d="M21 12H43C45.2 12 47 13.8 47 16V42C47 44.2 45.2 46 43 46H21C18.8 46 17 44.2 17 42V16C17 13.8 18.8 12 21 12ZM24.5 15.2C23.7 15.2 23 15.9 23 16.7C23 17.5 23.7 18.2 24.5 18.2H39.5C40.3 18.2 41 17.5 41 16.7C41 15.9 40.3 15.2 39.5 15.2H24.5ZM21.8 20.6C21.1 20.6 20.5 21.2 20.5 21.9V32.1C20.5 32.8 21.1 33.4 21.8 33.4H42.2C42.9 33.4 43.5 32.8 43.5 32.1V21.9C43.5 21.2 42.9 20.6 42.2 20.6H21.8ZM23.4 37.2A2.6 2.6 0 1 0 23.4 42.4A2.6 2.6 0 1 0 23.4 37.2ZM40.6 37.2A2.6 2.6 0 1 0 40.6 42.4A2.6 2.6 0 1 0 40.6 37.2Z"/>
+      <rect x="11.8" y="21.5" width="3.4" height="9.2" rx="1.5" fill="#111827"/>
+      <rect x="48.8" y="21.5" width="3.4" height="9.2" rx="1.5" fill="#111827"/>
+      <rect x="20" y="45" width="6.4" height="7" rx="2" fill="#111827"/>
+      <rect x="37.6" y="45" width="6.4" height="7" rx="2" fill="#111827"/>
+    </g>
   </defs>
   <rect x="1" y="1" width="418" height="435" rx="4" ry="4" fill="#F8F8F6"/>
   <g clip-path="url(#sign-clip-gaziosmanpasa)">
@@ -35,6 +43,7 @@
     <text x="70" y="242" font-size="15.5" font-weight="600" fill="#111827">Eyüp Caddesi</text>
     <text x="58" y="266" font-size="15.5" font-weight="600" fill="#111827">-</text>
     <text x="70" y="266" font-size="15.5" font-weight="600" fill="#111827">İETT Peronları</text>
+    <use href="#bus-box" transform="translate(184,250.5) scale(0.3125)"/>
     <line x1="0" y1="285" x2="420" y2="285" stroke="#111827" stroke-width="1.1"/>
     <rect x="18" y="297" width="26" height="26" fill="none" stroke="#111827" stroke-width="1.8"/>
     <text x="31" y="316" text-anchor="middle" font-size="16.5" font-weight="700" fill="#111827">3</text>

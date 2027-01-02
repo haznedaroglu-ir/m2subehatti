@@ -23,8 +23,8 @@
     <text x="58" y="120" font-size="15.5" font-weight="600" fill="#111827">-</text>
     <text x="70" y="120" font-size="15.5" font-weight="600" fill="#111827">Vialand AVM</text>
     <rect x="70" y="135" width="332" height="42" rx="3" fill="#FEF2F2" stroke="#DC2626" stroke-width="1"/>
-    <text x="80" y="152" font-size="11.5" font-weight="700" fill="#991B1B">10:00 - 22:00 saatleri arasında açıktır</text>
-    <text x="80" y="168" font-size="11" font-weight="600" fill="#7F1D1D">Open 10:00 - 22:00</text>
+    <text x="80" y="152" font-size="11.5" font-weight="700" fill="#991B1B">22:00 - 10:00 saatleri arasında kapalıdır</text>
+    <text x="80" y="168" font-size="11" font-weight="600" fill="#7F1D1D">Closed 22:00 - 10:00</text>
     <line x1="0" y1="191" x2="420" y2="191" stroke="#111827" stroke-width="1.1"/>
     <rect x="18" y="203" width="26" height="26" fill="none" stroke="#111827" stroke-width="1.8"/>
     <text x="31" y="222" text-anchor="middle" font-size="16.5" font-weight="700" fill="#111827">2</text>

@@ -66,7 +66,9 @@ export const STATION_EXITS = {
       lon: 28.97814440254596,
       places: [
         'İstinye Üniversitesi',
-        'Selçuklu Caddesi'
+        'Selçuklu Caddesi',
+        'Vadistanbul Teras Sitesi (7 dk)',
+        'Vadistanbul AVM (12 dk)'
       ],
       badges: [],
       university: true,
@@ -181,8 +183,8 @@ export const STATION_EXITS = {
       badges: [],
       kind: 'indoor-avm',
       hoursNotice: {
-        tr: '10:00 - 22:00 saatleri arasında açıktır',
-        en: 'Open 10:00 - 22:00'
+        tr: '22:00 - 10:00 saatleri arasında kapalıdır',
+        en: 'Closed 22:00 - 10:00'
       },
       note: { tr: 'AVM içi doğrudan giriş', en: 'Direct indoor mall entrance' }
     },
