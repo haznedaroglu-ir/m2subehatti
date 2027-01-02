@@ -254,8 +254,8 @@ export const STATION_STRUCTURES = {
       en: '-54 m (+32 m rail · +86 m ground; grade-balanced toward Alibeyköy)'
     },
     exits: {
-      tr: ['Kağıthane Merkez / Sular İdaresi Girişi (Z)', 'Nurtepe / Osmanpaşa Yamaç Girişi (Z)'],
-      en: ['Kağıthane Merkez / Sular İdaresi Entry (Z)', 'Nurtepe / Osmanpaşa Hillside Entry (Z)']
+      tr: ['Kağıthane Merkez / Kemerburgaz Caddesi Girişi (Z)', 'Nurtepe / Osmanpaşa Yamaç Girişi (Z)'],
+      en: ['Kağıthane Merkez / Kemerburgaz Caddesi Entry (Z)', 'Nurtepe / Osmanpaşa Hillside Entry (Z)']
     },
     note: {
       tr: 'Öneri/konsept tasarım: Alibeyköy Cep Otogarı yönündeki 71 m zemin düşüşünü -3,15% eğimde tutmak için peron -54 m kotunda konumlanır. Yüksek yoğunluklu Kağıthane Merkez ve Nurtepe akışı ikiz 4+4 yüksek hızlı asansör çekirdekleriyle dağıtılır.',

@@ -116,7 +116,7 @@ export const STATION_EXITS = {
       num: 2,
       lat: 41.08575858412645,
       lon: 28.968396868848632,
-      places: ['Sular İdaresi'],
+      places: ['Kemerburgaz Caddesi'],
       badges: [],
       note: null
     },

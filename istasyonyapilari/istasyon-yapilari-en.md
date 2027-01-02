@@ -63,7 +63,7 @@ This folder documents structural cross-sections for **all 14 stations** along th
 
 ![Sular İdaresi-Osmanpaşa deep shaft station concept cross-section](sular-idaresi.svg)
 
-- **Concept architecture:** 3-exit `B1` concourse (`1: Osmanpaşa Cd. / AKOM`, `2: Sular İdaresi`, `3: İSKİ`), twin `4+4` express lift shafts, and a `-54 m` NATM island cavern (`+32 m` rail).
+- **Concept architecture:** 3-exit `B1` concourse (`1: Osmanpaşa Cd. / AKOM`, `2: Kemerburgaz Cd.`, `3: İSKİ`), twin `4+4` express lift shafts, and a `-54 m` NATM island cavern (`+32 m` rail).
 - **Why designed this way:** Holding the platform at `-54 m` limits the `71 m` terrain drop toward Alibeyköy (`+15 m` ground) to `-3.15%`. Twin `4+4` high-speed lift cores absorb peak commuter load from Kağıthane Merkez (`~30k/km²`) and Nurtepe (`~34k/km²`).
 
 ## 06. Alibeyköy Cep Otogarı

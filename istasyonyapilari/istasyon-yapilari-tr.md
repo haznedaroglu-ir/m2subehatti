@@ -63,7 +63,7 @@ Bu klasör, M2 Sanayi Mahallesi - Çırçır (+ Kirazlı Vizyon) koridorundaki *
 
 ![Sular İdaresi-Osmanpaşa derin şaft istasyonu konsept kesiti](sular-idaresi.svg)
 
-- **Konsept mimari:** 3 girişli (`1: Osmanpaşa Cd. / AKOM`, `2: Sular İdaresi`, `3: İSKİ`) `B1` dağıtım holü, ikiz `4+4` yüksek hızlı ekspres asansör kuleleri ve `-54 m` derinlikte NATM ada peronu (`+32 m` ray).
+- **Konsept mimari:** 3 girişli (`1: Osmanpaşa Cd. / AKOM`, `2: Kemerburgaz Cd.`, `3: İSKİ`) `B1` dağıtım holü, ikiz `4+4` yüksek hızlı ekspres asansör kuleleri ve `-54 m` derinlikte NATM ada peronu (`+32 m` ray).
 - **Neden bu şekilde tasarlandı:** Peronun `-54 m` kotunda tutulması Alibeyköy'e inen tünelin pik eğimini `-3,15%` sınırında tutar. Kağıthane Merkez (`~30k/km²`) ve Nurtepe (`~34k/km²`) yoğunluğunu darboğazsız taşımak için tek şaft yerine ikiz `4+4` asansör çekirdeği seçilmiştir.
 
 ## 06. Alibeyköy Cep Otogarı
